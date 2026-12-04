@@ -1,7 +1,7 @@
 # Section and page inventory
 
-Home page = `pages/home-v2.html` (the first version, `home.html` with the split-screen hero, was removed on 4 Dec 2026).
-Handover copies of finished sections: `handover/sections/` (run `node tools/build-handover.mjs`).
+All files live in `theme/` (Shopify layout). "File" below = `theme/sections/<name>.html`; pages = `theme/templates/<type>.json`,
+previewed at `/pages/<type>.html`. Home = `templates/index.json` (the old split-hero home.html was removed on 4 Dec 2026).
 
 Status: `todo` / `wip` / `review` / `handed over`
 
@@ -9,7 +9,7 @@ Status: `todo` / `wip` / `review` / `handed over`
 
 | Page | Prototype file | Lighthouse-scored | Status |
 |---|---|---|---|
-| Home | pages/home-v2.html | Yes | wip: stage hero, statement, collection list, bestsellers, ingredient spotlight, routine steps; desktop only |
+| Home | templates/index.json | Yes | wip: stage hero, statement, collection list, bestsellers, ingredient spotlight, routine steps; desktop only |
 | Product | pages/product.html | Yes | todo |
 | Collection | pages/collection.html | Yes | todo |
 | Cart page + cart drawer | pages/cart.html | No | todo |
@@ -27,21 +27,21 @@ Status: `todo` / `wip` / `review` / `handed over`
 
 | Section | File | Status | Notes |
 |---|---|---|---|
-| Announcement bar | pages/home-v2.html (header group) | wip: desktop done | No countdowns or fake urgency. Up to 3 messages, arrows, pausable autoplay (default on, 5s), White scheme on home v2 (optional scheme gradient supported), uppercase text between gold hairlines, optional link with arrow |
-| Header | pages/home-v2.html (header group) | wip: desktop done, mobile todo | Editorial split: main menu spread on the left, centered logo, secondary menu + Search / currency / language / account / cart on the right. Small uppercase tracked links. Items with children open a full-width menu panel (columns + optional image card block). Search panel with popular-search chips (menu setting), country/language selectors, spaced-capitals text logo with gold rule (left out on the home page: hide_logo_on_home), frosted-glass bar once scrolled, gold reading-progress line, cart count bubble (listens for `cart:updated`), `<shopify-account>` placeholder, transparent mode, sticky modes |
+| Announcement bar | sections/announcement-bar.html (header group) | wip: desktop done | No countdowns or fake urgency. Up to 3 messages, arrows, pausable autoplay (default on, 5s), White scheme on home v2 (optional scheme gradient supported), uppercase text between gold hairlines, optional link with arrow |
+| Header | sections/header.html (header group) | wip: desktop done, mobile todo | Editorial split: main menu spread on the left, centered logo, secondary menu + Search / currency / language / account / cart on the right. Small uppercase tracked links. Items with children open a full-width menu panel (columns + optional image card block). Search panel with popular-search chips (menu setting), country/language selectors, spaced-capitals text logo with gold rule (left out on the home page: hide_logo_on_home), frosted-glass bar once scrolled, gold reading-progress line, cart count bubble (listens for `cart:updated`), `<shopify-account>` placeholder, transparent mode, sticky modes |
 | Footer | sections/footer.html | todo | Menus, newsletter, social icons, country/language selectors, payment icons |
 
 ## Standard content sections
 
 | Section | File | Status |
 |---|---|---|
-| Statement (scroll-reveal, Vonder-style) | pages/home-v2.html | wip: desktop done, mobile todo |
-| Stage hero (center stage product + shade switcher) | pages/home-v2.html | wip: desktop done, mobile todo |
-| Featured collection carousel ("Bestsellers") | pages/home-v2.html | wip: desktop done, mobile todo | Layout full_width (heading row + edge-to-edge row) or split; card shape rounded or arch; native scroll-snap, arrows, gold progress line, quick add |
+| Statement (scroll-reveal, Vonder-style) | sections/statement.html | wip: desktop done, mobile todo |
+| Stage hero (center stage product + shade switcher) | sections/stage-hero.html | wip: desktop done, mobile todo |
+| Featured collection carousel ("Bestsellers") | sections/featured-collection.html | wip: desktop done, mobile todo | Layout full_width (heading row + edge-to-edge row) or split; card shape rounded or arch; native scroll-snap, arrows, gold progress line, quick add |
 | Slideshow (pausable, prev/next) | sections/slideshow.html | todo |
-| Featured collection (bestsellers carousel + product card) | pages/home-v2.html | wip: desktop done, mobile todo |
+| Featured collection (bestsellers carousel + product card) | sections/featured-collection.html | wip: desktop done, mobile todo |
 | Featured product (app blocks, rich media) | sections/featured-product.html | todo |
-| Collection list ("Shop by category", compact row of round photos with offset gold rings) | pages/home-v2.html | wip: desktop done, mobile todo |
+| Collection list ("Shop by category", compact row of round photos with offset gold rings) | sections/collection-list.html | wip: desktop done, mobile todo |
 | Image with text | sections/image-with-text.html | todo |
 | Rich text | sections/rich-text.html | todo |
 | Multicolumn | sections/multicolumn.html | todo |
@@ -54,8 +54,8 @@ Status: `todo` / `wip` / `review` / `handed over`
 
 | Section | File | Status | Idea |
 |---|---|---|---|
-| Ingredient spotlight | pages/home-v2.html | wip: desktop done | Key actives with imagery, benefit and source |
-| Routine steps | pages/home-v2.html | wip: desktop done | Numbered AM/PM routine linking products |
+| Ingredient spotlight | sections/ingredient-spotlight.html | wip: desktop done | Key actives with imagery, benefit and source |
+| Routine steps | sections/routine-steps.html | wip: desktop done | Numbered AM/PM routine linking products |
 | Before / after | sections/before-after.html | todo | Accessible comparison slider (keyboard + range input) |
 | Shade finder grid | sections/shade-grid.html | todo | Swatches with text labels, links to variants |
 | Press logos | sections/press-logos.html | todo | Static logo list |

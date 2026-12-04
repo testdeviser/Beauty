@@ -1,0 +1,228 @@
+<link rel="stylesheet" href="../assets/section-header.css">
+<script type="module" src="../assets/section-header.js"></script>
+
+<!--
+  SECTION: header   (sections/header.liquid)
+  Layout: main menu spread on the left, logo centered, secondary menu + utilities on the right.
+  Settings:
+    color_scheme             (color_scheme, default scheme-1): solid bar and panels
+    transparent_on_home      (checkbox, default true): bar sits over the first section on the home page
+    transparent_text_color   (color, default #2b1e1a) -> --header-transparent-foreground
+    logo                     (image_picker; falls back to shop.name as text)
+    logo_width               (range 50 - 300 px, default 140)
+    hide_logo_on_home        (checkbox, default true): leaves the logo out on the home page (the hero shows the brand)
+    menu                     (link_list, default "main-menu"): left side, up to 3 levels
+    secondary_menu           (link_list, optional): right side, links only
+    sticky_header            (select: none | always | on-scroll-up, default on-scroll-up)
+    enable_country_selector  (checkbox, default true)
+    enable_language_selector (checkbox, default true)
+    search_suggestions       (link_list, optional): "Popular" links in the search panel
+    show_progress            (checkbox, default true): gold reading-progress line once the page scrolls
+  Blocks: menu_image (max 1 per menu item with children)
+    menu_item (text: title of the menu item it belongs to), image (image_picker), label (text), link (url)
+
+  Menu logic (Liquid):
+    - Item without children -> link.  Item with children -> <details> opening a full-width panel.
+    - Level 2 = column headings (links), level 3 = links under them.
+    - aria-current="page" on the active link.
+  Headings: the hero holds the page's h1, so the logo is never a heading.
+-->
+<header-component class="header-wrapper" data-sticky="on-scroll-up" data-transparent data-logo-reveal>
+  <header class="header color-scheme-1" style="--logo-width: 140px; --header-transparent-foreground: #2b1e1a;">
+    <div class="header__inner page-width">
+
+      <nav aria-label="Main">
+        <ul class="header__menu" role="list">
+          <li class="header__menu-item--panel">
+            <details data-popover="menu">
+              <summary class="header__link">
+                <span class="header__label">Shop</span>
+                <svg class="header__caret" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <div class="menu-panel">
+                <div class="menu-panel__inner page-width">
+                  <div>
+                    <a class="menu-panel__all" href="/collections/all">Shop all</a>
+                    <ul class="menu-panel__columns" role="list">
+                      <li>
+                        <a class="menu-panel__heading" href="/collections/dryness">Skincare</a>
+                        <ul class="menu-panel__list" role="list">
+                          <li><a class="menu-panel__link" href="/collections/cleansers">Cleansers</a></li>
+                          <li><a class="menu-panel__link" href="/collections/serums" aria-current="page">Serums</a></li>
+                          <li><a class="menu-panel__link" href="/collections/sensitivity">Moisturizers</a></li>
+                          <li><a class="menu-panel__link" href="/collections/sunscreen">Sunscreen</a></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <a class="menu-panel__heading" href="/collections/makeup">Makeup</a>
+                        <ul class="menu-panel__list" role="list">
+                          <li><a class="menu-panel__link" href="/collections/skin-tints">Skin tints</a></li>
+                          <li><a class="menu-panel__link" href="/collections/blush">Blush</a></li>
+                          <li><a class="menu-panel__link" href="/collections/lip-tint">Lip tint</a></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <a class="menu-panel__heading" href="/collections/uneven-tone">Body care</a>
+                        <ul class="menu-panel__list" role="list">
+                          <li><a class="menu-panel__link" href="/collections/body-lotion">Body lotion</a></li>
+                          <li><a class="menu-panel__link" href="/collections/hand-care">Hand care</a></li>
+                          <li><a class="menu-panel__link" href="/collections/hair-oils">Hair oils</a></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <a class="menu-panel__heading" href="/collections/concerns">By concern</a>
+                        <ul class="menu-panel__list" role="list">
+                          <li><a class="menu-panel__link" href="/collections/dryness">Dryness</a></li>
+                          <li><a class="menu-panel__link" href="/collections/dullness">Dullness</a></li>
+                          <li><a class="menu-panel__link" href="/collections/sensitivity">Sensitivity</a></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                  <!-- block: menu_image (menu_item "Shop") -->
+                  <a class="menu-panel__card" href="/collections/the-ritual-set">
+                    <div class="media">
+                      <img src="../demo/banner-peach-curves.jpg" alt="" width="1600" height="2400" loading="lazy">
+                    </div>
+                    <span class="menu-panel__card-label"><!-- setting: label -->The ritual set</span>
+                  </a>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li><a class="header__link" href="/pages/routines"><span class="header__label">Routines</span></a></li>
+          <li><a class="header__link" href="/pages/ingredients"><span class="header__label">Ingredients</span></a></li>
+          <li><a class="header__link" href="/blogs/journal"><span class="header__label">Journal</span></a></li>
+        </ul>
+      </nav>
+
+      <!--
+        setting: logo / shop.name
+        setting: home_logo (select, default "after_first_section"):
+          always               -> logo always shown
+          after_first_section  -> on the home page the hero's giant word is the brand; the logo is rendered but
+                                  hidden, and settles into the header once the first section has scrolled away
+                                  (adds data-logo-reveal to <header-component>; section-header.js does the rest)
+          hidden               -> logo left out on the home page
+        Every other page always shows the logo.
+        Liquid: {% if template.name == 'index' and section.settings.home_logo == 'after_first_section' %} data-logo-reveal {% endif %}
+        The letter spans are only for the text-logo fallback (shop.name split into characters); an image logo fades in instead.
+      -->
+      <a class="header__logo" href="/" data-header-logo>
+        <span class="visually-hidden">FAIR</span>
+        <span class="header__logo-text" aria-hidden="true"><span>F</span><span>A</span><span>I</span><span>R</span></span>
+      </a>
+
+      <div class="header__end">
+        <nav aria-label="Secondary">
+          <ul class="header__secondary" role="list">
+            <li><a class="header__link" href="/pages/our-story"><span class="header__label">Our story</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="header__utilities">
+          <!-- Search: details + GET form to /search; works without JavaScript. -->
+          <details class="header__search" data-popover="search">
+            <summary class="header__link">
+              <span class="header__label">Search</span>
+              <svg class="header__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="search-panel">
+              <!-- Liquid: action="{{ routes.search_url }}" -->
+              <form class="search-panel__form page-width" action="/search" method="get" role="search">
+                <label class="visually-hidden" for="HeaderSearchInput">Search the store</label>
+                <div class="search-panel__field">
+                  <svg class="search-panel__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <input class="field__input search-panel__input" id="HeaderSearchInput" type="search" name="q" placeholder="Search products, ingredients, concerns" autocomplete="off">
+                </div>
+                <input type="hidden" name="options[prefix]" value="last">
+                <button type="submit" class="button">Search</button>
+                <button type="button" class="search-panel__close" data-popover-close>
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span class="visually-hidden">Close search</span>
+                </button>
+              </form>
+              <!-- setting: search_suggestions (menu). Liquid: link.url -->
+              <div class="search-panel__suggestions page-width">
+                <span class="search-panel__popular-label" id="PopularSearchesLabel">Popular</span>
+                <ul class="search-panel__chips" role="list" aria-labelledby="PopularSearchesLabel">
+                  <li><a class="search-panel__chip" href="/search?q=niacinamide">Niacinamide</a></li>
+                  <li><a class="search-panel__chip" href="/search?q=vitamin+c+serum">Vitamin C serum</a></li>
+                  <li><a class="search-panel__chip" href="/search?q=spf">SPF</a></li>
+                  <li><a class="search-panel__chip" href="/search?q=lip+tint">Lip tint</a></li>
+                  <li><a class="search-panel__chip" href="/search?q=sensitive+skin">Sensitive skin</a></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- Country selector. Liquid: {% form 'localization' %}, localization.available_countries. Each option is a submit button. -->
+          <form class="localization" action="/localization" method="post" data-localization>
+            <input type="hidden" name="form_type" value="localization">
+            <input type="hidden" name="return_to" value="/">
+            <details data-popover="localization">
+              <summary class="header__link">
+                <span class="visually-hidden">Country/region:</span>
+                <span class="header__label" data-localization-current>INR</span>
+                <svg class="header__caret" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <div class="localization__panel">
+                <ul class="localization__list" role="list">
+                  <li><button class="localization__option" type="submit" name="country_code" value="AU" data-short="AUD">Australia (AUD $)</button></li>
+                  <li><button class="localization__option" type="submit" name="country_code" value="FR" data-short="EUR">France (EUR €)</button></li>
+                  <li><button class="localization__option" type="submit" name="country_code" value="IN" data-short="INR" aria-current="true">India (INR ₹)</button></li>
+                  <li><button class="localization__option" type="submit" name="country_code" value="SG" data-short="SGD">Singapore (SGD $)</button></li>
+                  <li><button class="localization__option" type="submit" name="country_code" value="AE" data-short="AED">United Arab Emirates (AED د.إ)</button></li>
+                  <li><button class="localization__option" type="submit" name="country_code" value="GB" data-short="GBP">United Kingdom (GBP £)</button></li>
+                  <li><button class="localization__option" type="submit" name="country_code" value="US" data-short="USD">United States (USD $)</button></li>
+                </ul>
+              </div>
+            </details>
+          </form>
+
+          <!-- Language selector. Liquid: localization.available_languages -->
+          <form class="localization" action="/localization" method="post" data-localization>
+            <input type="hidden" name="form_type" value="localization">
+            <input type="hidden" name="return_to" value="/">
+            <details data-popover="localization">
+              <summary class="header__link">
+                <span class="visually-hidden">Language:</span>
+                <span class="header__label" data-localization-current>EN</span>
+                <svg class="header__caret" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <div class="localization__panel">
+                <ul class="localization__list" role="list">
+                  <li><button class="localization__option" type="submit" name="locale_code" value="en" lang="en" data-short="EN" aria-current="true">English</button></li>
+                  <li><button class="localization__option" type="submit" name="locale_code" value="fr" lang="fr" data-short="FR">Français</button></li>
+                  <li><button class="localization__option" type="submit" name="locale_code" value="hi" lang="hi" data-short="HI">हिन्दी</button></li>
+                </ul>
+              </div>
+            </details>
+          </form>
+
+          <!--
+            Customer account. Liquid team: render Shopify's customer account component
+            (<shopify-account>) here per the current Shopify docs, in desktop AND mobile headers.
+            The link below is a prototype fallback only.
+          -->
+          <div data-shopify-account-placeholder>
+            <a class="header__link" href="/account/login">
+              <svg class="header__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20.5c.9-3.8 4-6 7.5-6s6.6 2.2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="visually-hidden">Log in</span>
+            </a>
+          </div>
+
+          <!-- Cart. Liquid: href="{{ routes.cart_url }}", count = cart.item_count. The cart drawer will intercept this later. -->
+          <a class="header__link header__cart" href="/cart" id="cart-icon-bubble">
+            <svg class="header__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M5 8h14l-1 12.5H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="header__cart-count" aria-hidden="true" data-cart-count>2</span>
+            <span class="visually-hidden" data-cart-label>Cart, 2 items</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+    <!-- setting: show_progress -->
+    <span class="header__progress" aria-hidden="true"></span>
+  </header>
+</header-component>

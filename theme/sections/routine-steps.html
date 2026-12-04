@@ -1,0 +1,94 @@
+<link rel="stylesheet" href="../assets/section-routine-steps.css">
+<script type="module" src="../assets/component-tabs.js"></script>
+
+<!--
+  SECTION: routine-steps   (sections/routine-steps.liquid)
+  Settings:
+    color_scheme (color_scheme, default scheme-2 Blush)
+    eyebrow (text), heading (inline_richtext, h2), text (textarea)
+    routine_1_label (text, default "Morning"), routine_2_label (text, default "Evening"); the toggle only shows when both have steps
+  Blocks: step (max 4 per routine)
+    routine (select: 1 | 2), step_label (text, e.g. "Cleanse"), product (product), text (textarea, max ~90 characters)
+    Product image, title, price and URL come from the product. Quick add: same rules as the product card
+    (single variant -> Ajax add; several variants -> "Choose shade" link).
+  Liquid: ids RoutineTab-1/2-{{ section.id }}; numbering follows block order.
+    Images: image_url width 600, widths "300, 450, 600", sizes="(min-width: 990px) 18vw, 40vw", loading="lazy".
+  Interaction: Morning / Evening is an ARIA tablist; steps reveal in order and the gold line draws (Level 2 motion).
+-->
+<routine-steps class="routine color-scheme-2" id="Routine">
+  <div class="routine__inner page-width">
+    <header class="routine__head" data-reveal-group>
+      <p class="eyebrow routine__eyebrow" data-reveal>Your ritual</p>
+      <h2 class="routine__heading" data-reveal>Three steps, <em>morning</em> &amp; night</h2>
+      <p class="routine__text-intro" data-reveal>A short, honest routine. Swap in what your skin needs, skip what it doesn&rsquo;t.</p>
+      <div class="routine__toggle" role="tablist" aria-label="Routine time" data-reveal>
+        <button type="button" class="routine__toggle-btn" role="tab" id="RoutineTab-1" aria-controls="RoutinePanel-1" aria-selected="true">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Morning
+        </button>
+        <button type="button" class="routine__toggle-btn" role="tab" id="RoutineTab-2" aria-controls="RoutinePanel-2" aria-selected="false" tabindex="-1">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Evening
+        </button>
+        <span class="routine__toggle-thumb" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <div class="routine__panel" id="RoutinePanel-1" role="tabpanel" aria-labelledby="RoutineTab-1">
+      <ol class="routine__steps" role="list" data-reveal-group>
+          <li class="routine__step" data-reveal>
+            <span class="routine__dot" aria-hidden="true">1</span>
+            <div class="routine__media"><img src="../demo/product-cleanser-tube.svg" alt="FAIR Cloud Milk Cleanser tube" width="400" height="800" loading="lazy"></div>
+            <p class="routine__label">Step 1 &middot; Cleanse</p>
+            <h3 class="routine__title"><a href="/products/cloud-milk-cleanser">Cloud Milk Cleanser</a></h3>
+            <p class="routine__text">A milky, low-foam wash that leaves skin soft, not tight.</p>
+            <div class="routine__buy"><p class="routine__price"><span class="visually-hidden">Regular price</span>₹1,290</p><button type="button" class="routine__add" data-quick-add aria-label="Add to bag: Cloud Milk Cleanser">Add <span aria-hidden="true">+</span></button></div>
+          </li>
+          <li class="routine__step" data-reveal>
+            <span class="routine__dot" aria-hidden="true">2</span>
+            <div class="routine__media"><img src="../demo/product-serum-peach.svg" alt="FAIR Peptide Glow Serum dropper bottle in Peach" width="400" height="800" loading="lazy"></div>
+            <p class="routine__label">Step 2 &middot; Treat</p>
+            <h3 class="routine__title"><a href="/products/peptide-glow-serum">Peptide Glow Serum</a></h3>
+            <p class="routine__text">Three drops on damp skin for a lit-from-within finish.</p>
+            <div class="routine__buy"><p class="routine__price"><span class="visually-hidden">Regular price</span>From ₹2,450</p><a class="routine__add" href="/products/peptide-glow-serum" aria-label="Choose shade: Peptide Glow Serum">Choose shade</a></div>
+          </li>
+          <li class="routine__step" data-reveal>
+            <span class="routine__dot" aria-hidden="true">3</span>
+            <div class="routine__media"><img src="../demo/product-spf-pump.svg" alt="FAIR Daily Veil SPF 50 pump bottle" width="400" height="800" loading="lazy"></div>
+            <p class="routine__label">Step 3 &middot; Protect</p>
+            <h3 class="routine__title"><a href="/products/daily-veil-spf-50">Daily Veil SPF 50</a></h3>
+            <p class="routine__text">Weightless sun care that sits invisibly under makeup.</p>
+            <div class="routine__buy"><p class="routine__price"><span class="visually-hidden">Regular price</span>₹1,650</p><button type="button" class="routine__add" data-quick-add aria-label="Add to bag: Daily Veil SPF 50">Add <span aria-hidden="true">+</span></button></div>
+          </li>
+      </ol>
+    </div>
+    <div class="routine__panel" id="RoutinePanel-2" role="tabpanel" aria-labelledby="RoutineTab-2" hidden>
+      <ol class="routine__steps" role="list">
+          <li class="routine__step" data-reveal>
+            <span class="routine__dot" aria-hidden="true">1</span>
+            <div class="routine__media"><img src="../demo/product-cleanser-tube.svg" alt="FAIR Cloud Milk Cleanser tube" width="400" height="800" loading="lazy"></div>
+            <p class="routine__label">Step 1 &middot; Cleanse</p>
+            <h3 class="routine__title"><a href="/products/cloud-milk-cleanser">Cloud Milk Cleanser</a></h3>
+            <p class="routine__text">Melts away sunscreen and the day, in one gentle step.</p>
+            <div class="routine__buy"><p class="routine__price"><span class="visually-hidden">Regular price</span>₹1,290</p><button type="button" class="routine__add" data-quick-add aria-label="Add to bag: Cloud Milk Cleanser">Add <span aria-hidden="true">+</span></button></div>
+          </li>
+          <li class="routine__step" data-reveal>
+            <span class="routine__dot" aria-hidden="true">2</span>
+            <div class="routine__media"><img src="../demo/product-serum-nude.svg" alt="FAIR Squalane Facial Oil dropper bottle" width="400" height="800" loading="lazy"></div>
+            <p class="routine__label">Step 2 &middot; Nourish</p>
+            <h3 class="routine__title"><a href="/products/squalane-facial-oil">Squalane Facial Oil</a></h3>
+            <p class="routine__text">Press two drops into skin to soften overnight.</p>
+            <div class="routine__buy"><p class="routine__price"><span class="visually-hidden">Regular price</span>₹1,990</p><button type="button" class="routine__add" data-quick-add aria-label="Add to bag: Squalane Facial Oil">Add <span aria-hidden="true">+</span></button></div>
+          </li>
+          <li class="routine__step" data-reveal>
+            <span class="routine__dot" aria-hidden="true">3</span>
+            <div class="routine__media"><img src="../demo/product-cream-jar.svg" alt="FAIR Ceramide Night Cream jar" width="400" height="800" loading="lazy"></div>
+            <p class="routine__label">Step 3 &middot; Repair</p>
+            <h3 class="routine__title"><a href="/products/ceramide-night-cream">Ceramide Night Cream</a></h3>
+            <p class="routine__text">A rich, cushiony cream that rebuilds while you sleep.</p>
+            <div class="routine__buy"><p class="routine__price"><span class="visually-hidden">Regular price</span>₹2,890</p><button type="button" class="routine__add" data-quick-add aria-label="Add to bag: Ceramide Night Cream">Add <span aria-hidden="true">+</span></button></div>
+          </li>
+      </ol>
+    </div>
+  </div>
+</routine-steps>

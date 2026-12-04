@@ -1,0 +1,270 @@
+<link rel="preload" as="image" href="../demo/product-serum-photo.png" fetchpriority="high">
+<link rel="preload" as="image" href="../demo/banner-stage-rose.webp" fetchpriority="high">
+<link rel="stylesheet" href="../assets/section-stage-hero.css">
+<script type="module" src="../assets/section-stage-hero.js"></script>
+
+<!--
+  SECTION: stage-hero   (sections/stage-hero.liquid)  Center stage product + category switcher
+  One product stands in the middle in front of a giant wordmark. Category thumbnails on the right
+  switch the product, background and copy; the new slide wipes in as a circle from the swatch.
+  Settings:
+    heading          (text, default "FAIR"): the giant word behind the product, 3 - 8 letters.
+                     Liquid: --letters on <stage-hero> = heading.size; one <span> per letter.
+    heading_full     (text, default "FAIR: slow skincare for every skin tone"): what screen readers hear as the h1
+    heading_tag      (select: h1 | h2, default h1; only one h1 per page)
+    rail_label       (text, default "Shop by category"): title above the rail
+    background_style (select: tinted | studio, default tinted) -> data-style. studio = warm white with a cream glow,
+                     the same on every slide (matches the Clean Cream page); the slide colour only fills the panel.
+                     tinted = the whole hero takes each slide's background colour.
+    frame_shape      (select: halo | panel | arch, default halo) -> data-frame on <stage-hero>. panel = tall arch panel
+                     in the slide colour with an offset gold outline, gold floor line and floor shadow; halo = glowing
+                     disc, thin gold ring and a podium; arch = tall glass arch outline
+    transition       (select: wipe | fade, default wipe) -> data-transition: soft crossfade, or circle wipe from the swatch
+    rail_style       (select: swatches | thumbnails, default swatches) -> data-rail: small product photo with a shade dot
+                     (Liquid: block product_image | image_url: width: 120), or plain colour swatches
+    pattern          (select: arches | dots | none, default arches; home v2: none, the photo has its own arches) -> data-pattern on <stage-hero>: tone-on-tone
+                     background pattern in each slide's word color, faded out around the product and copy
+    content_position (select: middle | bottom, default bottom) -> data-content: where the copy sits on the left
+    pointer_tilt     (checkbox, default true): product tilts and the word drifts with the mouse (desktop, fine pointers only)
+    autoplay         (checkbox, default true) + autoplay_speed (range 4 - 10 s, default 6) -> data-autoplay on <stage-hero>
+                     (0 = off). Pauses while the copy or swatches are hovered, while focus is inside, while the
+                     browser tab is hidden and while the hero is off screen. Never runs with reduced motion / animations off.
+  Blocks: slide (min 1, max 5). One category per slide, with an optional featured product.
+    collection       (collection) the category this slide sells
+    product          (product, optional) the featured bestseller from that category
+    tab_label        (text, default collection.title) name in the rail, e.g. "Skincare"
+    swatch_color     (color) -> --swatch: small dot on the rail thumbnail (optional swatch_color_2 = split dot)
+    background_color (color) -> --stage-bg       arch panel tint (studio) or whole background (tinted); keep light
+    background_image (image_picker, optional): full-bleed photo behind the slide (decorative, alt=""). Liquid: image_url
+                     width 2400, widths "1200, 1600, 2000, 2400", sizes="100vw"; object-position from the focal point.
+                     Slide 1: loading="eager" + fetchpriority="high" (it can be the LCP element, never faded); others lazy.
+                     The image is tinted towards background_color (setting background_tint, range 0 - 80 %, default 55)
+                     so one photo works for every slide. With a patterned photo, set pattern to none.
+    word_color       (color) -> --stage-word     decorative (the word is aria-hidden)
+    accent_color     (color) -> --stage-accent   ingredient shapes and the outline wordmark
+    image            (image_picker, optional; default product.featured_media): transparent PNG works best. Liquid:
+                     image_url width 900, widths "300, 450, 600, 900", sizes="(min-width: 990px) 22vw, 50vw".
+                     Rail thumbnail = the same image, image_url width 120. Per-block range settings fit wide photos
+                     (product_height, product_shift, product_base, halo_scale) as on the Ritual Duo set.
+    eyebrow          (text, default "{{ collection.title }} · {{ collection.products_count }} products"; the count
+                     always comes from Shopify, never typed)
+    title            (inline_richtext, default collection.title; rendered as h2), text (textarea, default
+                     collection.description | strip_html | truncate: 140)
+    features         (text, comma separated; max 3)
+    Featured line    (only when product is set): "Featured", product.title linked to product.url, and the price
+                     from product.price | money (compare-at in <s> with "Sale price" / "Regular price" labels,
+                     "From" when product.price_varies). Never stock counts or timers.
+    button_label     (text, default "Shop {{ collection.title | downcase }}") -> collection.url
+    link_label       (text, default "Shop the product") -> product.url; hidden without a product
+    ingredient_style (select: petals | drops | leaves): decorative shapes around the product
+  Liquid:
+    - Slide 1: product image loading="eager", fetchpriority="high". Other slides: loading="lazy".
+    - Every slide except the first gets the hidden attribute.
+    - Render the tablist only when there are 2+ slides; the pause button only when autoplay is on.
+    - Ids must be unique: StageTab-{{ block.id }}, StageShade-{{ block.id }}.
+    - Theme editor: shopify:block:select switches to that slide (handled in section-stage-hero.js).
+-->
+<stage-hero class="stage-hero" id="StageHero" data-autoplay="6" data-pattern="none" data-frame="halo" data-content="bottom" style="--letters: 4;">
+  <h1 class="visually-hidden"><!-- setting: heading_full -->FAIR: skincare, makeup and sun care for every skin tone</h1>
+
+  <div class="stage-hero__slides">
+
+    <!-- block: slide (Skincare) -->
+    <div class="stage-hero__slide" id="StageShade-1" data-slide role="tabpanel" aria-labelledby="StageTab-1"
+         style="--stage-bg: #f2dcd8; --stage-word: #e7c3be; --stage-accent: #c97d82;">
+      <div class="stage-hero__bg"><img class="stage-hero__bg-image" src="../demo/banner-stage-rose.webp" alt="" width="1672" height="941" fetchpriority="high"></div>
+      <div class="stage-hero__pattern" aria-hidden="true"></div>
+      <p class="stage-hero__word" aria-hidden="true"><span>F</span><span>A</span><span>I</span><span>R</span></p>
+      <svg class="stage-hero__arch" aria-hidden="true" focusable="false" viewBox="0 0 100 160" preserveAspectRatio="none"><path d="M1 160 V50 A49 49 0 0 1 99 50 V160"/></svg>
+      <!-- Frame "halo": glowing disc + thin gold ring (frame_shape setting) -->
+      <div class="stage-hero__halo" aria-hidden="true"></div>
+      <svg class="stage-hero__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5" pathLength="1"/><path class="stage-hero__ring-star" d="M85 13.5c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+      <div class="stage-hero__decos" aria-hidden="true">
+        <span class="stage-hero__deco" style="--x: 30%; --y: 26%; --s: 3.2rem; --r: -24deg; --depth: 1.6; --i: 0;"><svg viewBox="0 0 40 40"><path d="M20 2C30 10 34 22 20 38C6 22 10 10 20 2Z"/></svg></span>
+        <span class="stage-hero__deco" style="--x: 66%; --y: 20%; --s: 2.2rem; --r: 38deg; --depth: 1; --i: 1;"><svg viewBox="0 0 40 40"><path d="M20 2C30 10 34 22 20 38C6 22 10 10 20 2Z"/></svg></span>
+        <span class="stage-hero__deco" style="--x: 70%; --y: 66%; --s: 3.6rem; --r: 112deg; --depth: 2; --i: 2;"><svg viewBox="0 0 40 40"><path d="M20 2C30 10 34 22 20 38C6 22 10 10 20 2Z"/></svg></span>
+        <span class="stage-hero__deco stage-hero__deco--spark" style="--x: 35%; --y: 70%; --s: 1.4rem; --r: 0deg; --depth: 0.6; --i: 3;"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10C13.5 10.8 10.8 13.5 10 20C9.2 13.5 6.5 10.8 0 10C6.5 9.2 9.2 6.5 10 0Z"/></svg></span>
+      </div>
+      <!-- Product photo: transparent PNG. --product-ratio = image width / height; --product-shift centres the bottle
+           when it sits off-centre in the photo; --product-base = empty space under the bottle in % of the image height,
+           so it stands on the podium (Liquid: per-block range settings, defaults 0 / 0 / 3.5). -->
+      <div class="stage-hero__product" style="--product-ratio: 635 / 1024; --product-shift: -14%; --shadow-bottom: 6%; --product-base: 8.7;">
+        <div class="stage-hero__tilt">
+          <div class="stage-hero__lift">
+            <div class="stage-hero__float">
+              <img src="../demo/product-serum-photo.png" alt="Peptide Glow Serum, a rose-tinted frosted glass dropper bottle with a gold collar, beside two rose petals" width="635" height="1024" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+        <span class="stage-hero__shadow" aria-hidden="true"></span>
+        <!-- Podium (frame "halo"): stands under the product, does not tilt. Liquid: gradient ids need -{{ block.id }} -->
+        <span class="stage-hero__podium" aria-hidden="true">
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id="PodiumSide-1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" class="podium-dark"/><stop offset="0.38" class="podium-light"/><stop offset="0.62" class="podium-mid"/><stop offset="1" class="podium-dark"/>
+              </linearGradient>
+              <radialGradient id="PodiumTop-1" cx="0.42" cy="0.4" r="0.7">
+                <stop offset="0" class="podium-top-light"/><stop offset="1" class="podium-mid"/>
+              </radialGradient>
+            </defs>
+            <path d="M0 30 V108 A200 30 0 0 0 400 108 V30 Z" fill="url(#PodiumSide-1)"/>
+            <path class="stage-hero__podium-band" d="M0 96 A200 30 0 0 0 400 96" fill="none"/>
+            <ellipse cx="200" cy="30" rx="200" ry="30" fill="url(#PodiumTop-1)"/>
+            <ellipse class="stage-hero__podium-rim" cx="200" cy="30" rx="199.2" ry="29.2" fill="none"/>
+          </svg>
+        </span>
+      </div>
+      <div class="stage-hero__content">
+        
+        <h2 class="stage-hero__title">Glow, <em>gently</em></h2>
+        <p class="stage-hero__text">Serums, creams and cleansers built on peptides and ceramides, for skin that looks rested.</p>
+        <p class="stage-hero__featured"><span class="stage-hero__featured-label">Featured</span><a href="/products/peptide-glow-serum">Peptide Glow Serum</a><span class="stage-hero__featured-price"><span class="visually-hidden">Regular price</span>From ₹2,450</span></p>
+        <div class="stage-hero__actions">
+          <a class="button" href="/collections/skincare">Shop skincare</a>
+          <a class="stage-hero__link" href="/products/peptide-glow-serum">Shop the serum</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- block: slide (Makeup) -->
+    <div class="stage-hero__slide" id="StageShade-2" data-slide role="tabpanel" aria-labelledby="StageTab-2" hidden
+         style="--stage-bg: #f7e2d0; --stage-word: #edc8aa; --stage-accent: #e09a68;">
+      <div class="stage-hero__bg"><img class="stage-hero__bg-image" src="../demo/banner-stage-rose.webp" alt="" width="1672" height="941" loading="lazy"></div>
+      <div class="stage-hero__pattern" aria-hidden="true"></div>
+      <p class="stage-hero__word" aria-hidden="true"><span>F</span><span>A</span><span>I</span><span>R</span></p>
+      <svg class="stage-hero__arch" aria-hidden="true" focusable="false" viewBox="0 0 100 160" preserveAspectRatio="none"><path d="M1 160 V50 A49 49 0 0 1 99 50 V160"/></svg>
+      <!-- Frame "halo": glowing disc + thin gold ring (frame_shape setting) -->
+      <div class="stage-hero__halo" aria-hidden="true"></div>
+      <svg class="stage-hero__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5" pathLength="1"/><path class="stage-hero__ring-star" d="M85 13.5c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+      <div class="stage-hero__decos" aria-hidden="true">
+        <span class="stage-hero__deco" style="--x: 31%; --y: 24%; --s: 2.6rem; --r: 0deg; --depth: 1.6; --i: 0;"><svg viewBox="0 0 24 24"><path d="M12 2c4.2 5 7 9 7 12.5a7 7 0 0 1-14 0C5 11 7.8 7 12 2Z"/></svg></span>
+        <span class="stage-hero__deco" style="--x: 67%; --y: 22%; --s: 1.8rem; --r: 0deg; --depth: 1; --i: 1;"><svg viewBox="0 0 24 24"><path d="M12 2c4.2 5 7 9 7 12.5a7 7 0 0 1-14 0C5 11 7.8 7 12 2Z"/></svg></span>
+        <span class="stage-hero__deco" style="--x: 69%; --y: 64%; --s: 3.4rem; --r: 0deg; --depth: 2; --i: 2;"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3" stroke="#fbf7f3" stroke-opacity="0.55" stroke-width="1.2"/></svg></span>
+        <span class="stage-hero__deco stage-hero__deco--spark" style="--x: 34%; --y: 70%; --s: 1.4rem; --r: 0deg; --depth: 0.6; --i: 3;"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10C13.5 10.8 10.8 13.5 10 20C9.2 13.5 6.5 10.8 0 10C6.5 9.2 9.2 6.5 10 0Z"/></svg></span>
+      </div>
+      <div class="stage-hero__product">
+        <div class="stage-hero__tilt">
+          <div class="stage-hero__lift">
+            <div class="stage-hero__float">
+              <img src="../demo/product-lip-stick.svg" alt="FAIR Rose Lip Balm, a slim rose balm stick with a gold cap" width="400" height="800" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <span class="stage-hero__shadow" aria-hidden="true"></span>
+        <!-- Podium (frame "halo"): stands under the product, does not tilt. Liquid: gradient ids need -{{ block.id }} -->
+        <span class="stage-hero__podium" aria-hidden="true">
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id="PodiumSide-2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" class="podium-dark"/><stop offset="0.38" class="podium-light"/><stop offset="0.62" class="podium-mid"/><stop offset="1" class="podium-dark"/>
+              </linearGradient>
+              <radialGradient id="PodiumTop-2" cx="0.42" cy="0.4" r="0.7">
+                <stop offset="0" class="podium-top-light"/><stop offset="1" class="podium-mid"/>
+              </radialGradient>
+            </defs>
+            <path d="M0 30 V108 A200 30 0 0 0 400 108 V30 Z" fill="url(#PodiumSide-2)"/>
+            <path class="stage-hero__podium-band" d="M0 96 A200 30 0 0 0 400 96" fill="none"/>
+            <ellipse cx="200" cy="30" rx="200" ry="30" fill="url(#PodiumTop-2)"/>
+            <ellipse class="stage-hero__podium-rim" cx="200" cy="30" rx="199.2" ry="29.2" fill="none"/>
+          </svg>
+        </span>
+      </div>
+      <div class="stage-hero__content">
+        <h2 class="stage-hero__title">Colour, <em>barely there</em></h2>
+        <p class="stage-hero__text">Sheer tints and balms that let your skin show through, in shades for every skin tone.</p>
+        <ul class="stage-hero__features" role="list"><li>Buildable</li><li>Vegan</li><li>12 shades</li></ul>
+        <p class="stage-hero__featured"><span class="stage-hero__featured-label">Featured</span><a href="/products/rose-lip-balm">Rose Lip Balm</a><span class="stage-hero__featured-price"><span class="visually-hidden">Sale price</span>₹850 <s><span class="visually-hidden">Regular price</span>₹990</s></span></p>
+        <div class="stage-hero__actions">
+          <a class="button" href="/collections/makeup">Shop makeup</a>
+          <a class="stage-hero__link" href="/products/rose-lip-balm">Shop the balm</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- block: slide (Haircare) -->
+    <div class="stage-hero__slide" id="StageShade-3" data-slide role="tabpanel" aria-labelledby="StageTab-3" hidden
+         style="--stage-bg: #efe1d6; --stage-word: #e0c6b3; --stage-accent: #a87b62;">
+      <div class="stage-hero__bg"><img class="stage-hero__bg-image" src="../demo/banner-stage-rose.webp" alt="" width="1672" height="941" loading="lazy"></div>
+      <div class="stage-hero__pattern" aria-hidden="true"></div>
+      <p class="stage-hero__word" aria-hidden="true"><span>F</span><span>A</span><span>I</span><span>R</span></p>
+      <svg class="stage-hero__arch" aria-hidden="true" focusable="false" viewBox="0 0 100 160" preserveAspectRatio="none"><path d="M1 160 V50 A49 49 0 0 1 99 50 V160"/></svg>
+      <!-- Frame "halo": glowing disc + thin gold ring (frame_shape setting) -->
+      <div class="stage-hero__halo" aria-hidden="true"></div>
+      <svg class="stage-hero__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5" pathLength="1"/><path class="stage-hero__ring-star" d="M85 13.5c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+      <div class="stage-hero__decos" aria-hidden="true">
+        <span class="stage-hero__deco" style="--x: 30%; --y: 25%; --s: 3.4rem; --r: -30deg; --depth: 1.6; --i: 0;"><svg viewBox="0 0 24 24"><path d="M4 20C4 11 9 5 20 4c-1 10-6 16-16 16Zm0 0 9-9" stroke="#fbf7f3" stroke-opacity="0.5" stroke-width="0.8"/></svg></span>
+        <span class="stage-hero__deco" style="--x: 67%; --y: 19%; --s: 2.2rem; --r: 60deg; --depth: 1; --i: 1;"><svg viewBox="0 0 24 24"><path d="M4 20C4 11 9 5 20 4c-1 10-6 16-16 16Zm0 0 9-9" stroke="#fbf7f3" stroke-opacity="0.5" stroke-width="0.8"/></svg></span>
+        <span class="stage-hero__deco" style="--x: 70%; --y: 65%; --s: 3.8rem; --r: 150deg; --depth: 2; --i: 2;"><svg viewBox="0 0 24 24"><path d="M4 20C4 11 9 5 20 4c-1 10-6 16-16 16Zm0 0 9-9" stroke="#fbf7f3" stroke-opacity="0.5" stroke-width="0.8"/></svg></span>
+        <span class="stage-hero__deco stage-hero__deco--spark" style="--x: 35%; --y: 71%; --s: 1.4rem; --r: 0deg; --depth: 0.6; --i: 3;"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10C13.5 10.8 10.8 13.5 10 20C9.2 13.5 6.5 10.8 0 10C6.5 9.2 9.2 6.5 10 0Z"/></svg></span>
+      </div>
+      <div class="stage-hero__product">
+        <div class="stage-hero__tilt">
+          <div class="stage-hero__lift">
+            <div class="stage-hero__float">
+              <img src="../demo/product-shampoo-pump.svg" alt="FAIR Silk Shampoo, a blush pump bottle with a gold pump" width="400" height="800" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <span class="stage-hero__shadow" aria-hidden="true"></span>
+        <!-- Podium (frame "halo"): stands under the product, does not tilt. Liquid: gradient ids need -{{ block.id }} -->
+        <span class="stage-hero__podium" aria-hidden="true">
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id="PodiumSide-3" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" class="podium-dark"/><stop offset="0.38" class="podium-light"/><stop offset="0.62" class="podium-mid"/><stop offset="1" class="podium-dark"/>
+              </linearGradient>
+              <radialGradient id="PodiumTop-3" cx="0.42" cy="0.4" r="0.7">
+                <stop offset="0" class="podium-top-light"/><stop offset="1" class="podium-mid"/>
+              </radialGradient>
+            </defs>
+            <path d="M0 30 V108 A200 30 0 0 0 400 108 V30 Z" fill="url(#PodiumSide-3)"/>
+            <path class="stage-hero__podium-band" d="M0 96 A200 30 0 0 0 400 96" fill="none"/>
+            <ellipse cx="200" cy="30" rx="200" ry="30" fill="url(#PodiumTop-3)"/>
+            <ellipse class="stage-hero__podium-rim" cx="200" cy="30" rx="199.2" ry="29.2" fill="none"/>
+          </svg>
+        </span>
+      </div>
+      <div class="stage-hero__content">
+        <p class="stage-hero__eyebrow">Haircare &middot; 12 products</p>
+        <h2 class="stage-hero__title">Hair, <em>softly kept</em></h2>
+        <p class="stage-hero__text">Gentle shampoos, masks and oils that care for the scalp and every hair texture.</p>
+        <ul class="stage-hero__features" role="list"><li>Sulphate-free</li><li>Colour-safe</li><li>All hair types</li></ul>
+        <p class="stage-hero__featured"><span class="stage-hero__featured-label">Featured</span><a href="/products/silk-shampoo">Silk Shampoo</a><span class="stage-hero__featured-price"><span class="visually-hidden">Regular price</span>₹1,290</span></p>
+        <div class="stage-hero__actions">
+          <a class="button" href="/collections/haircare">Shop haircare</a>
+          <a class="stage-hero__link" href="/products/silk-shampoo">Shop the shampoo</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Category switcher: a tablist (arrow keys, Home, End). Only rendered with 2+ slides. -->
+  <div class="stage-hero__rail">
+    <p class="stage-hero__rail-title" id="StageShadesLabel"><!-- setting: rail_label -->Shop by category</p>
+    <div class="stage-hero__tabs" role="tablist" aria-labelledby="StageShadesLabel" aria-orientation="vertical">
+      <button type="button" class="stage-hero__tab" role="tab" id="StageTab-1" aria-controls="StageShade-1" aria-selected="true" style="--swatch: #d4878b;">
+        <span class="stage-hero__swatch" aria-hidden="true"><img src="../demo/product-serum-photo.png" alt="" width="635" height="1024" loading="lazy"></span>
+        <span class="stage-hero__tab-text"><span class="stage-hero__tab-label">Skincare</span><span class="stage-hero__tab-meta">24 products</span></span>
+      </button>
+      <button type="button" class="stage-hero__tab" role="tab" id="StageTab-2" aria-controls="StageShade-2" aria-selected="false" tabindex="-1" style="--swatch: #e7a275;">
+        <span class="stage-hero__swatch" aria-hidden="true"><img src="../demo/product-lip-stick.svg" alt="" width="400" height="800" loading="lazy"></span>
+        <span class="stage-hero__tab-text"><span class="stage-hero__tab-label">Makeup</span><span class="stage-hero__tab-meta">18 products</span></span>
+      </button>
+      <button type="button" class="stage-hero__tab" role="tab" id="StageTab-3" aria-controls="StageShade-3" aria-selected="false" tabindex="-1" style="--swatch: #c9a38a;">
+        <span class="stage-hero__swatch" aria-hidden="true"><img src="../demo/product-shampoo-pump.svg" alt="" width="400" height="800" loading="lazy"></span>
+        <span class="stage-hero__tab-text"><span class="stage-hero__tab-label">Haircare</span><span class="stage-hero__tab-meta">12 products</span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Counter + autoplay progress line + pause button (WCAG 2.2.2). The button is shown by JS only when autoplay runs. -->
+  <div class="stage-hero__controls">
+    <p class="stage-hero__count" aria-hidden="true"><span data-current>01</span><span class="stage-hero__count-line"><span data-progress></span></span><span data-total>03</span></p>
+    <button type="button" class="stage-hero__pause" data-pause aria-label="Pause slideshow" aria-pressed="false" hidden>
+      <svg class="icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="icon-play" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</stage-hero>

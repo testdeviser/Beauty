@@ -5,16 +5,21 @@ The Liquid team converts each prototype component into a Shopify section, block 
 
 Guidelines this code must follow: the "Beauty" Google Doc (Theme Store requirements, sections 1 to 8).
 
+## Where to work
+
+Everything is built in **`theme/`**, which has the same folders as a Shopify theme. The same files are
+previewed locally, previewed online, and handed to the Liquid team. See `theme/README.md` for the file map.
+
 ## Run locally
 
-ES modules need a local server (opening the file directly will not load `theme.js`):
+Double-click `tools/Start Preview.command`, or run:
 
 ```
-cd prototype
-python3 -m http.server 8080
+node tools/serve.mjs
 ```
 
-Then open http://localhost:8080 (style guide) or http://localhost:8080/pages/home-v2.html (home page).
+Then open http://localhost:8080/pages/index.html (home page) or http://localhost:8080 (style guide).
+Pages are put together from `theme/` on every refresh. Stop with Ctrl+C.
 
 Check color contrast after changing any color scheme:
 
@@ -22,43 +27,35 @@ Check color contrast after changing any color scheme:
 node tools/contrast-check.mjs
 ```
 
+## Online preview
+
+Every push to `main` builds the site (`node tools/build.mjs` into `dist/`) and uploads the changed files to
+https://tdcatalog.com/design/beauty/ (GitHub Actions, `.github/workflows/deploy.yml`).
+Home page: https://tdcatalog.com/design/beauty/pages/index.html
+
 ## Folder structure
 
 ```
-prototype/
-  index.html            Style guide: tokens, type, color schemes, buttons, forms, motion demo
-  assets/               Mirrors the Shopify assets/ folder. Flat: no subfolders allowed in Shopify.
-    tokens.css          Design tokens. Becomes a Liquid snippet driven by theme settings.
-    base.css            Reset, typography, layout, buttons, forms, accessibility, reveal states
-    theme.js            Motion preference, reveal on scroll, on-demand GSAP loader
-    section-*.css/js    One file per section (added as sections are built)
-    component-*.css/js  Shared components (cards, drawer, swatches...)
-  demo/                 Demo store images and video (uploaded in the Shopify admin, not theme files)
-  pages/                Full page assemblies: home-v2.html (home), later product, collection...
-handover/               GENERATED for the developer team, laid out like a Shopify theme (do not edit):
-  layout/theme.html     -> layout/theme.liquid
-  sections/*.html       -> sections/*.liquid, one per section, + header-group.json
-  templates/index.json  -> templates/index.json (section order of the home page)
-  assets/               -> assets/ (only the files the page uses)
+theme/                  THE WORK FOLDER (Shopify theme layout, see theme/README.md)
+  layout/theme.html     -> layout/theme.liquid: page shell, shared CSS/JS
+  sections/*.html       -> sections/*.liquid: one file per section, + header-group.json
+  templates/*.json      -> templates/*.json: which sections each page shows (index.json = home)
+  assets/               -> assets/ (flat): tokens.css, base.css, theme.js, section-*.css/js, component-*.css/js
+  demo/                 demo store images and video (uploaded in the Shopify admin, not theme files)
+styleguide/index.html   Style guide: tokens, type, color schemes, buttons, forms, motion demo
 docs/
   section-inventory.md  Every page and section, with build status
   motion-plan.md        One row per animated element: trigger, timing, tech, reduced-motion fallback
 tools/
+  serve.mjs             Local preview server (puts pages together from theme/)
+  build.mjs             Builds the online preview into dist/ (not committed)
+  render.mjs            Shared page assembly used by both
   contrast-check.mjs    Checks every color scheme against WCAG contrast ratios
-  build-handover.mjs    Splits a prototype page into handover/ (Shopify folder layout)
 ```
 
 ## Handing over to the developer team
 
-Each section in a page starts with a comment `SECTION: <name>   (sections/<name>.liquid)` followed by its
-settings and blocks. Keep that comment when adding a section; the build script uses it to cut the page apart.
-
-```
-node tools/build-handover.mjs          # rebuilds handover/ from prototype/pages/home-v2.html
-```
-
-Then give the developers the `handover/` folder (or this GitHub repo). `handover/README.md` lists every section
-with its CSS/JS. The prototype page itself is never changed by the script.
+Give them the `theme/` folder (or this GitHub repo). Nothing has to be generated first.
 
 ## Rules (summary of the guidelines doc)
 
@@ -78,4 +75,4 @@ with its CSS/JS. The prototype page itself is never changed by the script.
 3. States: empty, no image, long text, short text; mobile, tablet, desktop.
 4. Interaction notes: keyboard, focus, ARIA, custom events, reduced-motion behavior (link the motion-plan row).
 5. Lighthouse (mobile) and axe check passed on the page using it.
-6. Run `node tools/build-handover.mjs` and commit the updated `handover/` folder.
+6. Section file in `theme/sections/`, listed in the right `templates/*.json`, CSS/JS in `theme/assets/`.

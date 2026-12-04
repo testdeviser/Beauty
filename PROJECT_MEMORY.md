@@ -91,6 +91,7 @@ Mandatory, from Shopify's requirements:
 ## 6. Current status (2 December 2026, evening)
 
 Done:
+- **4 Dec 2026 (later): ONE work folder `theme/`** in Shopify layout, at the user's request ("work in the same folders we hand over"). `prototype/` and `handover/` are gone. home-v2 was split into `theme/layout/theme.html` + `theme/sections/*.html` + `sections/header-group.json` + `templates/index.json`; assets and demo moved to `theme/assets`, `theme/demo`; style guide to `styleguide/index.html`. Preview: `node tools/serve.mjs` (or tools/Start Preview.command) assembles pages on each request at http://localhost:8080/pages/index.html (`/pages/home-v2.html` still works). Deploy builds `dist/` with tools/build.mjs and uploads changed files by fingerprint (`.deploy-manifest` on the server). The assembled page was checked identical to the old home-v2.html. Older notes below that mention prototype/ or home-v2.html are history.
 - **4 Dec 2026:** `pages/home.html` (split-screen hero) removed at the user's request, with `section-hero.css/js`, `demo/banner_right.png`, `demo/story-thumb.svg`. `pages/home-v2.html` is now THE home page; mentions of home.html below are history. Developer handover: `node tools/build-handover.mjs` splits home-v2 into `handover/` (Shopify layout: layout/, sections/ + header-group.json, templates/index.json, assets/, demo/) using the `SECTION: <name>` comments; never edits the page. GitHub: testdeviser/Beauty; every push to main deploys `prototype/` by FTP to https://tdcatalog.com/design/beauty/.
 - Research of Theme Store requirements, written into the "Beauty" Google Doc.
 - Phase 1, foundations: `README.md`, `docs/section-inventory.md`, `docs/motion-plan.md`, `prototype/assets/tokens.css` (5 schemes + `--color-line-accent`), `base.css`, `theme.js`, `tools/contrast-check.mjs`, `prototype/index.html` style guide.
@@ -131,7 +132,7 @@ Open issues (check these first next session):
 
 ## 8. Workflows and tools
 
-- **Local preview:** `cd prototype && python3 -m http.server 8080`, then open http://localhost:8080/pages/home-v2.html. Opening files directly will not run the ES modules.
+- **Local preview:** `node tools/serve.mjs`, then open http://localhost:8080/pages/index.html. Opening files directly will not run the ES modules.
 - **Claude's browser pane:** can't start a server itself (macOS blocks its access to Documents), but it can open the user's own server at http://localhost:8080/pages/home.html when it is running (check with `curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/`). Fallback when it isn't running: build a temporary self-contained copy (CSS/JS/images inlined) in `.preview/`, open it, delete it afterwards.
 - **Python server hiccup:** `python3 -m http.server` sometimes drops a request (ERR_CONNECTION_RESET) and a script fails to load (e.g. announcement bar without arrows, hero too tall). A reload fixes it; it is not a code bug.
 - **Contrast check:** `node tools/contrast-check.mjs` after any color change (exits 1 on failure).

@@ -1,18 +1,17 @@
-# Uploads the prototype/ folder to the FTP server.
+# Builds the preview site from theme/ and uploads it to the FTP server.
 # Runs on every push to main, and can also be started by hand:
-# Actions tab → "Deploy prototype to FTP" → Run workflow.
+# Actions tab → "Deploy preview to FTP" → Run workflow.
 #
-# What goes up: only the CONTENTS of prototype/ (so prototype/pages/home-v2.html
-# lands at <FTP_DIR>/pages/home-v2.html, or /pages/home-v2.html when FTP_DIR is empty). docs/, tools/, README etc. never upload.
+# Build: node tools/build.mjs puts each page together from theme/ (same code as the local preview)
+# into dist/: index.html (style guide), pages/*.html, assets/, demo/.
 #
-# How it knows what changed:
-#   After each successful deploy, the commit id is saved on the server in <FTP_DIR>/.deploy-sha.
-#   The next deploy uploads only files under prototype/ that changed since that commit,
-#   and deletes files that were deleted in git. Files that exist only on the server are never touched.
-#   If .deploy-sha is missing (first deploy), every file in prototype/ is uploaded once.
+# Only changed files are uploaded: the server keeps <FTP_DIR>/.deploy-manifest, a list of every
+# uploaded file with its fingerprint. Files whose fingerprint changed are uploaded, files no longer
+# in the build are deleted, everything else on the server is left alone.
+# No manifest on the server (first run) = everything is uploaded once.
 #
 # Secrets used (Settings → Secrets and variables → Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-name: Deploy prototype to FTP
+name: Deploy preview to FTP
 
 on:
   push:
@@ -35,10 +34,11 @@ jobs:
       FTP_USER: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
     steps:
-      - name: Get the code (with history, to compare commits)
+      - name: Get the code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+
+      - name: Build the preview site
+        run: node tools/build.mjs
 
       - name: Upload changed files via FTP
         shell: bash
@@ -47,64 +47,57 @@ jobs:
           for v in FTP_HOST FTP_USER FTP_PASSWORD; do
             if [ -z "${!v}" ]; then echo "::error::Secret for $v is missing (repo secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)"; exit 1; fi
           done
-          if [ "$FTP_DIR" = "CHANGE-ME" ]; then
-            echo "::error::Set FTP_DIR at the top of .github/workflows/deploy.yml"; exit 1
-          fi
 
           # Accept the host with or without ftp:// and trailing slash
           HOST="${FTP_HOST#ftp://}"; HOST="${HOST#ftps://}"; HOST="${HOST%/}"
           DIR="${FTP_DIR#/}"; DIR="${DIR%/}"
           if [ -n "$DIR" ]; then ROOT="ftp://$HOST/$DIR"; PFX="$DIR/"; else ROOT="ftp://$HOST"; PFX=""; fi
           echo "Deploying to: /${PFX}"
-          SRC="prototype"
 
           ftp() { curl -sS --fail --retry 2 --connect-timeout 30 --user "$FTP_USER:$FTP_PASSWORD" "$@"; }
           urlpath() { python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$1"; }
 
-          # 1) Work out which commit is currently live
-          BASE=""
-          if ftp "$ROOT/.deploy-sha" -o "$RUNNER_TEMP/live-sha" 2>/dev/null; then
-            BASE=$(tr -dc '0-9a-f' < "$RUNNER_TEMP/live-sha")
-            echo "Live server is at commit: $BASE"
-          fi
-          if [ -n "$BASE" ] && ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
-            echo "::warning::Commit $BASE from .deploy-sha is not in history; doing a full upload"
-            BASE=""
-          fi
-          if [ "$BASE" = "$GITHUB_SHA" ]; then
-            echo "Server is already up to date. Nothing to upload."
-            exit 0
-          fi
+          # 1) Fingerprints of the new build, one line per file: "<sha1>  <path>"
+          (cd dist && find . -type f | sed 's|^\./||' | LC_ALL=C sort | while IFS= read -r f; do
+            printf '%s  %s\n' "$(sha1sum "$f" | cut -c1-40)" "$f"; done) > "$RUNNER_TEMP/new-manifest"
 
-          # 2) List what to do: "A<TAB>path" upload, "D<TAB>path" delete
-          if [ -z "$BASE" ]; then
-            echo "No .deploy-sha on server: uploading all of $SRC/"
-            echo "### Full deploy of $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-            git -c core.quotepath=off ls-files -- "$SRC/" | sed 's/^/A\t/' > "$RUNNER_TEMP/changes"
+          # 2) What the server has now
+          : > "$RUNNER_TEMP/old-manifest"
+          if ftp "$ROOT/.deploy-manifest" -o "$RUNNER_TEMP/old-manifest" 2>/dev/null; then
+            echo "Server manifest found: $(wc -l < "$RUNNER_TEMP/old-manifest") files"
+            echo "### Deploy of $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "### Deploy $BASE → $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-            git -c core.quotepath=off diff --name-status --no-renames "$BASE" "$GITHUB_SHA" -- "$SRC/" > "$RUNNER_TEMP/changes"
+            : > "$RUNNER_TEMP/old-manifest"
+            echo "No manifest on server: uploading everything"
+            echo "### Full deploy of $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           fi
 
           uploaded=0; deleted=0
-          while IFS=$'\t' read -r status path; do
-            rel="${path#$SRC/}"
-            case "$(basename "$rel")" in .DS_Store) continue ;; esac
-            if [ "$status" = "D" ]; then
-              echo "Deleting  $rel"
-              ftp "ftp://$HOST/" -Q "DELE ${PFX}$rel" -o /dev/null || echo "::warning::Could not delete $rel (maybe already gone)"
-              echo "- 🗑 $rel" >> "$GITHUB_STEP_SUMMARY"
-              deleted=$((deleted+1))
-            else
-              echo "Uploading $rel"
-              ftp --ftp-create-dirs -T "$path" "$ROOT/$(urlpath "$rel")"
-              echo "- ⬆ $rel" >> "$GITHUB_STEP_SUMMARY"
+          # Upload new and changed files
+          while IFS= read -r line; do
+            path="${line:42}"
+            if ! grep -qxF -- "$line" "$RUNNER_TEMP/old-manifest"; then
+              echo "Uploading $path"
+              ftp --ftp-create-dirs -T "dist/$path" "$ROOT/$(urlpath "$path")"
+              echo "- ⬆ $path" >> "$GITHUB_STEP_SUMMARY"
               uploaded=$((uploaded+1))
             fi
-          done < "$RUNNER_TEMP/changes"
+          done < "$RUNNER_TEMP/new-manifest"
+
+          # Delete files uploaded before that are no longer in the build
+          cut -c43- "$RUNNER_TEMP/new-manifest" > "$RUNNER_TEMP/new-paths"
+          while IFS= read -r line; do
+            path="${line:42}"
+            [ -n "$path" ] || continue
+            if ! grep -qxF -- "$path" "$RUNNER_TEMP/new-paths"; then
+              echo "Deleting  $path"
+              ftp "ftp://$HOST/" -Q "DELE ${PFX}$path" -o /dev/null || echo "::warning::Could not delete $path (maybe already gone)"
+              echo "- 🗑 $path" >> "$GITHUB_STEP_SUMMARY"
+              deleted=$((deleted+1))
+            fi
+          done < "$RUNNER_TEMP/old-manifest"
 
           # 3) Remember what is live now (only reached if every upload succeeded)
-          echo "$GITHUB_SHA" > "$RUNNER_TEMP/new-sha"
-          ftp --ftp-create-dirs -T "$RUNNER_TEMP/new-sha" "$ROOT/.deploy-sha"
+          ftp --ftp-create-dirs -T "$RUNNER_TEMP/new-manifest" "$ROOT/.deploy-manifest"
           echo "Done: $uploaded uploaded, $deleted deleted."
           echo "**$uploaded uploaded, $deleted deleted**" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" class="no-js" data-animations="on" data-gsap-src="../assets/gsap.min.js" data-scrolltrigger-src="../assets/ScrollTrigger.min.js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+
+  <!-- Liquid team: this line belongs in layout/theme.liquid, before any CSS. -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <!-- PROTOTYPE ONLY: preview fonts. In the theme, fonts come from font_picker settings
+       (heading: cormorant_n5 + italic via font_modify; body: jost_n4 + bold via font_modify). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;600&display=swap">
+
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <script type="module" src="../assets/theme.js"></script>
+
+  <!-- Shopify requires this in <head>. Preview: the CSS/JS/preload tags at the top of each section file are placed here. -->
+  {{ content_for_header }}
+</head>
+<body>
+  <a class="skip-link" href="#MainContent">Skip to content</a>
+
+  <!--
+    =====================================================================
+    SECTION GROUP: header-group  (announcement-bar, then header)
+    DESKTOP ONLY in this prototype.
+    =====================================================================
+  -->
+
+  {% sections 'header-group' %}
+
+  <!-- ===================== End of header group ===================== -->
+
+  <main id="MainContent" tabindex="-1">
+
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  <!-- Prototype-only: the localization forms have no server here, so show the chosen option instead of posting. -->
+  <script type="module">
+    document.addEventListener('submit', (event) => {
+      if (!event.target.matches('[data-localization]')) return;
+      event.preventDefault();
+      const chosen = event.submitter;
+      const form = event.target;
+      form.querySelectorAll('[aria-current]').forEach((el) => el.removeAttribute('aria-current'));
+      chosen.setAttribute('aria-current', 'true');
+      form.querySelector('[data-localization-current]').textContent = chosen.dataset.short;
+      const details = form.querySelector('details');
+      details.open = false;
+      details.querySelector('summary').focus();
+    });
+  </script>
+</body>
+</html>

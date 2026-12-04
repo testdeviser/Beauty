@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Contrast checker for the color schemes in prototype/assets/tokens.css.
+  Contrast checker for the color schemes in theme/assets/tokens.css.
   Usage: node tools/contrast-check.mjs
   Exits with code 1 if any pair fails, so it can run in CI.
 
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const css = readFileSync(join(here, '..', 'prototype', 'assets', 'tokens.css'), 'utf8');
+const css = readFileSync(join(here, '..', 'theme', 'assets', 'tokens.css'), 'utf8');
 
 const schemes = [];
 const blockPattern = /\.color-scheme-(\d+)\s*\{([^}]*)\}/g;
