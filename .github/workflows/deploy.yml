@@ -29,8 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Folder on the FTP server, relative to where the FTP login opens. No leading/trailing slash.
-      # Empty "" = the FTP login's root folder (/).
-      FTP_DIR: ""
+      # The FTP login opens in the site's /design/ folder, so "beauty" = https://tdcatalog.com/design/beauty/
+      FTP_DIR: "beauty"
       FTP_HOST: ${{ secrets.FTP_SERVER }}
       FTP_USER: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
