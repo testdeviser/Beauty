@@ -150,7 +150,7 @@ Open issues (check these first next session):
 
 ### 2026-12-03: Hero categories set to six (home-v2)
 - (Later trimmed to three, see the last bullet.) Hero slides and the "Shop by category" rail covered: Skincare, Makeup, Haircare, Body Care, Fragrance, Beauty Sets (Sun care dropped; Gift sets renamed Beauty Sets, button now /collections/beauty-sets).
-- New placeholder art (original SVGs, same style as the others): demo/product-shampoo-pump.svg, product-body-butter.svg, product-perfume.svg. Replace with real FAIR photos.
+- New placeholder art (original SVGs, same style as the others): demo/product-shampoo-pump.svg, product-perfume.svg (product-body-butter.svg removed 4 Dec 2026, unused). Replace with real FAIR photos.
 - Rail with 6 tabs fits at 1440×900 (343–679px, clear of the counter). Counter reads 06.
 - FAIR hero word moved to top: 40% (was 46%).
 - Collection list (home-v2) switched from "Shop by concern" to "Shop by category": same six categories, 6 columns, heading "Everything your ritual needs", "All categories" → /collections. New block setting image_fit (cover|contain): contain shows cut-out product shots whole on a soft tint (used for Fragrance + Beauty Sets).
