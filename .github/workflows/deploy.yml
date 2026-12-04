@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Folder on the FTP server, relative to where the FTP login opens. No leading/trailing slash.
-      FTP_DIR: "CHANGE-ME"
+      FTP_DIR: "public_html/beauty"
       FTP_HOST: ${{ secrets.FTP_HOST }}
       FTP_USER: ${{ secrets.FTP_USER }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
