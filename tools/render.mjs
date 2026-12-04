@@ -20,8 +20,8 @@ import { dirname, join } from 'node:path';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const THEME = join(ROOT, 'theme');
 
-/** URL of a preview page -> template name. pages/home-v2.html is kept as an old link to the home page. */
-export const PAGE_ALIASES = { 'home-v2': 'index' };
+/** Old preview addresses that now forward to the page at the site root. */
+export const OLD_PAGES = { 'pages/index.html': '../index.html', 'pages/home-v2.html': '../index.html' };
 
 const read = (...p) => readFileSync(join(THEME, ...p), 'utf8');
 const readJson = (...p) => {
@@ -59,8 +59,12 @@ function renderGroup(data, headTags, label) {
     .join('\n\n');
 }
 
-export function renderPage(name) {
-  const template = PAGE_ALIASES[name] || name;
+/**
+  Pages are served from the site root (index.html, product.html, ...), next to assets/ and demo/.
+  Theme files use ../assets/ and ../demo/ (correct inside theme/layout and theme/sections, as the
+  Liquid team sees them); only the assembled page is changed to assets/ and demo/.
+*/
+export function renderPage(template) {
   if (!existsSync(join(THEME, 'templates', `${template}.json`))) return null;
   const headTags = [];
   let html = read('layout', 'theme.html');
@@ -80,5 +84,12 @@ export function renderPage(name) {
   html = html.replace(/^([ \t]*)\{\{\s*content_for_header\s*\}\}[ \t]*$/m, (_, pad) => unique.map((t) => pad + t).join('\n'));
 
   const title = template === 'index' ? 'Home' : template.replace(/[-.]/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
-  return html.replace(/\{\{\s*page_title\s*\}\}/g, `${title}: FAIR (prototype)`);
+  return html
+    .replace(/\{\{\s*page_title\s*\}\}/g, `${title}: FAIR (prototype)`)
+    .replace(/\.\.\/(assets|demo)\//g, '$1/');
+}
+
+/** Small page that forwards an old address to its new one. */
+export function redirectPage(to) {
+  return `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Moved</title>\n  <meta http-equiv="refresh" content="0; url=${to}">\n  <link rel="canonical" href="${to}">\n</head>\n<body>\n  <p>This page moved: <a href="${to}">${to}</a></p>\n</body>\n</html>\n`;
 }

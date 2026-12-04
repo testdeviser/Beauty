@@ -18,7 +18,7 @@ Double-click `tools/Start Preview.command`, or run:
 node tools/serve.mjs
 ```
 
-Then open http://localhost:8080/pages/index.html (home page) or http://localhost:8080 (style guide).
+Then open http://localhost:8080 (home page) or http://localhost:8080/styleguide.html (style guide).
 Pages are put together from `theme/` on every refresh. Stop with Ctrl+C.
 
 Check color contrast after changing any color scheme:
@@ -31,7 +31,7 @@ node tools/contrast-check.mjs
 
 Every push to `main` builds the site (`node tools/build.mjs` into `dist/`) and uploads the changed files to
 https://tdcatalog.com/design/beauty/ (GitHub Actions, `.github/workflows/deploy.yml`).
-Home page: https://tdcatalog.com/design/beauty/pages/index.html
+Home page: https://tdcatalog.com/design/beauty/index.html (style guide: /styleguide.html)
 
 ## Folder structure
 
@@ -40,9 +40,10 @@ theme/                  THE WORK FOLDER (Shopify theme layout, see theme/README.
   layout/theme.html     -> layout/theme.liquid: page shell, shared CSS/JS
   sections/*.html       -> sections/*.liquid: one file per section, + header-group.json
   templates/*.json      -> templates/*.json: which sections each page shows (index.json = home)
+                           Preview address: index.json -> /index.html, product.json -> /product.html
   assets/               -> assets/ (flat): tokens.css, base.css, theme.js, section-*.css/js, component-*.css/js
   demo/                 demo store images and video (uploaded in the Shopify admin, not theme files)
-styleguide/index.html   Style guide: tokens, type, color schemes, buttons, forms, motion demo
+styleguide/index.html   Style guide (previewed at /styleguide.html): tokens, type, color schemes, buttons, forms
 docs/
   section-inventory.md  Every page and section, with build status
   motion-plan.md        One row per animated element: trigger, timing, tech, reduced-motion fallback

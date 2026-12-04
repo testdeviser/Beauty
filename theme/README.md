@@ -2,7 +2,9 @@
 
 This folder has the same layout as a Shopify theme. The design team builds every page here in plain
 HTML/CSS/JS; the Liquid team converts each file into its `.liquid` counterpart with the same name and place.
-The same files run the local preview and the online preview (https://tdcatalog.com/design/beauty/).
+The same files run the local preview (http://localhost:8080/) and the online preview (https://tdcatalog.com/design/beauty/index.html).
+The preview serves pages from the site root, so it changes `../assets/` to `assets/` in the assembled page only;
+the files here keep `../assets/`, which is correct inside this folder.
 
 | Here | Becomes in the theme | Notes |
 |---|---|---|
@@ -33,7 +35,7 @@ Shared files for every page are in `layout/theme.html`: `tokens.css`, `base.css`
 
 - One section = one file in `sections/`, file name = Shopify section name (lowercase, hyphens).
 - New page type: add `templates/<type>.json` (e.g. `product.json`, `collection.json`) listing its sections.
-  It shows at `/pages/<type>.html`.
+  It shows at `/<type>.html` (home: `/index.html`).
 - Section CSS/JS: `assets/section-<name>.css/js`. Shared parts: `assets/component-<name>.css/js`.
 - Start each section with its SECTION comment (settings, blocks, Liquid notes) and mark editable values
   with `setting:` / `block:` comments.

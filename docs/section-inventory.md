@@ -1,7 +1,7 @@
 # Section and page inventory
 
 All files live in `theme/` (Shopify layout). "File" below = `theme/sections/<name>.html`; pages = `theme/templates/<type>.json`,
-previewed at `/pages/<type>.html`. Home = `templates/index.json` (the old split-hero home.html was removed on 4 Dec 2026).
+previewed at `/<type>.html` (home: `/index.html`). Home = `templates/index.json` (the old split-hero home.html was removed on 4 Dec 2026).
 
 Status: `todo` / `wip` / `review` / `handed over`
 
