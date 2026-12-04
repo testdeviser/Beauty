@@ -11,7 +11,7 @@
 #   and deletes files that were deleted in git. Files that exist only on the server are never touched.
 #   If .deploy-sha is missing (first deploy), every file in prototype/ is uploaded once.
 #
-# Secrets used (Settings → Secrets and variables → Actions): FTP_HOST, FTP_USER, FTP_PASSWORD
+# Secrets used (Settings → Secrets and variables → Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 name: Deploy prototype to FTP
 
 on:
@@ -30,8 +30,8 @@ jobs:
     env:
       # Folder on the FTP server, relative to where the FTP login opens. No leading/trailing slash.
       FTP_DIR: "public_html/beauty"
-      FTP_HOST: ${{ secrets.FTP_HOST }}
-      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_HOST: ${{ secrets.FTP_SERVER }}
+      FTP_USER: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
     steps:
       - name: Get the code (with history, to compare commits)
@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           for v in FTP_HOST FTP_USER FTP_PASSWORD; do
-            if [ -z "${!v}" ]; then echo "::error::Secret $v is missing"; exit 1; fi
+            if [ -z "${!v}" ]; then echo "::error::Secret for $v is missing (repo secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)"; exit 1; fi
           done
           if [ -z "$FTP_DIR" ] || [ "$FTP_DIR" = "CHANGE-ME" ]; then
             echo "::error::Set FTP_DIR at the top of .github/workflows/deploy.yml"; exit 1
