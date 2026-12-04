@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "stage-hero": {
+      "type": "stage-hero",
+      "settings": {}
+    },
+    "statement": {
+      "type": "statement",
+      "settings": {}
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "settings": {}
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {}
+    },
+    "ingredient-spotlight": {
+      "type": "ingredient-spotlight",
+      "settings": {}
+    },
+    "routine-steps": {
+      "type": "routine-steps",
+      "settings": {}
+    }
+  },
+  "order": [
+    "stage-hero",
+    "statement",
+    "collection-list",
+    "featured-collection",
+    "ingredient-spotlight",
+    "routine-steps"
+  ]
+}

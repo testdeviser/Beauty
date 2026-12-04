@@ -1,0 +1,63 @@
+<!--
+  HANDOVER FILE -> sections/statement.liquid
+  Generated from prototype/pages/home-v2.html by tools/build-handover.mjs. Do not edit here: change the prototype and re-run.
+
+  Put at the top of sections/statement.liquid:
+    {{ 'section-statement.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'section-statement.js' | asset_url }}" type="module" defer></script>
+  Shared files (already in layout/theme.liquid): tokens.css, base.css, theme.js
+  Settings, blocks and Liquid notes: see the SECTION comment below. Add the {% schema %} from it.
+-->
+
+<!--
+  SECTION: statement   (sections/statement.liquid)
+  Settings:
+    color_scheme   (color_scheme, default scheme-1)
+    scroll_reveal  (checkbox, default true): words light up while scrolling (off = static, normal height)
+    card_image     (image_picker, optional) + card_label (text) + card_meta (text) + card_link (url)
+  Blocks (rendered inline, in order, inside one <p>; max 12):
+    text          richtext fragment (inline_richtext; links allowed)
+    inline_image  image_picker, decorative (alt=""), shown as a small rounded pill
+    inline_icon   select: drop | leaf | sparkle | sun, decorative (aria-hidden)
+  Liquid: put data-statement-inline on image and icon blocks so they light up in order.
+  Film (optional, home v2):
+    video          (video: Shopify-hosted, uploaded in Files; NOT video_url, YouTube/Vimeo cannot do this effect)
+                   Liquid: {{ section.settings.video | video_tag: autoplay: false, loop: true, muted: true,
+                   playsinline: true, preload: 'none', image_size: '1920x' }} (poster comes from video.preview_image)
+    video_label    (text, default "The texture film"): small caption chip on the video
+    video_alt      (text): accessible name for the video (it has no audio, so no captions are needed)
+    When a video is set, the section adds data-film and a taller track (--statement-track: 350vh):
+    words light up quickly over the first quarter of the scroll, then the film rises from the bottom as an
+    arch-topped card and grows to the full screen width (section-statement.js). It plays muted,
+    only while visible, with a pause button (WCAG 2.2.2). Reduced motion / animations off: the film
+    sits below the text at 16:9, does not autoplay, and the button plays it.
+-->
+<scroll-statement class="statement color-scheme-1" id="Statement" data-film style="--statement-track: 350vh;">
+  <div class="statement__track">
+    <div class="statement__stage page-width">
+      <p class="statement__text">
+        <!-- block: text -->FAIR makes slow skincare
+        <!-- block: inline_icon (drop) --><span class="statement__inline statement__icon" data-statement-inline aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3c3.6 4.4 6 7.9 6 11a6 6 0 0 1-12 0c0-3.1 2.4-6.6 6-11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+        <!-- block: text -->for every skin tone, from
+        <!-- block: inline_image --><span class="statement__inline statement__pill" data-statement-inline><img src="../demo/statement-texture.svg" alt="" width="240" height="120" loading="lazy"></span>
+        <!-- block: text -->ceramides and <a href="/pages/ingredients">clinically proven actives</a>
+        <!-- block: inline_icon (leaf) --><span class="statement__inline statement__icon" data-statement-inline aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <!-- block: text -->to cold-pressed plant oils. Fragrance-free, without compromising on texture or <a href="/pages/routines">ritual</a>.
+      </p>
+
+      <!-- Optional card (card_image, card_label, card_meta, card_link): left empty on this page, so not rendered -->
+
+      <!-- Film: rises from the bottom once the words are lit, then grows to full width (setting: video) -->
+      <div class="statement__film" data-statement-film>
+        <video class="statement__film-video" src="../demo/texture-film.mp4" poster="../demo/texture-film-poster.jpg"
+               muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
+               width="1920" height="1080" aria-label="Texture film: slow close-ups of cream swirls, serum drops and silky peach curves"></video>
+        <span class="statement__film-label"><!-- setting: video_label -->The texture film</span>
+        <button type="button" class="statement__film-toggle" data-film-toggle aria-label="Pause video" aria-pressed="false">
+          <svg class="icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-play" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</scroll-statement>

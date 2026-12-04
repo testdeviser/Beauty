@@ -1,0 +1,256 @@
+/*
+  Section: ingredient-spotlight
+  -----------------------------
+  DESKTOP ONLY for now. Beauty-specific section (uniqueness). Dark Espresso band by default.
+  Left: heading + a numbered list of actives (ARIA tablist). Right: a tall arch photo of the
+  selected active with a light info card (description, source, strength, "Found in" product link).
+
+  Motion: on change the photo settles from 1.06 scale and the card rises in (Level 1, CSS only; replays
+  because panels switch from display:none). Section content reveals on scroll (Level 2).
+  Reduced motion / animations off: instant.
+  Depends on tokens.css, base.css and component-tabs.js.
+*/
+
+.ingredients {
+  display: block;
+  padding-block: calc(var(--section-spacing) * 1.25);
+}
+
+.ingredients__inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-9);
+  align-items: center;
+}
+
+/* ---------- Intro + list ---------- */
+.ingredients__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-foreground-muted);
+}
+
+.ingredients__eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background-color: var(--color-line-accent);
+}
+
+.ingredients__heading {
+  margin-block: var(--space-4);
+  font-size: var(--heading-2);
+}
+
+.ingredients__heading em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.ingredients__text {
+  max-width: 32rem;
+  color: var(--color-foreground-muted);
+}
+
+.ingredients__tabs {
+  display: grid;
+  margin-block: var(--space-7) var(--space-5);
+  border-bottom: var(--border-width) solid color-mix(in srgb, var(--color-border) 45%, transparent);
+}
+
+.ingredients__tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: baseline;
+  gap: var(--space-4);
+  min-height: var(--tap-target);
+  padding: var(--space-4) 0;
+  border: 0;
+  border-top: var(--border-width) solid color-mix(in srgb, var(--color-border) 45%, transparent);
+  background: none;
+  color: var(--color-foreground-muted);
+  text-align: start;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+/* Gold line that grows under the selected active */
+.ingredients__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--color-line-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-editorial) var(--ease-emphasis);
+}
+
+.ingredients__tab:hover,
+.ingredients__tab[aria-selected="true"] {
+  color: var(--color-foreground);
+}
+
+.ingredients__tab[aria-selected="true"]::after {
+  transform: none;
+}
+
+.ingredients__num {
+  font-family: var(--font-heading-family);
+  font-size: var(--heading-6);
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.ingredients__name {
+  font-family: var(--font-heading-family);
+  font-size: var(--heading-4);
+  line-height: 1.1;
+  transition: transform var(--duration-base) var(--ease-emphasis);
+}
+
+.ingredients__tab[aria-selected="true"] .ingredients__name {
+  transform: translateX(0.5rem);
+}
+
+.ingredients__line {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.ingredients__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-size: var(--text-sm);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.ingredients__all:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Stage: photo + info card ---------- */
+.ingredients__stage {
+  position: relative;
+}
+
+.ingredients__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: end;
+}
+
+.ingredients__panel[hidden] {
+  display: none;
+}
+
+.ingredients__media {
+  position: relative;
+  width: min(100%, 30rem);
+  aspect-ratio: 4 / 5;
+  max-height: 44rem;
+  border-radius: 999px 999px var(--radius-media) var(--radius-media);
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+/* Thin gold arch outline, offset like a frame */
+.ingredients__media::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-3);
+  border: var(--border-width) solid color-mix(in srgb, #ffffff 55%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ingredients__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+}
+
+.ingredients__card {
+  position: absolute;
+  left: 0;
+  bottom: var(--space-8);
+  width: min(22rem, 46%);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background-color: #fbf7f3;
+  color: #2b1e1a;
+  box-shadow: 0 2rem 3rem -1.5rem rgb(0 0 0 / 0.45);
+}
+
+.ingredients__card-title {
+  font-size: var(--heading-4);
+}
+
+.ingredients__card-text {
+  margin-top: var(--space-3);
+  color: #66524b;
+  font-size: var(--text-sm);
+}
+
+.ingredients__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+  padding-block: var(--space-4);
+  border-block: var(--border-width) solid #e6dcd3;
+}
+
+.ingredients__facts dt {
+  color: #66524b;
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.ingredients__facts dd {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--heading-6);
+}
+
+.ingredients__card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-bold);
+  text-decoration-color: #b8875a;
+}
+
+.ingredients__card-link:focus-visible {
+  outline-color: #2b1e1a;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-animations="off"]) .ingredients__panel .ingredients__media img {
+    animation: ingredients-settle 1.2s var(--ease-emphasis) both;
+  }
+
+  :root:not([data-animations="off"]) .ingredients__panel .ingredients__card {
+    animation: ingredients-card var(--duration-editorial) var(--ease-emphasis) 120ms both;
+  }
+}
+
+@keyframes ingredients-settle {
+  from { transform: scale(1.06); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes ingredients-card {
+  from { transform: translateY(1.5rem); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}

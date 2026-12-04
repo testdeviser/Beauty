@@ -14,7 +14,7 @@ cd prototype
 python3 -m http.server 8080
 ```
 
-Then open http://localhost:8080 (style guide) or http://localhost:8080/pages/home.html.
+Then open http://localhost:8080 (style guide) or http://localhost:8080/pages/home-v2.html (home page).
 
 Check color contrast after changing any color scheme:
 
@@ -33,14 +33,32 @@ prototype/
     theme.js            Motion preference, reveal on scroll, on-demand GSAP loader
     section-*.css/js    One file per section (added as sections are built)
     component-*.css/js  Shared components (cards, drawer, swatches...)
-  sections/             One HTML file per section prototype, named as the future Shopify section
-  pages/                Full page assemblies (home, product, collection...)
+  demo/                 Demo store images and video (uploaded in the Shopify admin, not theme files)
+  pages/                Full page assemblies: home-v2.html (home), later product, collection...
+handover/               GENERATED for the developer team, laid out like a Shopify theme (do not edit):
+  layout/theme.html     -> layout/theme.liquid
+  sections/*.html       -> sections/*.liquid, one per section, + header-group.json
+  templates/index.json  -> templates/index.json (section order of the home page)
+  assets/               -> assets/ (only the files the page uses)
 docs/
   section-inventory.md  Every page and section, with build status
   motion-plan.md        One row per animated element: trigger, timing, tech, reduced-motion fallback
 tools/
   contrast-check.mjs    Checks every color scheme against WCAG contrast ratios
+  build-handover.mjs    Splits a prototype page into handover/ (Shopify folder layout)
 ```
+
+## Handing over to the developer team
+
+Each section in a page starts with a comment `SECTION: <name>   (sections/<name>.liquid)` followed by its
+settings and blocks. Keep that comment when adding a section; the build script uses it to cut the page apart.
+
+```
+node tools/build-handover.mjs          # rebuilds handover/ from prototype/pages/home-v2.html
+```
+
+Then give the developers the `handover/` folder (or this GitHub repo). `handover/README.md` lists every section
+with its CSS/JS. The prototype page itself is never changed by the script.
 
 ## Rules (summary of the guidelines doc)
 
@@ -60,4 +78,4 @@ tools/
 3. States: empty, no image, long text, short text; mobile, tablet, desktop.
 4. Interaction notes: keyboard, focus, ARIA, custom events, reduced-motion behavior (link the motion-plan row).
 5. Lighthouse (mobile) and axe check passed on the page using it.
-# Beauty
+6. Run `node tools/build-handover.mjs` and commit the updated `handover/` folder.

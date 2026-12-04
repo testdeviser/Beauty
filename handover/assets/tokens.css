@@ -1,0 +1,195 @@
+/*
+  Design tokens
+  -------------
+  In the Shopify theme this file becomes a Liquid snippet (for example snippets/css-variables.liquid)
+  rendered in <head>, with each value below replaced by a theme setting.
+  The comment after each token names the future setting so the Liquid team can map it.
+
+  Color values are STARTING VALUES. Run `node tools/contrast-check.mjs` after any change.
+*/
+
+:root {
+  /* Typography: families come from font_picker settings. Prototype values are previews only. */
+  --font-heading-family: "Cormorant", "Times New Roman", serif; /* setting: type_heading_font (font_picker), default cormorant_n5 */
+  --font-heading-weight: 500;
+  --font-heading-style: normal;
+  --font-body-family: "Jost", "Helvetica Neue", Arial, sans-serif; /* setting: type_body_font (font_picker), default jost_n4 */
+  --font-body-weight: 400;
+  --font-body-weight-bold: 600; /* loaded via font_modify in the theme */
+  --font-body-style: normal;
+
+  --font-heading-scale: 1; /* setting: heading_scale (range 0.8 - 1.4) */
+  --font-body-scale: 1; /* setting: body_scale (range 0.9 - 1.2) */
+
+  /* Fluid type scale (mobile 360px to desktop 1440px) */
+  --text-xs: calc(0.75rem * var(--font-body-scale));
+  --text-sm: calc(0.875rem * var(--font-body-scale));
+  --text-base: calc(1rem * var(--font-body-scale));
+  --text-lg: calc(clamp(1.0625rem, 1rem + 0.25vw, 1.25rem) * var(--font-body-scale));
+
+  --heading-6: calc(clamp(1rem, 0.95rem + 0.2vw, 1.125rem) * var(--font-heading-scale));
+  --heading-5: calc(clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem) * var(--font-heading-scale));
+  --heading-4: calc(clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem) * var(--font-heading-scale));
+  --heading-3: calc(clamp(1.75rem, 1.5rem + 1vw, 2.5rem) * var(--font-heading-scale));
+  --heading-2: calc(clamp(2.25rem, 1.85rem + 1.75vw, 3.5rem) * var(--font-heading-scale));
+  --heading-1: calc(clamp(2.75rem, 2.1rem + 2.9vw, 5rem) * var(--font-heading-scale));
+
+  --line-height-body: 1.6;
+  --line-height-heading: 1.1;
+  --letter-spacing-heading: -0.01em;
+  --letter-spacing-caps: 0.12em;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Section spacing: per-section padding settings override these */
+  --section-spacing: clamp(3rem, 2rem + 4vw, 6rem); /* setting: spacing_sections (range) */
+
+  /* Layout */
+  --page-width: 90rem; /* 1440px; setting: page_width (select) */
+  --page-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --grid-columns: 12;
+  --grid-gap: clamp(1rem, 0.75rem + 1vw, 2rem); /* setting: spacing_grid_horizontal (range) */
+
+  /* Shape */
+  --radius-button: 999px; /* setting: buttons_radius (range 0 - 40) */
+  --radius-input: 0.5rem; /* setting: inputs_radius */
+  --radius-card: 0.75rem; /* setting: card_corner_radius */
+  --radius-media: 0.75rem; /* setting: media_radius */
+  --border-width: 1px;
+  /* Decorative hairlines (announcement bar, header, hero seam). Never used for text, so no contrast requirement. Setting: accent_line_color */
+  --color-line-accent: #b8875a;
+
+  /*
+    Paper grain: very faint CSS-only noise on the light schemes (1-3). Decorative, about 3% visible,
+    never behind text in a way that changes contrast. Setting: background_texture (checkbox, default on).
+    Default OFF in Clean Cream; Liquid: when on, output <html data-texture="on">.
+  */
+  --paper-grain: none;
+  --paper-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.09'/%3E%3C/svg%3E");
+
+  /* Accessibility */
+  --tap-target: 44px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  /* Motion (see docs/motion-plan.md) */
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-editorial: 800ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-distance: 24px;
+  --reveal-stagger: 60ms;
+}
+
+/* Animations off: OS setting or theme setting (html[data-animations="off"]) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-editorial: 0.01ms;
+    --reveal-distance: 0px;
+    --reveal-stagger: 0ms;
+  }
+}
+
+:root[data-animations="off"] {
+  --duration-fast: 0.01ms;
+  --duration-base: 0.01ms;
+  --duration-editorial: 0.01ms;
+  --reveal-distance: 0px;
+  --reveal-stagger: 0ms;
+}
+
+/*
+  Color schemes
+  -------------
+  Shopify color_scheme_group setting. Each section gets a "Color scheme" select;
+  the theme outputs one class per scheme. Every background has a matching foreground (required).
+  Keep the variable names identical across schemes.
+*/
+:root,
+.color-scheme-1 {
+  /* White: default page (Clean Cream) */
+  --color-background: #ffffff;
+  --color-foreground: #2b1e1a;
+  --color-foreground-muted: #66524b;
+  --color-foreground-faint: #918884; /* large text only (3:1): scroll-reveal statement */
+  --color-accent: #9c4a4f;
+  --color-button: #2b1e1a;
+  --color-button-text: #ffffff;
+  --color-secondary-button: transparent;
+  --color-secondary-button-text: #2b1e1a;
+  --color-border: #8c7770;
+  --color-surface: #f7f1ea;
+}
+
+.color-scheme-2 {
+  /* Warm cream: alternate bands (collections, routine, announcement) */
+  --color-background: #f7f1ea;
+  --color-foreground: #2b1e1a;
+  --color-foreground-muted: #5c4842;
+  --color-foreground-faint: #8b7c77; /* large text only (3:1): scroll-reveal statement */
+  --color-accent: #873b42;
+  --color-button: #2b1e1a;
+  --color-button-text: #f7f1ea;
+  --color-secondary-button: transparent;
+  --color-secondary-button-text: #2b1e1a;
+  --color-border: #7d6660;
+  --color-surface: #ffffff;
+}
+
+.color-scheme-3 {
+  /* Nude clay: tinted bands (collections) */
+  --color-background: #e4d1bf;
+  --color-foreground: #2b1e1a;
+  --color-foreground-muted: #544336;
+  --color-foreground-faint: #7a6c61; /* large text only (3:1): scroll-reveal statement */
+  --color-accent: #74452a;
+  --color-button: #74452a;
+  --color-button-text: #ffffff;
+  --color-secondary-button: transparent;
+  --color-secondary-button-text: #2b1e1a;
+  --color-border: #735f50;
+  --color-surface: #f6ece2;
+}
+
+.color-scheme-4 {
+  /* Espresso: dark */
+  --color-background: #2b1e1a;
+  --color-foreground: #fbf7f3;
+  --color-foreground-muted: #cdbfb8;
+  --color-foreground-faint: #766c68; /* large text only (3:1): scroll-reveal statement */
+  --color-accent: #e7b8b0;
+  --color-button: #f3e1dc;
+  --color-button-text: #2b1e1a;
+  --color-secondary-button: transparent;
+  --color-secondary-button-text: #fbf7f3;
+  --color-border: #a8958c;
+  --color-surface: #3a2a25;
+}
+
+.color-scheme-5 {
+  /* Rose clay: accent bands */
+  --color-background: #9c4a4f;
+  --color-foreground: #ffffff;
+  --color-foreground-muted: #f8eceb;
+  --color-foreground-faint: #d6b5b7; /* large text only (3:1): scroll-reveal statement */
+  --color-accent: #fbf7f3;
+  --color-button: #ffffff;
+  --color-button-text: #8a3d44;
+  --color-secondary-button: transparent;
+  --color-secondary-button-text: #ffffff;
+  --color-border: #f1cfcc;
+  --color-surface: #8e4247;
+}

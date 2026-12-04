@@ -1,0 +1,107 @@
+<!--
+  HANDOVER FILE -> sections/collection-list.liquid
+  Generated from prototype/pages/home-v2.html by tools/build-handover.mjs. Do not edit here: change the prototype and re-run.
+
+  Put at the top of sections/collection-list.liquid:
+    {{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+  Shared files (already in layout/theme.liquid): tokens.css, base.css, theme.js
+  Settings, blocks and Liquid notes: see the SECTION comment below. Add the {% schema %} from it.
+-->
+
+<!--
+  SECTION: collection-list   (sections/collection-list.liquid)  Home v2 preset: "Shop by category" (any collections work: categories, concerns, skin types)
+  Matches the hero's halo frame: round photo with an offset thin gold ring and a small sparkle.
+  Settings:
+    color_scheme   (color_scheme, home v2: scheme-2 Warm cream)
+    eyebrow (text), heading (inline_richtext, h2), view_all_label (text) + view_all_link (url, default /collections)
+    columns        (range 3 - 6, default 5; home v2: 6): items per row on desktop
+    show_count     (checkbox, default true): "{{ collection.all_products_count }} products"
+  Blocks: collection (min 1, max 6)
+    collection (collection), image (image_picker, optional: overrides collection.featured_image)
+    image_fit (select: cover | contain, default cover): contain = whole image on a soft tint, for cut-out product shots
+  Liquid:
+    - Image: block image or collection.featured_image; image_url width 600, widths "200, 300, 400, 600",
+      sizes="(min-width: 990px) 12rem, 30vw", loading="lazy"; object-position from image.presentation.focal_point.
+      Any image ratio works: it is cropped to the circle, never stretched. No image: placeholder_svg_tag.
+    - alt="": the collection name is the link text, so the image is decorative.
+-->
+<section class="collection-list color-scheme-2" id="Collections" aria-labelledby="CollectionsHeading">
+  <div class="page-width">
+    <header class="collection-list__head" data-reveal-group>
+      <p class="eyebrow collection-list__eyebrow" data-reveal>Shop by category</p>
+      <h2 class="collection-list__heading" id="CollectionsHeading" data-reveal>Everything your ritual <em>needs</em></h2>
+      <a class="collection-list__all" href="/collections" data-reveal>All categories
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </header>
+
+    <ul class="collection-list__row" role="list" data-reveal-group style="--columns: 6;">
+      <!-- block: collection (Skincare) -->
+      <li class="collection-chip" data-reveal>
+        <a class="collection-chip__link" href="/collections/skincare">
+          <span class="collection-chip__visual">
+            <svg class="collection-chip__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.4"/><path d="M86 15c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+            <span class="collection-chip__media"><img src="../demo/hero-serums-peach.jpg" alt="" width="3200" height="1829" loading="lazy" style="--focal: 30% 50%;"></span>
+          </span>
+          <span class="collection-chip__name">Skincare</span>
+          <span class="collection-chip__count">24 products</span>
+        </a>
+      </li>
+      <!-- block: collection (Makeup) -->
+      <li class="collection-chip" data-reveal>
+        <a class="collection-chip__link" href="/collections/makeup">
+          <span class="collection-chip__visual">
+            <svg class="collection-chip__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.4"/><path d="M86 15c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+            <span class="collection-chip__media"><img src="../demo/left_banner_new.png" alt="" width="1184" height="1328" loading="lazy" style="--focal: 45% 22%;"></span>
+          </span>
+          <span class="collection-chip__name">Makeup</span>
+          <span class="collection-chip__count">18 products</span>
+        </a>
+      </li>
+      <!-- block: collection (Haircare) -->
+      <li class="collection-chip" data-reveal>
+        <a class="collection-chip__link" href="/collections/haircare">
+          <span class="collection-chip__visual">
+            <svg class="collection-chip__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.4"/><path d="M86 15c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+            <span class="collection-chip__media"><img src="../demo/banner-pump-bottle.jpg" alt="" width="1600" height="2400" loading="lazy" style="--focal: 50% 45%;"></span>
+          </span>
+          <span class="collection-chip__name">Haircare</span>
+          <span class="collection-chip__count">12 products</span>
+        </a>
+      </li>
+      <!-- block: collection (Body Care) -->
+      <li class="collection-chip" data-reveal>
+        <a class="collection-chip__link" href="/collections/body-care">
+          <span class="collection-chip__visual">
+            <svg class="collection-chip__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.4"/><path d="M86 15c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+            <span class="collection-chip__media"><img src="../demo/banner-peach-curves.jpg" alt="" width="1600" height="2400" loading="lazy" style="--focal: 50% 50%;"></span>
+          </span>
+          <span class="collection-chip__name">Body Care</span>
+          <span class="collection-chip__count">10 products</span>
+        </a>
+      </li>
+      <!-- block: collection (Fragrance) -->
+      <li class="collection-chip" data-reveal>
+        <a class="collection-chip__link" href="/collections/fragrance">
+          <span class="collection-chip__visual">
+            <svg class="collection-chip__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.4"/><path d="M86 15c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+            <span class="collection-chip__media collection-chip__media--contain"><img src="../demo/product-perfume.svg" alt="" width="400" height="800" loading="lazy" style="--focal: 50% 50%;"></span>
+          </span>
+          <span class="collection-chip__name">Fragrance</span>
+          <span class="collection-chip__count">8 products</span>
+        </a>
+      </li>
+      <!-- block: collection (Beauty Sets) -->
+      <li class="collection-chip" data-reveal>
+        <a class="collection-chip__link" href="/collections/beauty-sets">
+          <span class="collection-chip__visual">
+            <svg class="collection-chip__ring" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.4"/><path d="M86 15c.25 2 1.1 2.85 3.1 3.1-2 .25-2.85 1.1-3.1 3.1-.25-2-1.1-2.85-3.1-3.1 2-.25 2.85-1.1 3.1-3.1Z"/></svg>
+            <span class="collection-chip__media collection-chip__media--contain"><img src="../demo/product-duo-photo.png" alt="" width="1341" height="1024" loading="lazy" style="--focal: 50% 50%;"></span>
+          </span>
+          <span class="collection-chip__name">Beauty Sets</span>
+          <span class="collection-chip__count">4 sets</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

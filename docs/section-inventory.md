@@ -1,13 +1,15 @@
 # Section and page inventory
 
+Home page = `pages/home-v2.html` (the first version, `home.html` with the split-screen hero, was removed on 4 Dec 2026).
+Handover copies of finished sections: `handover/sections/` (run `node tools/build-handover.mjs`).
+
 Status: `todo` / `wip` / `review` / `handed over`
 
 ## Required templates (Theme Store)
 
 | Page | Prototype file | Lighthouse-scored | Status |
 |---|---|---|---|
-| Home | pages/home.html | Yes | wip (header group, hero, statement; desktop only) |
-| Home v2 (alternative) | pages/home-v2.html | Yes | wip: stage hero, statement, collection list, bestsellers, ingredient spotlight, routine steps; desktop only |
+| Home | pages/home-v2.html | Yes | wip: stage hero, statement, collection list, bestsellers, ingredient spotlight, routine steps; desktop only |
 | Product | pages/product.html | Yes | todo |
 | Collection | pages/collection.html | Yes | todo |
 | Cart page + cart drawer | pages/cart.html | No | todo |
@@ -25,16 +27,15 @@ Status: `todo` / `wip` / `review` / `handed over`
 
 | Section | File | Status | Notes |
 |---|---|---|---|
-| Announcement bar | pages/home.html (header group) | wip: desktop done | No countdowns or fake urgency. Up to 3 messages, arrows, pausable autoplay (default on, 5s), White scheme on home v2 (optional scheme gradient supported), uppercase text between gold hairlines, optional link with arrow |
-| Header | pages/home.html (header group) | wip: desktop done, mobile todo | Editorial split: main menu spread on the left, centered logo, secondary menu + Search / currency / language / account / cart on the right. Small uppercase tracked links. Items with children open a full-width menu panel (columns + optional image card block). Search panel with popular-search chips (menu setting), country/language selectors, spaced-capitals text logo with gold rule (left out on the home page: hide_logo_on_home), frosted-glass bar once scrolled, gold reading-progress line, cart count bubble (listens for `cart:updated`), `<shopify-account>` placeholder, transparent mode, sticky modes |
+| Announcement bar | pages/home-v2.html (header group) | wip: desktop done | No countdowns or fake urgency. Up to 3 messages, arrows, pausable autoplay (default on, 5s), White scheme on home v2 (optional scheme gradient supported), uppercase text between gold hairlines, optional link with arrow |
+| Header | pages/home-v2.html (header group) | wip: desktop done, mobile todo | Editorial split: main menu spread on the left, centered logo, secondary menu + Search / currency / language / account / cart on the right. Small uppercase tracked links. Items with children open a full-width menu panel (columns + optional image card block). Search panel with popular-search chips (menu setting), country/language selectors, spaced-capitals text logo with gold rule (left out on the home page: hide_logo_on_home), frosted-glass bar once scrolled, gold reading-progress line, cart count bubble (listens for `cart:updated`), `<shopify-account>` placeholder, transparent mode, sticky modes |
 | Footer | sections/footer.html | todo | Menus, newsletter, social icons, country/language selectors, payment icons |
 
 ## Standard content sections
 
 | Section | File | Status |
 |---|---|---|
-| Hero (split-screen slideshow) | pages/home.html | wip: desktop done, mobile todo | 1 - 4 slides, two images each; curved seam with a thin gold line that bends toward the pointer (setting: seam_style straight | curve, seam_color); stacked wordmark on the seam, drawn in each half and blended into the photos (h1 is visually hidden text); corner collection links; controls pill (prev, counter + progress, next, pause); wipe between slides; optional autoplay |
-| Statement (scroll-reveal, Vonder-style) | pages/home.html | wip: desktop done, mobile todo |
+| Statement (scroll-reveal, Vonder-style) | pages/home-v2.html | wip: desktop done, mobile todo |
 | Stage hero (center stage product + shade switcher) | pages/home-v2.html | wip: desktop done, mobile todo |
 | Featured collection carousel ("Bestsellers") | pages/home-v2.html | wip: desktop done, mobile todo | Layout full_width (heading row + edge-to-edge row) or split; card shape rounded or arch; native scroll-snap, arrows, gold progress line, quick add |
 | Slideshow (pausable, prev/next) | sections/slideshow.html | todo |

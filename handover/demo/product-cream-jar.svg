@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" width="400" height="800">
+  <!-- Demo product illustration (placeholder for a merchant's product photo). Original artwork, free to use. -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f3e3cf"/><stop offset="0.45" stop-color="#e2c6a3"/><stop offset="1" stop-color="#b89470"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c6e43"/><stop offset="0.3" stop-color="#e9cf9f"/><stop offset="0.55" stop-color="#b8875a"/><stop offset="0.8" stop-color="#f1dcb4"/><stop offset="1" stop-color="#8a5f38"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.2" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="96" y="470" width="208" height="64" rx="14" fill="url(#gold)"/>
+  <path d="M100 540 H300 V720 Q300 770 250 770 H150 Q100 770 100 720 Z" fill="url(#body)"/>
+  <rect x="100" y="540" width="200" height="230" fill="url(#shine)"/>
+  <rect x="134.0" y="600" width="132" height="104" rx="4" fill="#fbf7f3" opacity="0.94"/>
+  <text x="200" y="644" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="32" letter-spacing="5" fill="#2b1e1a">FAIR</text>
+  <line x1="182" y1="658" x2="218" y2="658" stroke="#b8875a" stroke-width="1.5"/>
+  <text x="200" y="680" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="9" letter-spacing="2.2" fill="#5c4842">CERAMIDE NIGHT</text>
+  <text x="200" y="694" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="8" letter-spacing="2" fill="#5c4842">50 ML</text>
+</svg>
