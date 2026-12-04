@@ -3,7 +3,7 @@
 # Actions tab → "Deploy prototype to FTP" → Run workflow.
 #
 # What goes up: only the CONTENTS of prototype/ (so prototype/pages/home-v2.html
-# lands at <FTP_DIR>/pages/home-v2.html). docs/, tools/, README etc. never upload.
+# lands at <FTP_DIR>/pages/home-v2.html, or /pages/home-v2.html when FTP_DIR is empty). docs/, tools/, README etc. never upload.
 #
 # How it knows what changed:
 #   After each successful deploy, the commit id is saved on the server in <FTP_DIR>/.deploy-sha.
@@ -29,7 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Folder on the FTP server, relative to where the FTP login opens. No leading/trailing slash.
-      FTP_DIR: "public_html/beauty"
+      # Empty "" = the FTP login's root folder (/).
+      FTP_DIR: ""
       FTP_HOST: ${{ secrets.FTP_SERVER }}
       FTP_USER: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
@@ -46,14 +47,15 @@ jobs:
           for v in FTP_HOST FTP_USER FTP_PASSWORD; do
             if [ -z "${!v}" ]; then echo "::error::Secret for $v is missing (repo secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)"; exit 1; fi
           done
-          if [ -z "$FTP_DIR" ] || [ "$FTP_DIR" = "CHANGE-ME" ]; then
+          if [ "$FTP_DIR" = "CHANGE-ME" ]; then
             echo "::error::Set FTP_DIR at the top of .github/workflows/deploy.yml"; exit 1
           fi
 
           # Accept the host with or without ftp:// and trailing slash
           HOST="${FTP_HOST#ftp://}"; HOST="${HOST#ftps://}"; HOST="${HOST%/}"
           DIR="${FTP_DIR#/}"; DIR="${DIR%/}"
-          ROOT="ftp://$HOST/$DIR"
+          if [ -n "$DIR" ]; then ROOT="ftp://$HOST/$DIR"; PFX="$DIR/"; else ROOT="ftp://$HOST"; PFX=""; fi
+          echo "Deploying to: /${PFX}"
           SRC="prototype"
 
           ftp() { curl -sS --fail --retry 2 --connect-timeout 30 --user "$FTP_USER:$FTP_PASSWORD" "$@"; }
@@ -90,7 +92,7 @@ jobs:
             case "$(basename "$rel")" in .DS_Store) continue ;; esac
             if [ "$status" = "D" ]; then
               echo "Deleting  $rel"
-              ftp "ftp://$HOST/" -Q "DELE $DIR/$rel" -o /dev/null || echo "::warning::Could not delete $rel (maybe already gone)"
+              ftp "ftp://$HOST/" -Q "DELE ${PFX}$rel" -o /dev/null || echo "::warning::Could not delete $rel (maybe already gone)"
               echo "- 🗑 $rel" >> "$GITHUB_STEP_SUMMARY"
               deleted=$((deleted+1))
             else
