@@ -9,6 +9,8 @@
 # uploaded file with its fingerprint. Files whose fingerprint changed are uploaded, files no longer
 # in the build are deleted, everything else on the server is left alone.
 # No manifest on the server (first run) = everything is uploaded once.
+# Files listed in the manifest but missing on the server (e.g. deleted by hand) are uploaded again:
+# every deploy lists the server folders it uses and checks.
 #
 # Secrets used (Settings → Secrets and variables → Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 name: Deploy preview to FTP
@@ -72,11 +74,19 @@ jobs:
             echo "### Full deploy of $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           fi
 
+          # 3) What is really on the server: list each folder the build uses
+          : > "$RUNNER_TEMP/on-server"
+          cut -c43- "$RUNNER_TEMP/new-manifest" | sed -n 's|/[^/]*$||p' | sort -u | sed 's|$|/|' > "$RUNNER_TEMP/dirs"
+          echo "" >> "$RUNNER_TEMP/dirs"   # the top folder itself
+          while IFS= read -r d; do
+            ftp --list-only "$ROOT/$(urlpath "$d")" 2>/dev/null | tr -d '\r' | sed "s|^|$d|" >> "$RUNNER_TEMP/on-server" || true
+          done < "$RUNNER_TEMP/dirs"
+
           uploaded=0; deleted=0
-          # Upload new and changed files
+          # Upload new, changed and missing files
           while IFS= read -r line; do
             path="${line:42}"
-            if ! grep -qxF -- "$line" "$RUNNER_TEMP/old-manifest"; then
+            if ! grep -qxF -- "$line" "$RUNNER_TEMP/old-manifest" || ! grep -qxF -- "$path" "$RUNNER_TEMP/on-server"; then
               echo "Uploading $path"
               ftp --ftp-create-dirs -T "dist/$path" "$ROOT/$(urlpath "$path")"
               echo "- ⬆ $path" >> "$GITHUB_STEP_SUMMARY"
@@ -97,7 +107,7 @@ jobs:
             fi
           done < "$RUNNER_TEMP/old-manifest"
 
-          # 3) Remember what is live now (only reached if every upload succeeded)
+          # 4) Remember what is live now (only reached if every upload succeeded)
           ftp --ftp-create-dirs -T "$RUNNER_TEMP/new-manifest" "$ROOT/.deploy-manifest"
           echo "Done: $uploaded uploaded, $deleted deleted."
           echo "**$uploaded uploaded, $deleted deleted**" >> "$GITHUB_STEP_SUMMARY"
