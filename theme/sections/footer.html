@@ -1,0 +1,182 @@
+<link rel="stylesheet" href="../assets/section-footer.css">
+<script type="module" src="../assets/section-footer.js"></script>
+
+<!--
+  SECTION: footer   (sections/footer.liquid, in sections/footer-group.json)
+  Layout: a scrolling call-to-action band on blush, then two espresso cards side by side. A narrow blush notch
+  drops between them at the top and ends in a rounded tip, so they read as two cards that merge into one
+  footer. A legal bar runs along the bottom.
+  Settings:
+    band_color          (color, default #f1d9d4): page colour behind the cards (blush)
+    marquee_text        (text, default "Ready for your glow?"), marquee_link_label (text, default "Shop bestsellers"),
+    marquee_link        (url, default /collections/bestsellers), marquee_speed (range 20 - 80 s, default 40)
+    show_newsletter     (checkbox, default true), newsletter_heading (inline_richtext)
+    menu_1 / menu_2 / menu_3 (link_list): column headings come from the menu titles
+    care_heading (text), care_text (richtext): customer care hours (no invented phone numbers or emails)
+    social links: from settings.social_*_link in theme settings (only filled ones show), as icons in the row above
+                        the bottom bar, with the payment marks (shop.enabled_payment_types) on the right
+    show_clock          (checkbox, default true), clock_city (text, default "Mumbai"), clock_timezone (text, default
+                        "Asia/Kolkata"): live local time in the bottom bar
+    show_back_to_top    (checkbox, default true)
+  Liquid:
+    - Newsletter: {% form 'customer', id: 'FooterNewsletter' %} with contact[tags]=newsletter, contact[first_name],
+      contact[email]; consent checkbox is required. form.posted_successfully? shows the thank-you line (role status),
+      form.errors render under the fields (aria-describedby).
+    - Policies: shop.policies (privacy, terms, refund, shipping), copyright = shop.name + current year.
+    - "Powered by Shopify": {{ powered_by_link }}. Payment icons: shop.enabled_payment_types | payment_type_svg_tag.
+  Motion: the band scrolls (pauses on hover / focus, has a pause button, and is still with reduced motion or
+  animations off). Columns reveal on scroll (Level 2).
+-->
+<footer class="site-footer" id="SiteFooter" style="--footer-band: #f1d9d4;">
+  <!-- ---------- Call-to-action band ---------- -->
+  <footer-marquee class="site-footer__marquee" style="--marquee-duration: 40s;">
+    <div class="site-footer__marquee-track" data-marquee-track>
+      <div class="site-footer__marquee-group">
+        <p class="site-footer__marquee-text">Ready for your <em>glow</em>?</p>
+        <a class="site-footer__pill" href="/collections/bestsellers">
+          <span class="site-footer__pill-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 1c.7 5.6 3.1 8 8.7 9-5.6.7-8 3.1-9 8.7-.7-5.6-3.1-8-8.7-9C6.6 9 9 6.6 10 1Z"/></svg></span>
+          <span class="site-footer__pill-label">Shop bestsellers</span>
+        </a>
+        <span class="site-footer__marquee-star" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 1c.7 5.6 3.1 8 8.7 9-5.6.7-8 3.1-9 8.7-.7-5.6-3.1-8-8.7-9C6.6 9 9 6.6 10 1Z"/></svg></span>
+        <p class="site-footer__marquee-text">Kind to <em>every</em> skin tone</p>
+        <a class="site-footer__pill" href="/pages/routine-quiz">
+          <span class="site-footer__pill-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 1c.7 5.6 3.1 8 8.7 9-5.6.7-8 3.1-9 8.7-.7-5.6-3.1-8-8.7-9C6.6 9 9 6.6 10 1Z"/></svg></span>
+          <span class="site-footer__pill-label">Find your ritual</span>
+        </a>
+        <span class="site-footer__marquee-star" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 1c.7 5.6 3.1 8 8.7 9-5.6.7-8 3.1-9 8.7-.7-5.6-3.1-8-8.7-9C6.6 9 9 6.6 10 1Z"/></svg></span>
+      </div>
+      <!-- the script copies the group here (aria-hidden, links taken out of the tab order) so the loop is seamless -->
+    </div>
+    <button type="button" class="site-footer__marquee-toggle" data-marquee-toggle aria-pressed="false" aria-label="Pause scrolling text">
+      <svg class="icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="icon-play" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5L5 3.5Z" fill="currentColor"/></svg>
+    </button>
+  </footer-marquee>
+
+  <!-- ---------- Cards ---------- -->
+  <div class="site-footer__frame">
+    <div class="site-footer__cards">
+      <!-- Left card: brand + newsletter -->
+      <section class="site-footer__card site-footer__card--news" aria-labelledby="FooterNewsHeading">
+        <a class="site-footer__mark" href="/" aria-label="FAIR home">
+          <span aria-hidden="true">F</span>
+        </a>
+
+        <h2 class="site-footer__news-heading" id="FooterNewsHeading">
+          <span class="site-footer__dot" aria-hidden="true"></span>
+          First look at new formulas, rituals &amp; <em>members-only</em> edits
+        </h2>
+
+        <!-- Liquid: {% form 'customer', id: 'FooterNewsletter', class: 'site-footer__form' %} -->
+        <form class="site-footer__form" id="FooterNewsletter" action="/contact#FooterNewsletter" method="post" novalidate data-newsletter>
+          <input type="hidden" name="form_type" value="customer">
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="site-footer__field">
+            <label class="visually-hidden" for="FooterName">First name</label>
+            <input class="site-footer__input" type="text" id="FooterName" name="contact[first_name]" autocomplete="given-name" placeholder="First name">
+          </div>
+          <div class="site-footer__field">
+            <label class="visually-hidden" for="FooterEmail">Email</label>
+            <input class="site-footer__input" type="email" id="FooterEmail" name="contact[email]" autocomplete="email" placeholder="Email" required aria-describedby="FooterEmailError">
+            <p class="site-footer__error" id="FooterEmailError" data-error="email" hidden>Enter an email address like name@example.com.</p>
+          </div>
+          <div class="site-footer__consent">
+            <input type="checkbox" id="FooterConsent" name="contact[accepts_marketing]" required aria-describedby="FooterConsentError">
+            <label for="FooterConsent">I agree to the <a href="/policies/privacy-policy">privacy policy</a> and to hear from FAIR by email.</label>
+            <p class="site-footer__error" id="FooterConsentError" data-error="consent" hidden>Tick the box to join.</p>
+          </div>
+          <button type="submit" class="site-footer__pill site-footer__pill--light">
+            <span class="site-footer__pill-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 1c.7 5.6 3.1 8 8.7 9-5.6.7-8 3.1-9 8.7-.7-5.6-3.1-8-8.7-9C6.6 9 9 6.6 10 1Z"/></svg></span>
+            <span class="site-footer__pill-label">Join the FAIR list</span>
+          </button>
+          <p class="site-footer__success" role="status" data-success></p>
+        </form>
+      </section>
+
+      <!-- Right card: navigation, care, social -->
+      <div class="site-footer__card site-footer__card--nav">
+        <div class="site-footer__columns" data-reveal-group>
+          <nav class="site-footer__col" aria-labelledby="FooterMenu1" data-reveal>
+            <h2 class="site-footer__col-heading" id="FooterMenu1">Shop</h2>
+            <ul role="list">
+              <li><a href="/collections/skincare">Skincare</a></li>
+              <li><a href="/collections/makeup">Makeup</a></li>
+              <li><a href="/collections/haircare">Haircare</a></li>
+              <li><a href="/collections/body-care">Body Care</a></li>
+              <li><a href="/collections/fragrance">Fragrance</a></li>
+              <li><a href="/collections/beauty-sets">Beauty Sets</a></li>
+            </ul>
+          </nav>
+          <nav class="site-footer__col" aria-labelledby="FooterMenu2" data-reveal>
+            <h2 class="site-footer__col-heading" id="FooterMenu2">FAIR</h2>
+            <ul role="list">
+              <li><a href="/pages/our-story">Our story</a></li>
+              <li><a href="/pages/ingredients">Ingredients</a></li>
+              <li><a href="/pages/routines">Routines</a></li>
+              <li><a href="/blogs/journal">Journal</a></li>
+            </ul>
+          </nav>
+          <nav class="site-footer__col" aria-labelledby="FooterMenu3" data-reveal>
+            <h2 class="site-footer__col-heading" id="FooterMenu3">Help</h2>
+            <ul role="list">
+              <li><a href="/pages/contact">Contact us</a></li>
+              <li><a href="/policies/shipping-policy">Shipping</a></li>
+              <li><a href="/policies/refund-policy">Returns</a></li>
+              <li><a href="/pages/faq">FAQs</a></li>
+            </ul>
+          </nav>
+          <div class="site-footer__col site-footer__col--care" data-reveal>
+            <h2 class="site-footer__col-heading">Customer care</h2>
+            <p class="site-footer__care-title">We&rsquo;re here to help</p>
+            <p class="site-footer__care-text">Monday to Saturday<br>10 am &ndash; 7 pm IST</p>
+            <p class="site-footer__care-title">Free shipping</p>
+            <p class="site-footer__care-text">On orders over &#8377;2,000<br>Easy 30-day returns</p>
+          </div>
+        </div>
+
+        <!-- ---------- Social + payment row (inside the right card, under the menus) ----------
+          Social: theme settings social_facebook_link, social_twitter_link, social_instagram_link, social_pinterest_link,
+          social_youtube_link (only filled ones show). Payment marks: shop.enabled_payment_types | payment_type_svg_tag
+          (Shopify serves the official artwork; the SVGs below are prototype stand-ins). -->
+        <div class="site-footer__extras">
+          <ul class="site-footer__icons" role="list" aria-label="FAIR on social media">
+            <li><a class="site-footer__icon" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="FAIR on Facebook (opens in a new tab)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.6V21h3Z"/></svg></a></li>
+            <li><a class="site-footer__icon" href="https://x.com/" target="_blank" rel="noopener" aria-label="FAIR on X (opens in a new tab)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a></li>
+            <li><a class="site-footer__icon" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="FAIR on Instagram (opens in a new tab)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.2"/></svg></a></li>
+            <li><a class="site-footer__icon" href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="FAIR on Pinterest (opens in a new tab)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12.3 2.5c-5.2 0-7.9 3.7-7.9 6.8 0 1.9.7 3.5 2.2 4.1.3.1.5 0 .6-.3l.2-.9c.1-.3 0-.4-.2-.7-.5-.6-.8-1.3-.8-2.3 0-3 2.2-5.6 5.8-5.6 3.2 0 4.9 1.9 4.9 4.5 0 3.4-1.5 6.3-3.8 6.3-1.2 0-2.2-1-1.9-2.3.4-1.5 1.1-3.1 1.1-4.2 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9l-1.5 6.4c-.4 1.9-.1 4.2 0 4.4 0 .1.2.2.3.1.1-.1 1.4-1.8 1.9-3.4l.7-2.9c.4.7 1.5 1.4 2.7 1.4 3.6 0 6-3.3 6-7.6 0-3.3-2.8-6.4-7.1-6.4Z"/></svg></a></li>
+            <li><a class="site-footer__icon" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="FAIR on YouTube (opens in a new tab)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a></li>
+          </ul>
+          <div class="site-footer__payments">
+            <p class="site-footer__pay-label">We accept</p>
+            <ul class="site-footer__pay-list" role="list" aria-label="Payment methods">
+            <li><svg class="site-footer__pay-icon" role="img" aria-label="Visa" viewBox="0 0 38 24" focusable="false"><rect width="38" height="24" rx="3" fill="#1434cb"/><text x="19" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" font-style="italic" fill="#fff" letter-spacing=".3">VISA</text></svg></li>
+            <li><svg class="site-footer__pay-icon" role="img" aria-label="Mastercard" viewBox="0 0 38 24" focusable="false"><rect width="38" height="24" rx="3" fill="#252525"/><circle cx="15" cy="12" r="6.5" fill="#eb001b"/><circle cx="23" cy="12" r="6.5" fill="#f79e1b"/><path d="M19 6.9a6.5 6.5 0 0 1 0 10.2 6.5 6.5 0 0 1 0-10.2Z" fill="#ff5f00"/></svg></li>
+            <li><svg class="site-footer__pay-icon" role="img" aria-label="American Express" viewBox="0 0 38 24" focusable="false"><rect width="38" height="24" rx="3" fill="#1f72cd"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" letter-spacing=".2">AMEX</text></svg></li>
+            <li><svg class="site-footer__pay-icon" role="img" aria-label="RuPay" viewBox="0 0 38 24" focusable="false"><rect width="38" height="24" rx="3" fill="#fff"/><text x="17" y="15.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" font-style="italic" fill="#0f4c91">RuPay</text><path d="M29 7.5l3 4.5-3 4.5z" fill="#f47920"/><path d="M27 7.5l3 4.5-3 4.5z" fill="#0f8a3c"/></svg></li>
+            <li><svg class="site-footer__pay-icon" role="img" aria-label="UPI" viewBox="0 0 38 24" focusable="false"><rect width="38" height="24" rx="3" fill="#fff"/><text x="16" y="15.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" font-style="italic" fill="#5f6368">UPI</text><path d="M25 7l3.5 5-3.5 5z" fill="#f47920"/><path d="M28 7l3.5 5-3.5 5z" fill="#0f8a3c"/></svg></li>
+            <li><svg class="site-footer__pay-icon" role="img" aria-label="PayPal" viewBox="0 0 38 24" focusable="false"><rect width="38" height="24" rx="3" fill="#fff"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" font-style="italic" fill="#003087">Pay<tspan fill="#009cde">Pal</tspan></text></svg></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- Bottom bar ---------- -->
+    <div class="site-footer__bar">
+      <p class="site-footer__meta">
+        <span>&copy; <span data-year>2026</span> FAIR</span>
+        <span class="site-footer__meta-star" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 1c.7 5.6 3.1 8 8.7 9-5.6.7-8 3.1-9 8.7-.7-5.6-3.1-8-8.7-9C6.6 9 9 6.6 10 1Z"/></svg></span>
+        <span data-clock data-timezone="Asia/Kolkata" data-city="Mumbai">Mumbai (IST)</span>
+      </p>
+      <ul class="site-footer__legal" role="list">
+        <li><a href="/policies/privacy-policy">Privacy policy</a></li>
+        <li><a href="/policies/terms-of-service">Terms</a></li>
+        <li><a href="/policies/refund-policy">Refunds</a></li>
+      </ul>
+      <p class="site-footer__powered"><a href="https://www.shopify.com" rel="nofollow">Powered by Shopify</a></p>
+      <a class="site-footer__top" href="#MainContent" data-back-to-top aria-label="Back to top">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M8 13V3m-4.5 4.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>

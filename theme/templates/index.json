@@ -23,6 +23,10 @@
     "routine-steps": {
       "type": "routine-steps",
       "settings": {}
+    },
+    "customer-stories": {
+      "type": "customer-stories",
+      "settings": {}
     }
   },
   "order": [
@@ -31,6 +35,7 @@
     "collection-list",
     "featured-collection",
     "ingredient-spotlight",
-    "routine-steps"
+    "routine-steps",
+    "customer-stories"
   ]
 }

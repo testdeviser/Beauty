@@ -1,0 +1,607 @@
+/*
+  Section: footer
+  ---------------
+  Blush band (--footer-band) with a scrolling call to action, then two espresso cards. Between the cards a
+  narrow blush notch drops from the top and ends in a rounded tip (the bridge below it is dark with a
+  half-circle cut out of its top), so the two cards merge into one panel. Bottom bar: copyright, live clock,
+  policies, "Powered by Shopify", back to top.
+  Depends on tokens.css and base.css. Colours: espresso #2b1e1a (scheme 4), blush band, rose / peach / nude tiles.
+*/
+
+.site-footer {
+  --footer-dark: #2b1e1a;
+  --footer-ink: #fbf7f3;
+  --footer-muted: #cdbfb8;
+  --footer-field: #3a2a25;
+  --footer-light: #f1d9d4;
+  --footer-radius: 1.75rem;
+  --footer-gap: 1rem; /* width of the notch between the cards */
+  --footer-notch: 7rem; /* how far the notch drops before its rounded tip */
+  --footer-inset: clamp(0.75rem, 1.2vw, 1.25rem);
+
+  background-color: var(--footer-band);
+  color: var(--footer-ink);
+}
+
+/* ---------- Call-to-action band ---------- */
+.site-footer__marquee {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  color: var(--footer-dark);
+}
+
+.site-footer__marquee-track {
+  display: flex;
+  width: max-content;
+  animation: footer-marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+.site-footer__marquee:is(:hover, :focus-within) .site-footer__marquee-track,
+.site-footer__marquee[data-paused] .site-footer__marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes footer-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.site-footer__marquee-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  padding-right: clamp(1.25rem, 2.2vw, 2.25rem);
+}
+
+.site-footer__marquee-text {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.site-footer__marquee-text em {
+  font-style: italic;
+}
+
+.site-footer__marquee-star {
+  display: inline-grid;
+  width: clamp(1.5rem, 1rem + 1vw, 2.25rem);
+  color: var(--footer-dark);
+}
+
+.site-footer__marquee-star svg,
+.site-footer__pill-icon svg,
+.site-footer__meta-star svg {
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+/* Pause / play for the moving band (WCAG 2.2.2) */
+.site-footer__marquee-toggle {
+  position: absolute;
+  right: var(--footer-inset);
+  bottom: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--footer-dark) 30%, transparent);
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--footer-band) 85%, #ffffff);
+  color: var(--footer-dark);
+  cursor: pointer;
+}
+
+.site-footer__marquee-toggle svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.site-footer__marquee-toggle .icon-play,
+.site-footer__marquee-toggle[aria-pressed="true"] .icon-pause {
+  display: none;
+}
+
+.site-footer__marquee-toggle[aria-pressed="true"] .icon-play {
+  display: block;
+}
+
+/* ---------- Pill button: square star tile + label (the reference's split button) ---------- */
+.site-footer__pill {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0.2rem;
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--footer-ink);
+  font-family: var(--font-body-family);
+  font-size: var(--text-base);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.site-footer__pill-icon,
+.site-footer__pill-label {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.75rem;
+  background-color: var(--footer-dark);
+  transition:
+    transform var(--duration-base) var(--ease-emphasis),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.site-footer__pill-icon {
+  justify-content: center;
+  width: var(--tap-target);
+  padding: 0.7rem;
+}
+
+.site-footer__pill-label {
+  padding: 0 1.1rem;
+}
+
+.site-footer__pill:hover .site-footer__pill-icon {
+  transform: rotate(90deg);
+}
+
+.site-footer__pill:hover .site-footer__pill-label {
+  transform: translateX(0.15rem);
+}
+
+.site-footer__pill--light {
+  color: var(--footer-dark);
+}
+
+.site-footer__pill--light .site-footer__pill-icon,
+.site-footer__pill--light .site-footer__pill-label {
+  background-color: var(--footer-light);
+}
+
+.site-footer__pill--light:hover .site-footer__pill-label {
+  background-color: #ffffff;
+}
+
+/* ---------- Cards and notch ---------- */
+.site-footer__frame {
+  margin-inline: var(--footer-inset);
+}
+
+.site-footer__cards {
+  display: grid;
+  grid-template-columns: minmax(20rem, 5fr) 8fr;
+  column-gap: var(--footer-gap);
+}
+
+.site-footer__card {
+  position: relative;
+  border-radius: var(--footer-radius) var(--footer-radius) 0 0;
+  background-color: var(--footer-dark);
+  padding: clamp(2.5rem, 4vw, 3.75rem) clamp(1.75rem, 4vw, 3.75rem) clamp(2.5rem, 4vw, 3.5rem);
+}
+
+/* Bridge under the notch: dark, with a half circle cut from its top = the notch's rounded tip */
+.site-footer__card--news::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--footer-notch) - var(--footer-gap) / 2);
+  bottom: 0;
+  left: calc(100% - 1px); /* 1px overlap each side hides the hairline seam */
+  width: calc(var(--footer-gap) + 2px);
+  background: radial-gradient(circle at 50% 0, transparent calc(var(--footer-gap) / 2 - 0.5px), var(--footer-dark) calc(var(--footer-gap) / 2));
+}
+
+/* ---------- Left card: brand + newsletter ---------- */
+.site-footer__mark {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.6rem;
+  background-color: var(--footer-light);
+  color: var(--footer-dark);
+  font-family: var(--font-heading-family);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform var(--duration-base) var(--ease-emphasis);
+}
+
+.site-footer__mark span {
+  translate: 0 0.08em;
+}
+
+.site-footer__mark:hover {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.site-footer__news-heading {
+  position: relative;
+  max-width: 22rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-left: 1.1rem;
+  font-family: var(--font-body-family);
+  font-size: var(--text-lg);
+  font-weight: var(--font-body-weight);
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--footer-ink);
+}
+
+.site-footer__news-heading em {
+  font-family: var(--font-heading-family);
+  font-size: 1.15em;
+  font-style: italic;
+}
+
+.site-footer__dot {
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--footer-light);
+}
+
+.site-footer__form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 22rem;
+  margin-top: var(--space-5);
+}
+
+.site-footer__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background-color: var(--footer-field);
+  color: var(--footer-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.site-footer__input::placeholder {
+  color: #b3a49c;
+}
+
+.site-footer__input:hover {
+  background-color: #43312b;
+}
+
+.site-footer__input:focus-visible {
+  outline: 2px solid var(--footer-light);
+  outline-offset: 2px;
+}
+
+.site-footer__input[aria-invalid="true"] {
+  border-color: #f0a7a0;
+}
+
+.site-footer__consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.6rem;
+  align-items: start;
+  margin-block: 0.25rem 0.75rem;
+  color: var(--footer-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.site-footer__consent input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--footer-light);
+}
+
+.site-footer__consent a {
+  color: var(--footer-light);
+}
+
+.site-footer__consent .site-footer__error {
+  grid-column: 2;
+}
+
+.site-footer__error {
+  margin-top: 0.35rem;
+  color: #f4b4ad;
+  font-size: var(--text-xs);
+}
+
+.site-footer__success:empty {
+  display: none;
+}
+
+.site-footer__success {
+  color: var(--footer-light);
+  font-size: var(--text-sm);
+}
+
+.site-footer__form .site-footer__pill {
+  justify-self: start;
+}
+
+/* ---------- Right card: columns, care, social ---------- */
+.site-footer__card--nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-7);
+  padding-top: calc(var(--footer-notch) + 1.5rem);
+}
+
+.site-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr);
+  gap: var(--space-6);
+}
+
+.site-footer__col-heading {
+  margin-bottom: var(--space-4);
+  color: #a8958c;
+  font-family: var(--font-body-family);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight);
+  letter-spacing: 0.04em;
+}
+
+.site-footer__col ul {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.site-footer__col a {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.2rem;
+  color: var(--footer-ink);
+  text-decoration: none;
+  transition: transform var(--duration-base) var(--ease-emphasis), color var(--duration-fast) var(--ease-standard);
+}
+
+/* hover: a small star slides in and the link nudges right */
+.site-footer__col a::before {
+  content: "";
+  position: absolute;
+  left: -0.95rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  background-color: var(--footer-light);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.4) rotate(-90deg);
+  transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-emphasis);
+}
+
+.site-footer__col a:hover {
+  color: var(--footer-light);
+  transform: translateX(0.9rem);
+}
+
+.site-footer__col a:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1) rotate(0);
+}
+
+.site-footer__care-title {
+  color: var(--footer-ink);
+}
+
+.site-footer__care-text {
+  margin-top: 0.15rem;
+  margin-bottom: var(--space-4);
+  color: #b3a49c;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* ---------- Social icons + payment marks ---------- */
+/* Sits at the bottom of the right card, under the menus (the card is a column with space-between) */
+.site-footer__extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgb(251 247 243 / 0.12);
+}
+
+.site-footer__icons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.site-footer__icon {
+  display: grid;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border: 1px solid rgb(251 247 243 / 0.16);
+  border-radius: 50%;
+  color: var(--footer-ink);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-base) var(--ease-emphasis);
+}
+
+.site-footer__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentColor;
+}
+
+.site-footer__icon:hover {
+  border-color: var(--footer-light);
+  background-color: var(--footer-light);
+  color: var(--footer-dark);
+  transform: translateY(-0.2rem);
+}
+
+.site-footer__payments {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.site-footer__pay-label {
+  color: #b3a49c;
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.site-footer__pay-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.site-footer__pay-icon {
+  display: block;
+  width: 2.75rem;
+  height: auto;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 1px rgb(251 247 243 / 0.1);
+}
+
+/* ---------- Bottom bar ---------- */
+.site-footer__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-5) clamp(1.75rem, 4vw, 3.75rem);
+  border-top: 1px solid rgb(251 247 243 / 0.12);
+  background-color: var(--footer-dark);
+  color: #b3a49c;
+  font-size: var(--text-sm);
+}
+
+.site-footer__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-footer__meta-star {
+  display: inline-grid;
+  width: 0.7rem;
+  color: var(--footer-light);
+}
+
+.site-footer__legal {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.site-footer__bar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer__bar a:hover {
+  color: var(--footer-ink);
+}
+
+.site-footer__powered {
+  margin-left: auto;
+}
+
+.site-footer__top {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background-color: var(--footer-field);
+  color: var(--footer-ink) !important;
+  transition: transform var(--duration-base) var(--ease-emphasis), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.site-footer__top svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.site-footer__top:hover {
+  transform: translateY(-0.25rem);
+  background-color: #4a3731;
+}
+
+/* Focus ring on the dark panel */
+.site-footer__frame :is(a, button, input):focus-visible {
+  outline: 2px solid var(--footer-light);
+  outline-offset: 3px;
+}
+
+/* ---------- Reduced motion / animations off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__marquee-track {
+    animation: none;
+  }
+
+  .site-footer__marquee-toggle {
+    display: none;
+  }
+}
+
+:root[data-animations="off"] .site-footer__marquee-track {
+  animation: none;
+}
+
+:root[data-animations="off"] .site-footer__marquee-toggle {
+  display: none;
+}
+
+/* ---------- Smaller screens: cards stack, the notch becomes a gap ---------- */
+@media (max-width: 989px) {
+  .site-footer__cards {
+    grid-template-columns: 1fr;
+    row-gap: var(--footer-gap);
+  }
+
+  .site-footer__card--news::after {
+    display: none;
+  }
+
+  .site-footer__card {
+    border-radius: var(--footer-radius);
+  }
+
+  .site-footer__card--nav {
+    padding-top: clamp(2.5rem, 4vw, 3.75rem);
+    border-radius: var(--footer-radius) var(--footer-radius) 0 0;
+  }
+
+  .site-footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__bar {
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .site-footer__powered {
+    margin-left: 0;
+  }
+}

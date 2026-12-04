@@ -11,7 +11,14 @@
     image_ratio        (select: adapt | portrait | square, default portrait): cards keep one ratio even when product
                        images have mixed ratios (Theme Store requirement); images use object-fit: contain
     show_secondary_image (checkbox, default false), show_vendor (checkbox, default false)
-    show_rating        (checkbox, default false): reads product.metafields.reviews.rating (no app dependency)
+    show_rating        (checkbox, default true): stars + review count from product.metafields.reviews.rating and
+                       reviews.rating_count (standard metafields any review app fills; hidden when empty)
+    show_filters       (checkbox, default true): filter chips built from the product types in the collection
+                       ("All" + one chip per type, with counts). Only shown when there are 2+ types.
+    show_rank          (checkbox, default true): large "01, 02…" numeral in each tile, in collection order
+                       (the merchant's manual sort is the ranking; never invented sales figures)
+    show_wishlist      (checkbox, default true): heart toggle. Theme-only: saved in localStorage
+                       (key "fair:wishlist"), no account needed. A wishlist app can replace it.
     quick_add          (checkbox, default true)
     layout             (select: full_width | split, default full_width) -> data-layout. full_width = heading row on top
                        (text left, view-all + arrows right), product row runs edge to edge of the screen, starting
@@ -25,9 +32,14 @@
     - Badges: "Sale" (compare_at_price > price), "Sold out" (not available; quick add disabled with "Sold out"),
       "New" only from a product tag the merchant sets. Never stock counts or timers (fake urgency is banned).
     - Quick add: single-variant products post to /cart/add.js (Ajax API) and fire document "cart:updated";
-      multi-variant products link to the product page ("Choose shade").
+      multi-variant products link to the product page ("Choose shade"). Shows the price on the button.
+    - Shade swatches: one button per value of the "Shade"/"Color" option (max 4 + "+N"); data-tone = a light tint of
+      the swatch colour (Liquid: color_mix with the scheme background). Picking one tints the tile, names the shade
+      and points the "Choose shade" link at that variant (?variant=id).
+    - Card data-category = product.type | handleize (filters match on it).
     - Images: image_url width 800, widths "300, 450, 600, 800", sizes="(min-width: 990px) 22vw, 45vw", loading="lazy".
-    - Carousel: native scroll-snap; prev/next buttons only scroll; no autoplay. Empty state: placeholder_svg_tag cards.
+    - Carousel: native scroll-snap; prev/next buttons and mouse drag only scroll; no autoplay.
+      Empty state: placeholder_svg_tag cards.
 -->
 <featured-collection class="featured-collection color-scheme-1" id="Bestsellers" data-layout="full" data-card="rounded">
   <div class="featured-collection__inner page-width">
@@ -48,89 +60,157 @@
       </div>
     </div>
 
+    <!-- Filter chips (setting: show_filters). Buttons with aria-pressed; the live count is announced politely. -->
+    <div class="featured-collection__filters" role="group" aria-label="Filter bestsellers" data-reveal>
+      <button type="button" class="featured-collection__chip" data-filter="all" aria-pressed="true">All <span class="featured-collection__chip-count">6</span></button>
+      <button type="button" class="featured-collection__chip" data-filter="skincare" aria-pressed="false">Skincare <span class="featured-collection__chip-count">4</span></button>
+      <button type="button" class="featured-collection__chip" data-filter="sun-care" aria-pressed="false">Sun care <span class="featured-collection__chip-count">1</span></button>
+      <button type="button" class="featured-collection__chip" data-filter="lips" aria-pressed="false">Lips <span class="featured-collection__chip-count">1</span></button>
+      <p class="visually-hidden" role="status" data-filter-status></p>
+    </div>
+
     <div class="featured-collection__rail">
       <ul class="featured-collection__track" id="BestsellersTrack" role="list" aria-label="Bestsellers" tabindex="0" data-track data-reveal-group>
       <!-- product card 1 -->
-      <li class="product-card" data-reveal style="--card-tone: #f2dcd8;">
+      <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #f7e3d2;">
         <div class="product-card__media">
-          <img src="../demo/product-serum-rose.svg" alt="FAIR Peptide Glow Serum, a glass dropper bottle with rose-tinted serum" width="400" height="800" loading="lazy">
+          <span class="product-card__rank" aria-hidden="true">01</span>
+          <img src="../demo/product-serum-fair.png" alt="FAIR Radiant Renewal Serum, a peach frosted glass dropper bottle with a rose-gold collar, beside an orange slice" width="571" height="1024" loading="lazy" style="--img-shift: -17.9%;">
           <span class="product-card__badge">New</span>
-          <a class="product-card__quick" href="/products/peptide-glow-serum" aria-label="Choose shade: Peptide Glow Serum">Choose shade</a>
+          <button type="button" class="product-card__wish" data-wishlist="radiant-renewal-serum" aria-pressed="false" aria-label="Save Radiant Renewal Serum to your wishlist">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+          </button>
+          <a class="product-card__quick" href="/products/radiant-renewal-serum" data-variant-link aria-label="Choose shade: Radiant Renewal Serum">Choose shade
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
         <div class="product-card__info">
-          <p class="product-card__note">Peptides + ceramides</p>
-          <h3 class="product-card__title"><a href="/products/peptide-glow-serum">Peptide Glow Serum</a></h3>
+          <p class="product-card__note">Vitamin C + hyaluronic acid</p>
+          <h3 class="product-card__title"><a href="/products/radiant-renewal-serum">Radiant Renewal Serum</a></h3>
+          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.8;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.8 out of 5 from 1,284 reviews</span><span aria-hidden="true">4.8 <span class="product-card__reviews">(1,284)</span></span></p>
           <p class="product-card__price"><span class="visually-hidden">Regular price</span>From ₹2,450</p>
-          <p class="product-card__shades"><span class="product-card__swatches" aria-hidden="true"><span class="product-card__swatch" style="--swatch: #d4878b;" title="Rose"></span><span class="product-card__swatch" style="--swatch: #e7a275;" title="Peach"></span><span class="product-card__swatch" style="--swatch: #c29770;" title="Nude"></span></span>3 shades</p>
+          <div class="product-card__shades" role="group" aria-label="Shade for Radiant Renewal Serum">
+            <button type="button" class="product-card__swatch" style="--swatch: #d4878b;" data-tone="#f2dcd8" data-variant="1" aria-pressed="false" aria-label="Rose"></button>
+            <button type="button" class="product-card__swatch" style="--swatch: #e7a275;" data-tone="#f7e3d2" data-variant="2" aria-pressed="true" aria-label="Peach"></button>
+            <button type="button" class="product-card__swatch" style="--swatch: #c29770;" data-tone="#efe2d4" data-variant="3" aria-pressed="false" aria-label="Nude"></button>
+            <span class="product-card__shade-name" data-shade-name>Peach</span>
+          </div>
         </div>
       </li>
       <!-- product card 2 -->
-      <li class="product-card" data-reveal style="--card-tone: #efe4d6;">
+      <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #efe4d6;">
         <div class="product-card__media">
+          <span class="product-card__rank" aria-hidden="true">02</span>
           <img src="../demo/product-cream-jar.svg" alt="FAIR Ceramide Night Cream in a sand-colored jar with a gold lid" width="400" height="800" loading="lazy">
-          <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Ceramide Night Cream">Add to bag</button>
+          <button type="button" class="product-card__wish" data-wishlist="ceramide-night-cream" aria-pressed="false" aria-label="Save Ceramide Night Cream to your wishlist">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+          </button>
+          <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Ceramide Night Cream">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            Add to bag <span class="product-card__quick-price">₹2,890</span>
+          </button>
         </div>
         <div class="product-card__info">
           <p class="product-card__note">Barrier repair</p>
           <h3 class="product-card__title"><a href="/products/ceramide-night-cream">Ceramide Night Cream</a></h3>
+          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.9;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.9 out of 5 from 962 reviews</span><span aria-hidden="true">4.9 <span class="product-card__reviews">(962)</span></span></p>
           <p class="product-card__price"><span class="visually-hidden">Regular price</span>₹2,890</p>
         </div>
       </li>
       <!-- product card 3 -->
-      <li class="product-card" data-reveal style="--card-tone: #f5e6e1;">
+      <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #f5e6e1;">
         <div class="product-card__media">
+          <span class="product-card__rank" aria-hidden="true">03</span>
           <img src="../demo/product-cleanser-tube.svg" alt="FAIR Cloud Milk Cleanser in a soft blush tube with a gold cap" width="400" height="800" loading="lazy">
-          <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Cloud Milk Cleanser">Add to bag</button>
+          <button type="button" class="product-card__wish" data-wishlist="cloud-milk-cleanser" aria-pressed="false" aria-label="Save Cloud Milk Cleanser to your wishlist">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+          </button>
+          <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Cloud Milk Cleanser">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            Add to bag <span class="product-card__quick-price">₹1,290</span>
+          </button>
         </div>
         <div class="product-card__info">
           <p class="product-card__note">Low-foam, pH 5.5</p>
           <h3 class="product-card__title"><a href="/products/cloud-milk-cleanser">Cloud Milk Cleanser</a></h3>
+          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.7;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.7 out of 5 from 2,031 reviews</span><span aria-hidden="true">4.7 <span class="product-card__reviews">(2,031)</span></span></p>
           <p class="product-card__price"><span class="visually-hidden">Regular price</span>₹1,290</p>
         </div>
       </li>
       <!-- product card 4 -->
-      <li class="product-card" data-reveal style="--card-tone: #f7e5d6;">
+      <li class="product-card" data-reveal data-category="sun-care" style="--card-tone: #f7e5d6;">
         <div class="product-card__media">
+          <span class="product-card__rank" aria-hidden="true">04</span>
           <img src="../demo/product-spf-pump.svg" alt="FAIR Daily Veil SPF 50 in a peach pump bottle" width="400" height="800" loading="lazy">
-          <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Daily Veil SPF 50">Add to bag</button>
+          <button type="button" class="product-card__wish" data-wishlist="daily-veil-spf-50" aria-pressed="false" aria-label="Save Daily Veil SPF 50 to your wishlist">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+          </button>
+          <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Daily Veil SPF 50">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            Add to bag <span class="product-card__quick-price">₹1,650</span>
+          </button>
         </div>
         <div class="product-card__info">
           <p class="product-card__note">No white cast</p>
           <h3 class="product-card__title"><a href="/products/daily-veil-spf-50">Daily Veil SPF 50</a></h3>
+          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.8;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.8 out of 5 from 1,517 reviews</span><span aria-hidden="true">4.8 <span class="product-card__reviews">(1,517)</span></span></p>
           <p class="product-card__price"><span class="visually-hidden">Regular price</span>₹1,650</p>
         </div>
       </li>
       <!-- product card 5 -->
-      <li class="product-card" data-reveal style="--card-tone: #f3dcdc;">
+      <li class="product-card" data-reveal data-category="lips" style="--card-tone: #f3dcdc;">
         <div class="product-card__media">
-          <img src="../demo/product-lip-stick.svg" alt="FAIR Rose Lip Balm, a rose-colored stick with a gold band" width="400" height="800" loading="lazy">
+          <span class="product-card__rank" aria-hidden="true">05</span>
+          <img src="../demo/product-lipstick-fair.webp" alt="FAIR Velvet Matte Lipstick in a rose-pink and rose-gold case, with its cap and a swatch of the shade" width="614" height="1024" loading="lazy" style="--img-shift: -27.1%;">
           <span class="product-card__badge product-card__badge--sale">Sale</span>
-          <a class="product-card__quick" href="/products/rose-lip-balm" aria-label="Choose shade: Rose Lip Balm">Choose shade</a>
+          <button type="button" class="product-card__wish" data-wishlist="velvet-matte-lipstick" aria-pressed="false" aria-label="Save Velvet Matte Lipstick to your wishlist">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+          </button>
+          <a class="product-card__quick" href="/products/velvet-matte-lipstick" data-variant-link aria-label="Choose shade: Velvet Matte Lipstick">Choose shade
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
         <div class="product-card__info">
-          <p class="product-card__note">Tinted, shea butter</p>
-          <h3 class="product-card__title"><a href="/products/rose-lip-balm">Rose Lip Balm</a></h3>
+          <p class="product-card__note">Velvet matte finish</p>
+          <h3 class="product-card__title"><a href="/products/velvet-matte-lipstick">Velvet Matte Lipstick</a></h3>
+          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.6;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.6 out of 5 from 748 reviews</span><span aria-hidden="true">4.6 <span class="product-card__reviews">(748)</span></span></p>
           <p class="product-card__price">
-            <span class="visually-hidden">Sale price</span><span>₹850</span>
+            <span class="visually-hidden">Sale price</span><span class="product-card__sale">₹850</span>
             <span class="visually-hidden">Regular price</span><s class="product-card__compare">₹990</s>
+            <span class="product-card__saving">Save 14%</span>
           </p>
-          <p class="product-card__shades"><span class="product-card__swatches" aria-hidden="true"><span class="product-card__swatch" style="--swatch: #cf7d84;" title="Rose"></span><span class="product-card__swatch" style="--swatch: #a8615c;" title="Clay"></span></span>2 shades</p>
+          <div class="product-card__shades" role="group" aria-label="Shade for Velvet Matte Lipstick">
+            <button type="button" class="product-card__swatch" style="--swatch: #cf7d84;" data-tone="#f3dcdc" data-variant="1" aria-pressed="true" aria-label="Rose"></button>
+            <button type="button" class="product-card__swatch" style="--swatch: #a8615c;" data-tone="#ecd6d1" data-variant="2" aria-pressed="false" aria-label="Clay"></button>
+            <span class="product-card__shade-name" data-shade-name>Rose</span>
+          </div>
         </div>
       </li>
       <!-- product card 6 -->
-      <li class="product-card" data-reveal style="--card-tone: #ece0d0;">
+      <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #ece0d0;">
         <div class="product-card__media">
+          <span class="product-card__rank" aria-hidden="true">06</span>
           <img src="../demo/product-serum-nude.svg" alt="FAIR Squalane Facial Oil in a glass dropper bottle" width="400" height="800" loading="lazy">
-          <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Squalane Facial Oil">Add to bag</button>
+          <button type="button" class="product-card__wish" data-wishlist="squalane-facial-oil" aria-pressed="false" aria-label="Save Squalane Facial Oil to your wishlist">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+          </button>
+          <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Squalane Facial Oil">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            Add to bag <span class="product-card__quick-price">₹1,990</span>
+          </button>
         </div>
         <div class="product-card__info">
           <p class="product-card__note">Plant-derived squalane</p>
           <h3 class="product-card__title"><a href="/products/squalane-facial-oil">Squalane Facial Oil</a></h3>
+          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.7;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.7 out of 5 from 586 reviews</span><span aria-hidden="true">4.7 <span class="product-card__reviews">(586)</span></span></p>
           <p class="product-card__price"><span class="visually-hidden">Regular price</span>₹1,990</p>
         </div>
       </li>
       </ul>
-      <div class="featured-collection__progress" aria-hidden="true"><span data-progress></span></div>
+      <div class="featured-collection__footer">
+        <div class="featured-collection__progress" aria-hidden="true"><span data-progress></span></div>
+        <p class="featured-collection__counter" aria-hidden="true"><span data-counter-current>04</span> / <span data-counter-total>06</span></p>
+      </div>
     </div>
   </div>
 </featured-collection>

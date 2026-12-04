@@ -212,12 +212,10 @@
   transform: translate(calc(var(--px) * 6px), calc(var(--py) * 4px));
 }
 
-/* Thin gold ring, offset up and right of the disc, with a small sparkle on it */
+/* Thin gold ring, centred on the disc (same centre as the podium and product), with a small sparkle on it */
 .stage-hero__ring {
   width: calc(min(37vw, calc(var(--hero-height) * 0.72)) * var(--halo-scale, 1));
   overflow: visible;
-  margin-left: 1.5%;
-  margin-top: -1.5%;
   transform: translate(calc(var(--px) * 12px), calc(var(--py) * 8px));
 }
 
@@ -584,11 +582,12 @@
 
 /* ---------- Interactive rail (swatches) ----------
   - A thin gold line links the swatches.
-  - Hover / focus / selected: the swatch grows, pales, and the slide's product peeks up inside it
+  - Hover / focus / selected: the swatch grows and its product comes to full size
     (Liquid: the block image at image_url width 120, alt="" because the tab label names it).
   - The selected item shows its product count; while autoplay runs, a dark ring fills around the
     selected swatch over one slide (same timer as the progress line, pauses with it).
-  Reduced motion / animations off: no movement, product shown in the selected swatch, full ring.
+  Every swatch shows its product on a pale tint of the shade (user, 4 Dec 2026: empty dots looked unfinished).
+  Reduced motion / animations off: no movement, full ring.
 */
 @property --ring {
   syntax: "<percentage>";
@@ -597,7 +596,7 @@
 }
 
 .stage-hero:not([data-rail="thumbnails"]) {
-  --swatch-size: 2.5rem;
+  --swatch-size: 2.75rem;
 }
 
 .stage-hero:not([data-rail="thumbnails"]) .stage-hero__tabs {
@@ -622,6 +621,10 @@
 .stage-hero:not([data-rail="thumbnails"]) .stage-hero__swatch {
   width: var(--swatch-size);
   height: var(--swatch-size);
+  /* pale tint of the shade so the product reads on it (was the solid shade, which hid the empty circle) */
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.7), transparent 55%),
+    color-mix(in srgb, var(--swatch) 38%, #fbf7f3);
   box-shadow:
     inset 0 0 0 1px rgb(43 30 26 / 0.25),
     inset 0 0 0 var(--swatch-size) rgb(255 255 255 / 0);
@@ -631,15 +634,31 @@
 }
 
 /* Product peeking up inside the swatch */
+/* Clips the close-up to the circle (the swatch itself must not clip: its rings sit outside it) */
+.stage-hero__swatch-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/*
+  Product close-up: the photo is scaled up and moved so the product (not the props beside it) sits in the
+  middle of the circle. --thumb-x = the product centre across the photo, % of its width (Liquid: same
+  per-block value as the hero shift, 50% for centred cut-outs).
+*/
 .stage-hero:not([data-rail="thumbnails"]) .stage-hero__swatch img {
   position: absolute;
-  left: 15%;
-  top: 12%;
-  width: 70%;
-  height: 76%;
-  object-fit: contain;
-  opacity: 0;
-  transform: translateY(40%) scale(0.7);
+  left: 50%;
+  top: 4%;
+  width: auto;
+  max-width: none;
+  height: 135%;
+  translate: calc(-1 * var(--thumb-x, 50%)) 0;
+  transform-origin: 50% 20%;
+  /* every swatch shows its product; the selected / hovered one grows to full size */
+  opacity: 0.85;
+  transform: scale(0.88);
   transition:
     opacity var(--duration-fast) var(--ease-standard),
     transform var(--duration-base) var(--ease-emphasis);
