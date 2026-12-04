@@ -60,3 +60,4 @@ tools/
 3. States: empty, no image, long text, short text; mobile, tablet, desktop.
 4. Interaction notes: keyboard, focus, ARIA, custom events, reduced-motion behavior (link the motion-plan row).
 5. Lighthouse (mobile) and axe check passed on the page using it.
+# Beauty
