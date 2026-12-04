@@ -1,0 +1,108 @@
+# Uploads the prototype/ folder to the FTP server.
+# Runs on every push to main, and can also be started by hand:
+# Actions tab → "Deploy prototype to FTP" → Run workflow.
+#
+# What goes up: only the CONTENTS of prototype/ (so prototype/pages/home-v2.html
+# lands at <FTP_DIR>/pages/home-v2.html). docs/, tools/, README etc. never upload.
+#
+# How it knows what changed:
+#   After each successful deploy, the commit id is saved on the server in <FTP_DIR>/.deploy-sha.
+#   The next deploy uploads only files under prototype/ that changed since that commit,
+#   and deletes files that were deleted in git. Files that exist only on the server are never touched.
+#   If .deploy-sha is missing (first deploy), every file in prototype/ is uploaded once.
+#
+# Secrets used (Settings → Secrets and variables → Actions): FTP_HOST, FTP_USER, FTP_PASSWORD
+name: Deploy prototype to FTP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at the same time
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Folder on the FTP server, relative to where the FTP login opens. No leading/trailing slash.
+      FTP_DIR: "CHANGE-ME"
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+    steps:
+      - name: Get the code (with history, to compare commits)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Upload changed files via FTP
+        shell: bash
+        run: |
+          set -euo pipefail
+          for v in FTP_HOST FTP_USER FTP_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v is missing"; exit 1; fi
+          done
+          if [ -z "$FTP_DIR" ] || [ "$FTP_DIR" = "CHANGE-ME" ]; then
+            echo "::error::Set FTP_DIR at the top of .github/workflows/deploy.yml"; exit 1
+          fi
+
+          # Accept the host with or without ftp:// and trailing slash
+          HOST="${FTP_HOST#ftp://}"; HOST="${HOST#ftps://}"; HOST="${HOST%/}"
+          DIR="${FTP_DIR#/}"; DIR="${DIR%/}"
+          ROOT="ftp://$HOST/$DIR"
+          SRC="prototype"
+
+          ftp() { curl -sS --fail --retry 2 --connect-timeout 30 --user "$FTP_USER:$FTP_PASSWORD" "$@"; }
+          urlpath() { python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$1"; }
+
+          # 1) Work out which commit is currently live
+          BASE=""
+          if ftp "$ROOT/.deploy-sha" -o "$RUNNER_TEMP/live-sha" 2>/dev/null; then
+            BASE=$(tr -dc '0-9a-f' < "$RUNNER_TEMP/live-sha")
+            echo "Live server is at commit: $BASE"
+          fi
+          if [ -n "$BASE" ] && ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "::warning::Commit $BASE from .deploy-sha is not in history; doing a full upload"
+            BASE=""
+          fi
+          if [ "$BASE" = "$GITHUB_SHA" ]; then
+            echo "Server is already up to date. Nothing to upload."
+            exit 0
+          fi
+
+          # 2) List what to do: "A<TAB>path" upload, "D<TAB>path" delete
+          if [ -z "$BASE" ]; then
+            echo "No .deploy-sha on server: uploading all of $SRC/"
+            echo "### Full deploy of $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+            git -c core.quotepath=off ls-files -- "$SRC/" | sed 's/^/A\t/' > "$RUNNER_TEMP/changes"
+          else
+            echo "### Deploy $BASE → $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+            git -c core.quotepath=off diff --name-status --no-renames "$BASE" "$GITHUB_SHA" -- "$SRC/" > "$RUNNER_TEMP/changes"
+          fi
+
+          uploaded=0; deleted=0
+          while IFS=$'\t' read -r status path; do
+            rel="${path#$SRC/}"
+            case "$(basename "$rel")" in .DS_Store) continue ;; esac
+            if [ "$status" = "D" ]; then
+              echo "Deleting  $rel"
+              ftp "ftp://$HOST/" -Q "DELE $DIR/$rel" -o /dev/null || echo "::warning::Could not delete $rel (maybe already gone)"
+              echo "- 🗑 $rel" >> "$GITHUB_STEP_SUMMARY"
+              deleted=$((deleted+1))
+            else
+              echo "Uploading $rel"
+              ftp --ftp-create-dirs -T "$path" "$ROOT/$(urlpath "$rel")"
+              echo "- ⬆ $rel" >> "$GITHUB_STEP_SUMMARY"
+              uploaded=$((uploaded+1))
+            fi
+          done < "$RUNNER_TEMP/changes"
+
+          # 3) Remember what is live now (only reached if every upload succeeded)
+          echo "$GITHUB_SHA" > "$RUNNER_TEMP/new-sha"
+          ftp --ftp-create-dirs -T "$RUNNER_TEMP/new-sha" "$ROOT/.deploy-sha"
+          echo "Done: $uploaded uploaded, $deleted deleted."
+          echo "**$uploaded uploaded, $deleted deleted**" >> "$GITHUB_STEP_SUMMARY"
