@@ -16,7 +16,8 @@
 */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { join, extname, normalize } from 'node:path';
+import { join, extname } from 'node:path';
+import { normalize } from 'node:path/posix'; // URL paths use "/" on every OS (win32 normalize would turn them into "\")
 import { ROOT, THEME, renderPage, templateNames, OLD_PAGES } from './render.mjs';
 
 const port = Number(process.argv[2]) || 8080;
