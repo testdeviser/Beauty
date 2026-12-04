@@ -1,0 +1,464 @@
+/*
+  Section: featured-collection ("Bestsellers" carousel) + product card
+  --------------------------------------------------------------------
+  DESKTOP ONLY for now. Two layouts (setting layout): full_width (home v2 default: heading row on top,
+  edge-to-edge product row) or split (intro column left, carousel right). Native scroll-snap carousel,
+  gold progress line below. Card shape (setting card_shape): rounded (default) or arch.
+
+  Product card (snippets/product-card.liquid in the theme; also used on collection and search pages):
+    - Arch-top media tile tinted per product (--card-tone; Liquid: a product metafield or the scheme surface).
+    - One fixed ratio for every card (image_ratio setting) with object-fit: contain, so mixed product
+      image ratios never break the grid (Theme Store requirement).
+    - Whole card is clickable through the title link (stretched ::after); the quick add button sits above it.
+    - Quick add shows on hover AND keyboard focus, and is always visible on touch screens.
+  Motion: product lifts on hover/focus (Level 1); cards reveal on scroll with a stagger (Level 2).
+  Depends on tokens.css and base.css.
+*/
+
+.featured-collection {
+  display: block;
+  padding-block: var(--section-spacing);
+  overflow: hidden;
+}
+
+.featured-collection__inner {
+  display: grid;
+  grid-template-columns: minmax(16rem, 3fr) 9fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ---------- Intro ---------- */
+.featured-collection__intro {
+  position: sticky;
+  top: calc(var(--header-bottom, 0px) + var(--space-6));
+  padding-top: var(--space-6);
+}
+
+.featured-collection__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-foreground-muted);
+}
+
+.featured-collection__eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background-color: var(--color-line-accent);
+}
+
+.featured-collection__heading {
+  margin-block: var(--space-4);
+  font-size: var(--heading-2);
+}
+
+.featured-collection__heading em {
+  font-style: italic;
+}
+
+.featured-collection__text {
+  color: var(--color-foreground-muted);
+}
+
+.featured-collection__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.featured-collection__all:hover {
+  text-decoration-color: currentColor;
+}
+
+.featured-collection__nav {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.featured-collection__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-foreground);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.featured-collection__arrow svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.featured-collection__arrow:hover:not(:disabled) {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.featured-collection__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Carousel ---------- */
+.featured-collection__rail {
+  min-width: 0;
+}
+
+.featured-collection__track {
+  --gap: var(--grid-gap);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--gap) * 2) / 3.25);
+  gap: var(--gap);
+  margin: 0;
+  padding: var(--space-6) 0 var(--space-5);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.featured-collection__track::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-collection__track:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--radius-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-collection__track {
+    scroll-behavior: auto;
+  }
+}
+
+:root[data-animations="off"] .featured-collection__track {
+  scroll-behavior: auto;
+}
+
+.featured-collection__progress {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--color-line-accent) 35%, transparent);
+}
+
+.featured-collection__progress > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--thumb, 30%);
+  background-color: var(--color-line-accent);
+  transition: transform var(--duration-fast) linear;
+}
+
+/* ---------- Product card ---------- */
+.product-card {
+  position: relative;
+  scroll-snap-align: start;
+}
+
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px var(--radius-card) var(--radius-card);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 62%, rgb(255 255 255 / 0.55), transparent 70%),
+    var(--card-tone, var(--color-surface));
+  overflow: hidden;
+}
+
+.product-card__media img {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  height: 74%;
+  width: auto;
+  max-width: 80%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  translate: -50% 0;
+  filter: drop-shadow(0 1rem 1rem rgb(43 30 26 / 0.12));
+  transition: transform var(--duration-base) var(--ease-emphasis);
+}
+
+.product-card:hover .product-card__media img,
+.product-card:focus-within .product-card__media img {
+  transform: translateY(-0.6rem) scale(1.03);
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-button);
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.product-card__badge--sale {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Quick add: above the stretched title link */
+.product-card__quick {
+  position: absolute;
+  inset-inline: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-button);
+  background-color: color-mix(in srgb, #fbf7f3 92%, transparent);
+  color: #2b1e1a;
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 0.5rem 1.5rem -0.75rem rgb(43 30 26 / 0.35);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-base) var(--ease-emphasis),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.product-card:hover .product-card__quick,
+.product-card:focus-within .product-card__quick {
+  opacity: 1;
+  transform: none;
+}
+
+.product-card__quick:hover {
+  background-color: #2b1e1a;
+  color: #fbf7f3;
+}
+
+.product-card__quick[data-state="added"] {
+  background-color: #2b1e1a;
+  color: #fbf7f3;
+}
+
+/* Touch screens: no hover, so the button is always visible */
+@media (hover: none) {
+  .product-card__quick {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.product-card__info {
+  padding-top: var(--space-4);
+  text-align: center;
+}
+
+.product-card__note {
+  color: var(--color-foreground-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.product-card__title {
+  margin-block: var(--space-2);
+  font-size: var(--heading-5);
+}
+
+.product-card__title a {
+  text-decoration: none;
+}
+
+/* Stretched link: the whole card opens the product */
+.product-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.product-card__title a:focus-visible {
+  outline: none;
+}
+
+.product-card:has(.product-card__title a:focus-visible) .product-card__media {
+  outline: var(--focus-ring-width) solid var(--color-foreground);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.product-card:hover .product-card__title a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.product-card__price {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.product-card__compare {
+  color: var(--color-foreground-muted);
+}
+
+.product-card__shades {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--color-foreground-muted);
+  font-size: var(--text-xs);
+}
+
+.product-card__swatches {
+  display: flex;
+}
+
+.product-card__swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--swatch);
+  box-shadow: 0 0 0 1.5px var(--color-background);
+}
+
+.product-card__swatch + .product-card__swatch {
+  margin-left: -0.2rem;
+}
+
+/* =====================================================================
+   Layout "full_width" (setting layout -> data-layout="full")
+   Heading row on top: eyebrow, heading and text on the left; view-all link and arrows on the right.
+   The product row runs edge to edge of the screen: it starts at the page margin (--bleed) and
+   scrolls out past the right edge, so the next card always peeks in.
+   ===================================================================== */
+/* The section is a size container so the bleed uses its real width (100vw would include the scrollbar) */
+.featured-collection[data-layout="full"] {
+  container-type: inline-size;
+}
+
+.featured-collection[data-layout="full"] .featured-collection__inner {
+  --bleed: max(var(--page-gutter), calc((100cqw - var(--page-width)) / 2));
+}
+
+.featured-collection[data-layout="full"] .featured-collection__inner {
+  display: block;
+}
+
+.featured-collection[data-layout="full"] .featured-collection__intro {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-8);
+  align-items: end;
+  margin-bottom: var(--space-6);
+  padding-top: 0;
+}
+
+.featured-collection[data-layout="full"] .featured-collection__intro > :not(.featured-collection__actions) {
+  grid-column: 1;
+}
+
+.featured-collection[data-layout="full"] .featured-collection__heading {
+  margin-block: var(--space-4) var(--space-3);
+}
+
+.featured-collection[data-layout="full"] .featured-collection__text {
+  max-width: 34rem;
+}
+
+.featured-collection__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.featured-collection[data-layout="full"] .featured-collection__actions {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: end;
+}
+
+.featured-collection[data-layout="full"] .featured-collection__all,
+.featured-collection[data-layout="full"] .featured-collection__nav {
+  margin-top: 0;
+}
+
+/* Split layout keeps the old stacked look inside the intro column */
+.featured-collection:not([data-layout="full"]) .featured-collection__actions {
+  display: block;
+}
+
+/* Full-bleed rail */
+.featured-collection[data-layout="full"] .featured-collection__rail {
+  margin-inline: calc(50% - 50cqw);
+}
+
+.featured-collection[data-layout="full"] .featured-collection__track {
+  grid-auto-columns: calc((100% - var(--bleed) - var(--gap) * 4) / 4.35);
+  padding-inline: var(--bleed);
+  padding-block: var(--space-2) var(--space-7);
+  scroll-padding-inline: var(--bleed);
+}
+
+.featured-collection[data-layout="full"] .featured-collection__progress {
+  margin-inline: var(--bleed);
+}
+
+/* =====================================================================
+   Card shape "rounded" (setting card_shape -> data-card="rounded")
+   Soft rounded rectangle tile; badge top left; details left-aligned under the tile.
+   ===================================================================== */
+.featured-collection[data-card="rounded"] .product-card__media {
+  border-radius: 1.25rem;
+}
+
+.featured-collection[data-card="rounded"] .product-card__media img {
+  bottom: 10%;
+  height: 70%;
+}
+
+.featured-collection[data-card="rounded"] .product-card__badge {
+  top: var(--space-4);
+  left: var(--space-4);
+  translate: none;
+}
+
+.featured-collection[data-card="rounded"] .product-card__info {
+  text-align: start;
+}
+
+.featured-collection[data-card="rounded"] .product-card__price,
+.featured-collection[data-card="rounded"] .product-card__shades {
+  justify-content: flex-start;
+}

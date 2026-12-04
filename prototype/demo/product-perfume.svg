@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" width="400" height="800">
+  <!-- Demo product illustration (placeholder for a merchant's product photo). Original artwork, free to use. -->
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f9e4df" stop-opacity="0.95"/><stop offset="0.45" stop-color="#eebdb5" stop-opacity="0.95"/><stop offset="1" stop-color="#c88a84" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a99f"/><stop offset="1" stop-color="#c97d78"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6e43"/><stop offset="0.3" stop-color="#e9cf9f"/><stop offset="0.55" stop-color="#b8875a"/><stop offset="0.8" stop-color="#f1dcb4"/><stop offset="1" stop-color="#8a5f38"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.2" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="150" y="300" width="100" height="96" rx="10" fill="url(#gold)"/>
+  <rect x="176" y="392" width="48" height="30" fill="url(#gold)"/>
+  <path d="M110 446 Q110 420 136 420 H264 Q290 420 290 446 V744 Q290 770 264 770 H136 Q110 770 110 744 Z" fill="url(#glass)"/>
+  <path d="M122 520 H278 V740 Q278 758 260 758 H140 Q122 758 122 740 Z" fill="url(#liquid)" opacity="0.55"/>
+  <path d="M110 446 Q110 420 136 420 H264 Q290 420 290 446 V744 Q290 770 264 770 H136 Q110 770 110 744 Z" fill="url(#shine)"/>
+  <rect x="140" y="560" width="120" height="104" rx="4" fill="#fbf7f3" opacity="0.94"/>
+  <text x="200" y="604" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="32" letter-spacing="5" fill="#2b1e1a">FAIR</text>
+  <line x1="182" y1="618" x2="218" y2="618" stroke="#b8875a" stroke-width="1.5"/>
+  <text x="200" y="640" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="9" letter-spacing="2.2" fill="#5c4842">ROSE MUSK</text>
+  <text x="200" y="654" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="8" letter-spacing="2" fill="#5c4842">EAU DE PARFUM · 50 ML</text>
+</svg>

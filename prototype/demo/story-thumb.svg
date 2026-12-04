@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <!-- Prototype placeholder (original artwork). Replace with licensed photography. -->
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8dccb"/><stop offset="1" stop-color="#cdb59c"/></linearGradient></defs>
+  <rect width="480" height="300" fill="url(#s)"/>
+  <circle cx="330" cy="130" r="70" fill="#f3e1dc" opacity=".7"/>
+  <path d="M120 230 Q170 120 220 230 Z" fill="#9c4a4f" opacity=".55"/>
+  <path d="M170 230 Q240 80 300 230 Z" fill="#74452a" opacity=".55"/>
+  <rect x="0" y="228" width="480" height="72" fill="#b89a80" opacity=".6"/>
+</svg>

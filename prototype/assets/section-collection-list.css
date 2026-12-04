@@ -1,0 +1,193 @@
+/*
+  Section: collection-list ("Shop by category", compact)
+  ------------------------------------------------------
+  DESKTOP ONLY for now. One compact row: heading line (eyebrow, h2, "All collections"), then up to
+  6 round collection photos. Each has a thin gold ring offset up and to the right with a small sparkle,
+  the same language as the hero's halo frame. Name and product count sit below on the section colour
+  (never on the photo), so contrast does not depend on the image.
+
+  Motion (Level 1 + 2): on hover / focus the ring slides back to sit around the photo and the photo
+  zooms to 1.06; items reveal with a stagger. Reduced motion / animations off: no zoom, ring still moves
+  instantly (it is a state change, not decoration-only motion).
+  Depends on tokens.css and base.css.
+*/
+
+.collection-list {
+  padding-block: calc(var(--section-spacing) * 0.8);
+}
+
+/* ---------- Heading line ---------- */
+.collection-list__head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+.collection-list__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-foreground-muted);
+}
+
+.collection-list__eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background-color: var(--color-line-accent);
+}
+
+.collection-list__heading {
+  font-size: var(--heading-3);
+  text-align: center;
+}
+
+.collection-list__heading em {
+  font-style: italic;
+}
+
+.collection-list__all {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  font-size: var(--text-sm);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.collection-list__all svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.collection-list__all:hover {
+  text-decoration-color: currentColor;
+}
+
+.collection-list__all:hover svg {
+  transform: translateX(0.25rem);
+}
+
+/* ---------- Row ---------- */
+.collection-list__row {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 5), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-chip__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-card);
+}
+
+.collection-chip__link:focus-visible {
+  outline-offset: 6px;
+}
+
+.collection-chip__visual {
+  position: relative;
+  width: min(100%, 11.5rem);
+  aspect-ratio: 1;
+  margin-bottom: var(--space-4);
+}
+
+.collection-chip__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: 0 1.25rem 2rem -1.5rem rgb(43 30 26 / 0.45);
+}
+
+.collection-chip__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+  transition: transform 1s var(--ease-emphasis);
+}
+
+/* Offset gold ring (echoes the hero halo); slides home on hover/focus */
+.collection-chip__ring {
+  position: absolute;
+  inset: -6%;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(7%, -7%);
+  transition: transform var(--duration-editorial) var(--ease-emphasis);
+}
+
+.collection-chip__ring circle {
+  fill: none;
+  stroke: var(--color-line-accent);
+  stroke-width: 0.6;
+}
+
+.collection-chip__ring path {
+  fill: var(--color-line-accent);
+}
+
+.collection-chip__link:hover .collection-chip__ring,
+.collection-chip__link:focus-visible .collection-chip__ring {
+  transform: none;
+}
+
+.collection-chip__link:hover .collection-chip__media img,
+.collection-chip__link:focus-visible .collection-chip__media img {
+  transform: scale(1.06);
+}
+
+.collection-chip__name {
+  font-family: var(--font-heading-family);
+  font-size: var(--heading-5);
+  line-height: 1.2;
+}
+
+.collection-chip__link:hover .collection-chip__name {
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-accent);
+  text-underline-offset: 0.25em;
+}
+
+.collection-chip__count {
+  margin-top: var(--space-1);
+  color: var(--color-foreground-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-chip__link:hover .collection-chip__media img,
+  .collection-chip__link:focus-visible .collection-chip__media img {
+    transform: none;
+  }
+}
+
+:root[data-animations="off"] .collection-chip__link:hover .collection-chip__media img,
+:root[data-animations="off"] .collection-chip__link:focus-visible .collection-chip__media img {
+  transform: none;
+}
+
+/* image_fit: contain. Cut-out product shots (transparent PNG/SVG) sit whole on a soft radial tint */
+.collection-chip__media--contain {
+  background: radial-gradient(circle at 50% 42%, var(--color-surface) 0%, var(--color-background) 100%);
+}
+.collection-chip__media--contain img {
+  padding: 14%;
+  object-fit: contain;
+  object-position: 50% 60%;
+}

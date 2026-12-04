@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-animations="on" data-gsap-src="assets/gsap.min.js" data-scrolltrigger-src="assets/ScrollTrigger.min.js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide: Beauty theme foundations</title>
+
+  <!--
+    PROTOTYPE ONLY: preview fonts. In the theme, fonts come from font_picker settings
+    (font_face + font_url filters) and must never load from Google Fonts.
+    Confirm both families exist in the Shopify font library before finalizing.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;600&display=swap">
+
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <script type="module" src="assets/theme.js"></script>
+
+  <!-- Style-guide-only layout. Not part of the theme. -->
+  <style>
+    .sg-header { border-bottom: 1px solid var(--color-border); padding-block: var(--space-5); }
+    .sg-header__inner { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; }
+    .sg-section { padding-block: var(--space-8); border-bottom: 1px solid var(--color-border); }
+    .sg-section > .page-width > h2 { margin-bottom: var(--space-6); }
+    .sg-schemes { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .sg-scheme { padding: var(--space-6); border-radius: var(--radius-card); border: 1px solid var(--color-border); }
+    .sg-scheme > * + * { margin-top: var(--space-4); }
+    .sg-scheme__buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .sg-type > * + * { margin-top: var(--space-5); }
+    .sg-type__label { display: block; font-family: var(--font-body-family); font-size: var(--text-xs); color: var(--color-foreground-muted); letter-spacing: 0; margin-bottom: var(--space-1); }
+    .sg-spacing { display: grid; gap: var(--space-2); }
+    .sg-spacing__row { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-sm); }
+    .sg-spacing__bar { height: 0.75rem; background: var(--color-accent); border-radius: 2px; }
+    .sg-form { display: grid; gap: var(--space-5); max-width: 28rem; }
+    .sg-card { padding: var(--space-3); border-radius: var(--radius-card); border: 1px solid var(--color-border); }
+    .sg-placeholder { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--text-sm); color: var(--color-foreground-muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#MainContent">Skip to content</a>
+
+  <header class="sg-header">
+    <div class="page-width sg-header__inner">
+      <p class="h4">Beauty theme: foundations</p>
+      <button type="button" class="button button--secondary" id="toggle-animations" aria-pressed="false">
+        Animations: on
+      </button>
+    </div>
+  </header>
+
+  <main id="MainContent" tabindex="-1">
+
+    <section class="sg-section" aria-labelledby="schemes-title">
+      <div class="page-width">
+        <h2 id="schemes-title" class="h3">Color schemes</h2>
+        <div class="sg-schemes">
+          <div class="sg-scheme color-scheme-1">
+            <p class="eyebrow">Scheme 1 · Ivory</p>
+            <p class="h4">Barrier repair, made gentle</p>
+            <p>Body text for product stories and descriptions.</p>
+            <p class="text-muted text-sm">Muted text for secondary details.</p>
+            <div class="sg-scheme__buttons"><a href="#" class="button">Shop now</a><a href="#" class="button button--secondary">Learn more</a></div>
+          </div>
+          <div class="sg-scheme color-scheme-2">
+            <p class="eyebrow">Scheme 2 · Blush</p>
+            <p class="h4">Barrier repair, made gentle</p>
+            <p>Body text for product stories and descriptions.</p>
+            <p class="text-muted text-sm">Muted text for secondary details.</p>
+            <div class="sg-scheme__buttons"><a href="#" class="button">Shop now</a><a href="#" class="button button--secondary">Learn more</a></div>
+          </div>
+          <div class="sg-scheme color-scheme-3">
+            <p class="eyebrow">Scheme 3 · Sand</p>
+            <p class="h4">Barrier repair, made gentle</p>
+            <p>Body text for product stories and descriptions.</p>
+            <p class="text-muted text-sm">Muted text for secondary details.</p>
+            <div class="sg-scheme__buttons"><a href="#" class="button">Shop now</a><a href="#" class="button button--secondary">Learn more</a></div>
+          </div>
+          <div class="sg-scheme color-scheme-4">
+            <p class="eyebrow">Scheme 4 · Espresso</p>
+            <p class="h4">Barrier repair, made gentle</p>
+            <p>Body text for product stories and descriptions.</p>
+            <p class="text-muted text-sm">Muted text for secondary details.</p>
+            <div class="sg-scheme__buttons"><a href="#" class="button">Shop now</a><a href="#" class="button button--secondary">Learn more</a></div>
+          </div>
+          <div class="sg-scheme color-scheme-5">
+            <p class="eyebrow">Scheme 5 · Rose clay</p>
+            <p class="h4">Barrier repair, made gentle</p>
+            <p>Body text for product stories and descriptions.</p>
+            <p class="text-muted text-sm">Muted text for secondary details.</p>
+            <div class="sg-scheme__buttons"><a href="#" class="button">Shop now</a><a href="#" class="button button--secondary">Learn more</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="type-title">
+      <div class="page-width sg-type">
+        <h2 id="type-title" class="h3">Typography</h2>
+        <div><span class="sg-type__label">Heading 1 · heading font</span><p class="h1">Skin, simplified</p></div>
+        <div><span class="sg-type__label">Heading 2</span><p class="h2">The daily ritual</p></div>
+        <div><span class="sg-type__label">Heading 3</span><p class="h3">Clinically tested actives</p></div>
+        <div><span class="sg-type__label">Heading 4</span><p class="h4">Hydrating serum</p></div>
+        <div><span class="sg-type__label">Heading 5</span><p class="h5">How to use</p></div>
+        <div><span class="sg-type__label">Heading 6 · body font, bold</span><p class="h6">Ingredients</p></div>
+        <div><span class="sg-type__label">Eyebrow</span><p class="eyebrow">New in skincare</p></div>
+        <div><span class="sg-type__label">Large body</span><p class="text-lg">A lightweight serum with 2% niacinamide and ceramides that supports the skin barrier and calms redness.</p></div>
+        <div><span class="sg-type__label">Body</span><p>Apply two to three drops to clean skin, morning and evening. Follow with moisturizer. Suitable for sensitive skin.</p></div>
+        <div><span class="sg-type__label">Small · muted</span><p class="text-sm text-muted">30 ml · Free shipping over $50</p></div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="buttons-title">
+      <div class="page-width">
+        <h2 id="buttons-title" class="h3">Buttons and form fields</h2>
+        <div class="sg-scheme__buttons" style="margin-bottom: var(--space-7);">
+          <button type="button" class="button">Add to cart</button>
+          <button type="button" class="button button--secondary">Quick view</button>
+          <button type="button" class="button button--link">View details</button>
+          <button type="button" class="button" disabled>Sold out</button>
+        </div>
+        <form class="sg-form" novalidate onsubmit="return false;">
+          <div class="field">
+            <label class="field__label" for="sg-email">Email</label>
+            <input class="field__input" id="sg-email" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-email-error">Email (error state)</label>
+            <input class="field__input" id="sg-email-error" type="email" aria-invalid="true" aria-describedby="sg-email-error-message" value="not-an-email">
+            <p class="field__error" id="sg-email-error-message">Enter a valid email address.</p>
+          </div>
+          <button type="submit" class="button">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="spacing-title">
+      <div class="page-width">
+        <h2 id="spacing-title" class="h3">Spacing scale</h2>
+        <div class="sg-spacing">
+          <div class="sg-spacing__row"><span style="width:5rem">--space-2</span><span class="sg-spacing__bar" style="width:var(--space-2)"></span></div>
+          <div class="sg-spacing__row"><span style="width:5rem">--space-4</span><span class="sg-spacing__bar" style="width:var(--space-4)"></span></div>
+          <div class="sg-spacing__row"><span style="width:5rem">--space-5</span><span class="sg-spacing__bar" style="width:var(--space-5)"></span></div>
+          <div class="sg-spacing__row"><span style="width:5rem">--space-6</span><span class="sg-spacing__bar" style="width:var(--space-6)"></span></div>
+          <div class="sg-spacing__row"><span style="width:5rem">--space-7</span><span class="sg-spacing__bar" style="width:var(--space-7)"></span></div>
+          <div class="sg-spacing__row"><span style="width:5rem">--space-8</span><span class="sg-spacing__bar" style="width:var(--space-8)"></span></div>
+          <div class="sg-spacing__row"><span style="width:5rem">--space-9</span><span class="sg-spacing__bar" style="width:var(--space-9)"></span></div>
+          <div class="sg-spacing__row"><span style="width:5rem">--space-10</span><span class="sg-spacing__bar" style="width:var(--space-10)"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="reveal-title">
+      <div class="page-width">
+        <h2 id="reveal-title" class="h3" data-reveal>Scroll reveal (Level 2 motion)</h2>
+        <p class="text-muted" data-reveal style="margin-bottom: var(--space-6);">Cards fade up with a 60 ms stagger. Turn on reduced motion in your OS, or use the toggle at the top, and they appear instantly.</p>
+        <div class="grid-auto" style="--columns-mobile: 2; --columns-desktop: 4;" data-reveal-group>
+          <div class="sg-card" data-reveal><div class="media" style="--ratio: 1 / 1;"><span class="sg-placeholder">1:1</span></div><p class="h6" style="margin-top: var(--space-3);">Cleanser</p></div>
+          <div class="sg-card" data-reveal><div class="media" style="--ratio: 4 / 5;"><span class="sg-placeholder">4:5</span></div><p class="h6" style="margin-top: var(--space-3);">Serum</p></div>
+          <div class="sg-card" data-reveal><div class="media" style="--ratio: 3 / 4;"><span class="sg-placeholder">3:4</span></div><p class="h6" style="margin-top: var(--space-3);">Moisturizer</p></div>
+          <div class="sg-card" data-reveal><div class="media" style="--ratio: 4 / 5;"><span class="sg-placeholder">4:5</span></div><p class="h6" style="margin-top: var(--space-3);">Sunscreen</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    // Style guide only: simulates the theme setting "Animations: on / off".
+    import { initReveal } from './assets/theme.js';
+    const toggle = document.getElementById('toggle-animations');
+    toggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const off = root.dataset.animations !== 'off';
+      root.dataset.animations = off ? 'off' : 'on';
+      root.classList.toggle('js-motion', !off && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+      toggle.setAttribute('aria-pressed', String(off));
+      toggle.textContent = `Animations: ${off ? 'off' : 'on'}`;
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.remove('is-revealed'));
+      initReveal();
+    });
+  </script>
+</body>
+</html>

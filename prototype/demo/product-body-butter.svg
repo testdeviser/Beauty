@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" width="400" height="800">
+  <!-- Demo product illustration (placeholder for a merchant's product photo). Original artwork, free to use. -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8e2d6"/><stop offset="0.45" stop-color="#ecc0aa"/><stop offset="1" stop-color="#c58e78"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6e43"/><stop offset="0.3" stop-color="#e9cf9f"/><stop offset="0.55" stop-color="#b8875a"/><stop offset="0.8" stop-color="#f1dcb4"/><stop offset="1" stop-color="#8a5f38"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.2" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="60" y="500" width="280" height="58" rx="14" fill="url(#gold)"/>
+  <path d="M64 564 H336 V722 Q336 770 288 770 H112 Q64 770 64 722 Z" fill="url(#body)"/>
+  <rect x="64" y="564" width="272" height="206" fill="url(#shine)"/>
+  <rect x="128" y="610" width="144" height="104" rx="4" fill="#fbf7f3" opacity="0.94"/>
+  <text x="200" y="654" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="32" letter-spacing="5" fill="#2b1e1a">FAIR</text>
+  <line x1="182" y1="668" x2="218" y2="668" stroke="#b8875a" stroke-width="1.5"/>
+  <text x="200" y="690" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="9" letter-spacing="2.2" fill="#5c4842">BODY BUTTER</text>
+  <text x="200" y="704" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="8" letter-spacing="2" fill="#5c4842">200 ML</text>
+</svg>
