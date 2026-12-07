@@ -15,8 +15,6 @@
     care_heading (text), care_text (richtext): customer care hours (no invented phone numbers or emails)
     social links: from settings.social_*_link in theme settings (only filled ones show), as icons in the row above
                         the bottom bar, with the payment marks (shop.enabled_payment_types) on the right
-    show_clock          (checkbox, default true), clock_city (text, default "Mumbai"), clock_timezone (text, default
-                        "Asia/Kolkata"): live local time in the bottom bar
     show_back_to_top    (checkbox, default true)
   Liquid:
     - Newsletter: {% form 'customer', id: 'FooterNewsletter' %} with contact[tags]=newsletter, contact[first_name],
@@ -58,8 +56,9 @@
     <div class="site-footer__cards">
       <!-- Left card: brand + newsletter -->
       <section class="site-footer__card site-footer__card--news" aria-labelledby="FooterNewsHeading">
-        <a class="site-footer__mark" href="/" aria-label="FAIR home">
-          <span aria-hidden="true">F</span>
+        <!-- Logo: settings.logo (inverse version) or shop.name as spaced capitals, like the header -->
+        <a class="site-footer__logo" href="/" aria-label="FAIR home">
+          <span aria-hidden="true">FAIR</span>
         </a>
 
         <h2 class="site-footer__news-heading" id="FooterNewsHeading">
@@ -165,8 +164,6 @@
     <div class="site-footer__bar">
       <p class="site-footer__meta">
         <span>&copy; <span data-year>2026</span> FAIR</span>
-        <span class="site-footer__meta-star" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 1c.7 5.6 3.1 8 8.7 9-5.6.7-8 3.1-9 8.7-.7-5.6-3.1-8-8.7-9C6.6 9 9 6.6 10 1Z"/></svg></span>
-        <span data-clock data-timezone="Asia/Kolkata" data-city="Mumbai">Mumbai (IST)</span>
       </p>
       <ul class="site-footer__legal" role="list">
         <li><a href="/policies/privacy-policy">Privacy policy</a></li>

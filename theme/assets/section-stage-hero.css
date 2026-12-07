@@ -1206,3 +1206,21 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+
+/* ---------- Category rail (7 Dec 2026, by request) ----------
+   More room between the dots, and the whole product shows inside each dot (it was a cropped close-up). */
+.stage-hero:not([data-rail=thumbnails]) {
+  --swatch-size: 3rem;
+}
+
+.stage-hero:not([data-rail=thumbnails]) .stage-hero__tabs {
+  gap: var(--space-5);
+}
+
+.stage-hero:not([data-rail=thumbnails]) .stage-hero__swatch img {
+  top: auto;
+  bottom: 9%;
+  height: 82%;
+  transform-origin: 50% 100%;
+}

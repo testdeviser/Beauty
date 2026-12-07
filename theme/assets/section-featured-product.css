@@ -522,42 +522,88 @@
 .fproduct__benefits {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.25rem 1.5rem;
+  gap: 0.65rem;
   margin: 0;
-  padding: 1.5rem 1.75rem;
-  border-radius: 1.25rem;
-  background-color: #f3e8e1;
+  padding: 0;
   list-style: none;
 }
 
+/* each benefit is its own small card: blush icon disc, title, short line */
 .fproduct__benefits li {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  font-size: var(--text-sm);
-}
-
-.fproduct__benefits svg {
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0.4rem;
-  border-radius: 50%;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(43 30 26 / 0.08);
+  border-radius: 1rem;
   background-color: #fff;
-  color: var(--rose);
+  box-shadow: 0 0.75rem 1.5rem -1.25rem rgb(43 30 26 / 0.25);
+  transition: transform var(--duration-base) var(--ease-emphasis), border-color var(--duration-fast) var(--ease-standard);
 }
 
-.fproduct__actions {
+.fproduct__benefits li:hover {
+  transform: translateY(-2px);
+  border-color: rgb(156 74 79 / 0.3);
+}
+
+.fproduct__benefit-icon {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
+  flex: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background-color: #f6e4df;
+  color: var(--rose);
+  transition: transform var(--duration-base) var(--ease-emphasis);
+}
+
+.fproduct__benefits li:hover .fproduct__benefit-icon {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.fproduct__benefit-icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.fproduct__benefit-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.fproduct__benefit-text strong {
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-bold);
+  line-height: 1.25;
+}
+
+.fproduct__benefit-text span {
+  color: var(--color-foreground-muted);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+/* quantity + a compact Add to bag, side by side (not stretched) */
+.fproduct__actions {
+  display: flex;
+  align-items: center;
   gap: 0.75rem;
+}
+
+:root:root .fproduct__add {
+  --btn-h: 3.25rem;
+  flex: none;
+  padding-inline: 1.5rem;
 }
 
 .fproduct__qty {
   display: grid;
   grid-template-columns: 3rem 1fr 3rem;
   align-items: center;
-  min-height: 3.5rem;
+  min-height: 3.25rem;
+  width: 9.5rem;
   border: 1px solid rgb(43 30 26 / 0.25);
   border-radius: 999px;
   background-color: #fff;
@@ -666,7 +712,6 @@
   color: var(--color-foreground-muted);
   font-size: var(--text-xs);
   letter-spacing: 0.04em;
-  text-align: center;
 }
 
 /* ---------- Motion off ---------- */
@@ -675,6 +720,8 @@
   .fproduct__shadow,
   .fproduct__dot::after,
   .fproduct__price.is-updating .fproduct__now { animation: none !important; }
+  .fproduct__benefits li,
+  .fproduct__benefit-icon { transition: none; transform: none !important; }
 }
 
 :root[data-animations="off"] :is(.fproduct__img, .fproduct__shadow, .fproduct__now),

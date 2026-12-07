@@ -4,7 +4,6 @@
   <footer-marquee>: copies the band's group once so the CSS loop (translate -50%) is seamless. The copy is
     aria-hidden and its links are out of the tab order, so screen readers and keyboards meet each link once.
     The pause button toggles data-paused (hover and focus also pause, in CSS).
-  Clock: [data-clock] shows the time in data-timezone, updated every 30 s ("16:51 Mumbai (IST)").
   Newsletter (PROTOTYPE ONLY): checks the email and consent, then shows a thank-you line instead of posting.
     Liquid team: let {% form 'customer' %} post; show form.errors and form.posted_successfully? the same way.
   Back to top: smooth scroll (instant with reduced motion), then focus #MainContent.
@@ -35,27 +34,6 @@ class FooterMarquee extends HTMLElement {
 }
 
 if (!customElements.get('footer-marquee')) customElements.define('footer-marquee', FooterMarquee);
-
-/* ---------- Live clock ---------- */
-document.querySelectorAll('[data-clock]').forEach((clock) => {
-  const timeZone = clock.dataset.timezone;
-  const city = clock.dataset.city || '';
-  let format;
-  try {
-    format = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone, timeZoneName: 'short' });
-  } catch {
-    return; // unknown time zone: keep the static text
-  }
-  const tick = () => {
-    const parts = format.formatToParts(new Date());
-    const get = (type) => parts.find((p) => p.type === type)?.value || '';
-    let zone = get('timeZoneName');
-    if (timeZone === 'Asia/Kolkata') zone = 'IST'; // browsers print "GMT+5:30"
-    clock.textContent = `${get('hour')}:${get('minute')} ${city} (${zone})`;
-  };
-  tick();
-  setInterval(tick, 30000);
-});
 
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());
