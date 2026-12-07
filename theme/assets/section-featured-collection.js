@@ -1,7 +1,12 @@
 /*
   section-featured-collection.js
   ------------------------------
-  <featured-collection>: native scroll-snap carousel.
+  <featured-collection>: since 7 Dec 2026 a grid (no slider, no arrows: by request). The carousel code below
+  (prev / next, progress, counter, drag) stays for the old layout and does nothing when the markup has no
+  arrows and the track does not scroll.
+    - Category tabs: a sliding pill ([.featured-collection__indicator]) follows the pressed tab; cards and the
+      category spotlight tile swap with a short staggered fade.
+  Old carousel notes:
     - Prev / next scroll by one card; disabled at the start / end.
     - Gold progress line follows the scroll position (thumb width = visible share of the track).
     - No autoplay. Works without JavaScript (the track scrolls by itself, arrows do nothing).
@@ -41,10 +46,13 @@ class FeaturedCollection extends HTMLElement {
     this.counterTotal = this.querySelector("[data-counter-total]");
     this.status = this.querySelector("[data-filter-status]");
     this.querySelectorAll("[data-filter]").forEach((chip) => chip.addEventListener("click", () => this.filter(chip)));
+    this.indicator = this.querySelector(".featured-collection__indicator");
+    this.moveIndicator(false);
+    document.fonts?.ready.then(() => this.moveIndicator(false));
     this.setUpDrag();
     this.setUpSwatches();
     this.setUpWishlist();
-    this.resizeObserver = new ResizeObserver(() => this.update());
+    this.resizeObserver = new ResizeObserver(() => { this.update(); this.moveIndicator(false); });
     this.resizeObserver.observe(this.track);
     this.update();
   }
@@ -68,21 +76,34 @@ class FeaturedCollection extends HTMLElement {
     const value = chip.dataset.filter;
     this.querySelectorAll("[data-filter]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
     let shown = 0;
+    let order = 0;
     this.track.querySelectorAll(":scope > li").forEach((card) => {
       const match = value === "all" || card.dataset.category === value;
       card.hidden = !match;
       card.classList.remove("is-filtering-in");
       if (match) {
-        shown += 1;
+        if (card.classList.contains("product-card")) shown += 1;
+        card.style.setProperty("--stagger", order++);
         card.classList.add("is-revealed");
         void card.offsetWidth; // restart the fade-in
         card.classList.add("is-filtering-in");
       }
     });
     this.track.scrollTo({ left: 0, behavior: "auto" });
-    if (this.status) this.status.textContent = `Showing ${shown} ${shown === 1 ? "product" : "products"}`;
+    if (this.status) this.status.textContent = `Showing ${shown} ${chip.textContent.trim()} ${shown === 1 ? "product" : "products"}`;
+    this.moveIndicator(true);
     requestAnimationFrame(() => this.update()); // once the shown cards have laid out
     this.update();
+  }
+
+  /** Slides the pill behind the pressed tab. animate=false places it without a transition (load, resize). */
+  moveIndicator(animate) {
+    const pressed = this.querySelector('[data-filter][aria-pressed="true"]');
+    if (!this.indicator || !pressed) return;
+    this.indicator.classList.toggle("is-instant", !animate);
+    this.indicator.style.setProperty("--x", `${pressed.offsetLeft}px`);
+    this.indicator.style.setProperty("--w", `${pressed.offsetWidth}px`);
+    this.indicator.parentElement.classList.add("has-indicator");
   }
 
   setUpDrag() {
@@ -93,6 +114,7 @@ class FeaturedCollection extends HTMLElement {
     this.track.addEventListener("pointerdown", (event) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
       if (event.target.closest("button, input, select")) return;
+      if (this.track.scrollWidth <= this.track.clientWidth + 2) return; // grid layout: nothing to drag
       pointerId = event.pointerId;
       startX = event.clientX;
       startScroll = this.track.scrollLeft;

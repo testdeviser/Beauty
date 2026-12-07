@@ -1,0 +1,263 @@
+/*
+  Section: lip-reveal
+  -------------------
+  Scroll-linked product reveal (desktop). Three columns on one stage: headline left, product centre,
+  eyebrow / tagline / text / buttons right. The section is --length tall; its stage sticks for one screen while
+  section-lip-reveal.js feeds five progress values (0 to 1):
+    --line1, --line2 (headline lines slide in), --rise (product), --badge (badge turns in), --side (right column).
+  Every value defaults to 1, so without the script, on smaller screens or with reduced motion the finished
+  layout simply shows.
+*/
+
+.lip-reveal {
+  --line1: 1;
+  --line2: 1;
+  --rise: 1;
+  --badge: 1;
+  --side: 1;
+  --ink: #2b1e1a;
+  --rose: #9c4a4f;
+
+  position: relative;
+  display: block;
+  background-color: #f8f4f1;
+  color: var(--ink);
+}
+
+/* Desktop with motion: tall section, pinned stage */
+.lip-reveal.is-animated {
+  height: var(--length, 220vh);
+}
+
+.lip-reveal__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); /* equal sides: the product sits on the page centre */
+  align-items: center;
+  column-gap: clamp(2rem, 4vw, 5rem);
+  overflow: hidden;
+  padding: var(--section-spacing) max(var(--page-gutter), calc((100% - var(--page-width)) / 2));
+  isolation: isolate;
+}
+
+.lip-reveal.is-animated .lip-reveal__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 38rem;
+  padding-block: clamp(4.5rem, 9vh, 6rem) clamp(2rem, 5vh, 3.5rem); /* top clears the sticky header */
+}
+
+/* ---------- Left: headline ---------- */
+.lip-reveal__heading {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: clamp(3rem, 1rem + 3.4vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.lip-reveal__line {
+  display: block;
+  white-space: nowrap;
+  will-change: translate, opacity;
+}
+
+/* Line 1 comes in from the left, line 2 from the right (it starts over the product and slides back) */
+.lip-reveal__line--1 {
+  translate: calc((1 - var(--line1)) * -12vw) 0;
+  opacity: calc(0.15 + 0.85 * var(--line1));
+}
+
+.lip-reveal__line--2 {
+  translate: calc((1 - var(--line2)) * 22vw) 0;
+  opacity: calc(0.15 + 0.85 * var(--line2));
+}
+
+.lip-reveal__heading em {
+  color: var(--rose);
+  font-style: italic;
+}
+
+/* ---------- Centre: product rises ---------- */
+.lip-reveal__product {
+  position: relative;
+  z-index: 1;
+  height: min(70vh, 40rem);
+  aspect-ratio: 614 / 1024;
+  translate: 0 calc((1 - var(--rise)) * 70vh);
+  opacity: calc(0.1 + 0.9 * var(--rise));
+  will-change: translate, opacity;
+}
+
+.lip-reveal:not(.is-animated) .lip-reveal__product {
+  height: 34rem;
+}
+
+.lip-reveal__product img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  translate: var(--img-shift, 0%) 0;
+  filter: drop-shadow(0 2rem 2rem rgb(43 30 26 / 0.18));
+}
+
+/* Round text badge at the product's shoulder */
+.lip-reveal__badge {
+  position: absolute;
+  left: calc(50% + 3.5rem);
+  top: 16%;
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.8);
+  box-shadow: 0 1rem 2rem -1.5rem rgb(43 30 26 / 0.4);
+  backdrop-filter: blur(4px);
+  opacity: var(--badge);
+  rotate: calc((1 - var(--badge)) * -140deg);
+  scale: calc(0.6 + 0.4 * var(--badge));
+}
+
+.lip-reveal__badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--rose);
+  font-family: var(--font-body-family);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  animation: lip-reveal-spin 22s linear infinite;
+}
+
+.lip-reveal__monogram {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(156 74 79 / 0.35);
+  border-radius: 50%;
+  color: var(--rose);
+  font-family: var(--font-heading-family);
+  font-size: 1.6rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+@keyframes lip-reveal-spin {
+  to { rotate: 360deg; }
+}
+
+/* ---------- Right: eyebrow, tagline, text, buttons ---------- */
+.lip-reveal__foot {
+  justify-self: end;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 23rem;
+  opacity: var(--side);
+  translate: calc((1 - var(--side)) * 8vw) 0;
+  will-change: translate, opacity;
+}
+
+.lip-reveal__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--rose);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps, 0.18em);
+  text-transform: uppercase;
+}
+
+.lip-reveal__eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.lip-reveal__tagline {
+  font-family: var(--font-heading-family);
+  font-size: clamp(1.6rem, 1rem + 1.1vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.lip-reveal__tagline em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.lip-reveal__text {
+  color: var(--color-foreground-muted, #6b5a54);
+  line-height: 1.6;
+}
+
+.lip-reveal__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.lip-reveal__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+
+.lip-reveal__button--solid {
+  background-color: var(--ink);
+  color: #fbf7f3;
+}
+
+.lip-reveal__button--solid:hover {
+  border-color: var(--rose);
+  background-color: var(--rose);
+}
+
+.lip-reveal__button--ghost {
+  color: var(--ink);
+}
+
+.lip-reveal__button--ghost:hover {
+  background-color: var(--ink);
+  color: #fbf7f3;
+}
+
+/* Reduced motion / animations off: finished layout, badge holds still */
+@media (prefers-reduced-motion: reduce) {
+  .lip-reveal__badge svg { animation: none; }
+}
+
+:root[data-animations="off"] .lip-reveal__badge svg { animation: none; }
+
+/* Below desktop (not designed yet, by request): stack the three parts so nothing is cut off */
+@media (max-width: 989px) {
+  .lip-reveal__stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: var(--space-6);
+    text-align: center;
+  }
+
+  .lip-reveal__heading,
+  .lip-reveal__foot {
+    justify-self: center;
+    justify-items: center;
+  }
+}

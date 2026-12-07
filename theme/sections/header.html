@@ -3,14 +3,14 @@
 
 <!--
   SECTION: header   (sections/header.liquid)
-  Layout: main menu spread on the left, logo centered, secondary menu + utilities on the right.
+  Layout (7 Dec 2026): logo + main menu on the left, secondary menu + utilities on the right.
   Settings:
     color_scheme             (color_scheme, default scheme-1): solid bar and panels
     transparent_on_home      (checkbox, default true): bar sits over the first section on the home page
     transparent_text_color   (color, default #2b1e1a) -> --header-transparent-foreground
     logo                     (image_picker; falls back to shop.name as text)
     logo_width               (range 50 - 300 px, default 140)
-    hide_logo_on_home        (checkbox, default true): leaves the logo out on the home page (the hero shows the brand)
+    hide_logo_on_home        (checkbox, default false): leaves the logo out on the home page
     menu                     (link_list, default "main-menu"): left side, up to 3 levels
     secondary_menu           (link_list, optional): right side, links only
     sticky_header            (select: none | always | on-scroll-up, default on-scroll-up)
@@ -27,9 +27,20 @@
     - aria-current="page" on the active link.
   Headings: the hero holds the page's h1, so the logo is never a heading.
 -->
-<header-component class="header-wrapper" data-sticky="on-scroll-up" data-transparent data-logo-reveal>
+<header-component class="header-wrapper" data-sticky="on-scroll-up" data-transparent>
   <header class="header color-scheme-1" style="--logo-width: 140px; --header-transparent-foreground: #2b1e1a;">
     <div class="header__inner page-width">
+
+      <!--
+        setting: logo / shop.name
+        Position (7 Dec 2026, by request): first item on the left, before the main menu, and always visible
+        (the home-page "reveal after the hero" option, data-logo-reveal, is no longer used here).
+        The letter spans are only for the text-logo fallback (shop.name split into characters); an image logo fades in instead.
+      -->
+      <a class="header__logo" href="/" data-header-logo>
+        <span class="visually-hidden">FAIR</span>
+        <span class="header__logo-text" aria-hidden="true"><span>F</span><span>A</span><span>I</span><span>R</span></span>
+      </a>
 
       <nav aria-label="Main">
         <ul class="header__menu" role="list">
@@ -45,36 +56,69 @@
                     <a class="menu-panel__all" href="/collections/all">Shop all</a>
                     <ul class="menu-panel__columns" role="list">
                       <li>
-                        <a class="menu-panel__heading" href="/collections/dryness">Skincare</a>
+                        <a class="menu-panel__heading" href="/collections/skincare">Skincare</a>
                         <ul class="menu-panel__list" role="list">
-                          <li><a class="menu-panel__link" href="/collections/cleansers">Cleansers</a></li>
-                          <li><a class="menu-panel__link" href="/collections/serums" aria-current="page">Serums</a></li>
-                          <li><a class="menu-panel__link" href="/collections/sensitivity">Moisturizers</a></li>
-                          <li><a class="menu-panel__link" href="/collections/sunscreen">Sunscreen</a></li>
+                          <li><a class="menu-panel__link" href="/products/radiant-renewal-serum">Radiant Renewal Serum</a></li>
+                          <li><a class="menu-panel__link" href="/products/daily-glow-moisturizer">Daily Glow Moisturizer</a></li>
+                          <li><a class="menu-panel__link" href="/products/pure-balance-cleanser">Pure Balance Cleanser</a></li>
+                          <li><a class="menu-panel__link" href="/products/vitamin-c-serum">Vitamin C Serum</a></li>
+                          <li><a class="menu-panel__link" href="/products/hydrating-face-mist">Hydrating Face Mist</a></li>
+                          <li><a class="menu-panel__link" href="/products/daily-defence-spf">Daily Defence SPF</a></li>
                         </ul>
                       </li>
                       <li>
                         <a class="menu-panel__heading" href="/collections/makeup">Makeup</a>
                         <ul class="menu-panel__list" role="list">
-                          <li><a class="menu-panel__link" href="/collections/skin-tints">Skin tints</a></li>
-                          <li><a class="menu-panel__link" href="/collections/blush">Blush</a></li>
-                          <li><a class="menu-panel__link" href="/collections/lip-tint">Lip tint</a></li>
+                          <li><a class="menu-panel__link" href="/products/velvet-matte-lipstick">Velvet Matte Lipstick</a></li>
+                          <li><a class="menu-panel__link" href="/products/velvet-touch-lip-oil">Velvet Touch Lip Oil</a></li>
+                          <li><a class="menu-panel__link" href="/products/skin-glow-foundation">Skin Glow Foundation</a></li>
+                          <li><a class="menu-panel__link" href="/products/soft-glow-blush">Soft Glow Blush</a></li>
+                          <li><a class="menu-panel__link" href="/products/volume-lash-mascara">Volume Lash Mascara</a></li>
+                          <li><a class="menu-panel__link" href="/products/nude-eyeshadow-palette">Nude Eyeshadow Palette</a></li>
                         </ul>
                       </li>
                       <li>
-                        <a class="menu-panel__heading" href="/collections/uneven-tone">Body care</a>
+                        <a class="menu-panel__heading" href="/collections/haircare">Haircare</a>
                         <ul class="menu-panel__list" role="list">
-                          <li><a class="menu-panel__link" href="/collections/body-lotion">Body lotion</a></li>
-                          <li><a class="menu-panel__link" href="/collections/hand-care">Hand care</a></li>
-                          <li><a class="menu-panel__link" href="/collections/hair-oils">Hair oils</a></li>
+                          <li><a class="menu-panel__link" href="/products/nourishing-shampoo">Nourishing Shampoo</a></li>
+                          <li><a class="menu-panel__link" href="/products/repair-conditioner">Repair Conditioner</a></li>
+                          <li><a class="menu-panel__link" href="/products/botanical-hair-serum">Botanical Hair Serum</a></li>
+                          <li><a class="menu-panel__link" href="/products/deep-repair-hair-mask">Deep Repair Hair Mask</a></li>
+                          <li><a class="menu-panel__link" href="/products/hydrating-hair-oil">Hydrating Hair Oil</a></li>
+                          <li><a class="menu-panel__link" href="/products/leave-in-conditioner">Leave-In Conditioner</a></li>
                         </ul>
                       </li>
                       <li>
-                        <a class="menu-panel__heading" href="/collections/concerns">By concern</a>
+                        <a class="menu-panel__heading" href="/collections/body-care">Body Care</a>
                         <ul class="menu-panel__list" role="list">
-                          <li><a class="menu-panel__link" href="/collections/dryness">Dryness</a></li>
-                          <li><a class="menu-panel__link" href="/collections/dullness">Dullness</a></li>
-                          <li><a class="menu-panel__link" href="/collections/sensitivity">Sensitivity</a></li>
+                          <li><a class="menu-panel__link" href="/products/velvet-body-lotion">Velvet Body Lotion</a></li>
+                          <li><a class="menu-panel__link" href="/products/nourishing-body-oil">Nourishing Body Oil</a></li>
+                          <li><a class="menu-panel__link" href="/products/botanical-body-wash">Botanical Body Wash</a></li>
+                          <li><a class="menu-panel__link" href="/products/gentle-body-scrub">Gentle Body Scrub</a></li>
+                          <li><a class="menu-panel__link" href="/products/silk-touch-hand-cream">Silk Touch Hand Cream</a></li>
+                          <li><a class="menu-panel__link" href="/products/hydrating-body-butter">Hydrating Body Butter</a></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <a class="menu-panel__heading" href="/collections/fragrance">Fragrance</a>
+                        <ul class="menu-panel__list" role="list">
+                          <li><a class="menu-panel__link" href="/products/bloom-eau-de-parfum">Bloom Eau de Parfum</a></li>
+                          <li><a class="menu-panel__link" href="/products/pure-essence">Pure Essence</a></li>
+                          <li><a class="menu-panel__link" href="/products/soft-amber">Soft Amber</a></li>
+                          <li><a class="menu-panel__link" href="/products/rose-veil">Rose Veil</a></li>
+                          <li><a class="menu-panel__link" href="/products/golden-hour">Golden Hour</a></li>
+                          <li><a class="menu-panel__link" href="/products/midnight-muse">Midnight Muse</a></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <a class="menu-panel__heading" href="/collections/beauty-sets">Beauty Sets</a>
+                        <ul class="menu-panel__list" role="list">
+                          <li><a class="menu-panel__link" href="/products/daily-glow-essentials">Daily Glow Essentials</a></li>
+                          <li><a class="menu-panel__link" href="/products/complete-skincare-ritual">Complete Skincare Ritual</a></li>
+                          <li><a class="menu-panel__link" href="/products/everyday-makeup-set">Everyday Makeup Set</a></li>
+                          <li><a class="menu-panel__link" href="/products/hair-repair-collection">Hair Repair Collection</a></li>
+                          <li><a class="menu-panel__link" href="/products/fragrance-discovery-set">Fragrance Discovery Set</a></li>
+                          <li><a class="menu-panel__link" href="/products/ultimate-beauty-gift-box">Ultimate Beauty Gift Box</a></li>
                         </ul>
                       </li>
                     </ul>
@@ -96,22 +140,6 @@
         </ul>
       </nav>
 
-      <!--
-        setting: logo / shop.name
-        setting: home_logo (select, default "after_first_section"):
-          always               -> logo always shown
-          after_first_section  -> on the home page the hero's giant word is the brand; the logo is rendered but
-                                  hidden, and settles into the header once the first section has scrolled away
-                                  (adds data-logo-reveal to <header-component>; section-header.js does the rest)
-          hidden               -> logo left out on the home page
-        Every other page always shows the logo.
-        Liquid: {% if template.name == 'index' and section.settings.home_logo == 'after_first_section' %} data-logo-reveal {% endif %}
-        The letter spans are only for the text-logo fallback (shop.name split into characters); an image logo fades in instead.
-      -->
-      <a class="header__logo" href="/" data-header-logo>
-        <span class="visually-hidden">FAIR</span>
-        <span class="header__logo-text" aria-hidden="true"><span>F</span><span>A</span><span>I</span><span>R</span></span>
-      </a>
 
       <div class="header__end">
         <nav aria-label="Secondary">

@@ -22,3 +22,7 @@ Rejected during search: photos posted by brand accounts (for example a skincare 
 Before the Theme Store submission, re-check every license and keep this list complete.
 
 - `banner-stage-rose.webp` (1672 x 941): hero background (pink arch wall, light rays, glowing floor), supplied by the user on 3 Dec 2026. Source and licence to be confirmed before the Theme Store submission; a 2400px+ version is needed for large screens.
+- `product-glow-set.webp` (1254 x 1254), `product-perfume-bloom.webp` (760 x 948), `product-body-lotion.webp` (708 x 1024): transparent WebP product photos with the FAIR label (Daily Glow Essentials gift set, Bloom Eau de Parfum, Velvet Body Lotion), supplied by the user in chat on 7 Dec 2026. Look AI-generated. Source / licence **to confirm**; a 2000 px+ version is needed. Used on the home Bestsellers cards 7 - 9.
+
+## Cut-outs from the client's Daily Glow Essentials photo (7 Dec 2026)
+- product-cleanser-fair.webp, product-moisturizer-fair.webp, product-spf-fair.webp: cut out of product-glow-set.webp (supplied by the client) in the browser, 2x upscaled. Note the cleanser tube is labelled "Gentle Cleanser" while the catalogue calls it "Pure Balance Cleanser". Replace with proper studio packshots (2000px+) before launch.
