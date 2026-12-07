@@ -474,3 +474,141 @@ a {
 :root .promo__eyebrow .promo__pulse {
   display: none;
 }
+
+/* ==========================================================================
+   Buttons: one style across the page (7 Dec 2026)
+   Reference: footer "Join the FAIR list". Two soft-cornered tiles side by side: a square icon tile
+   (sparkle; bag on add-to-bag buttons) and the label tile. Espresso on light backgrounds, blush on dark
+   ones (and for secondary buttons). The icon tile is the button's ::before, so it is part of the click
+   target and survives scripts that rewrite the label. Hover: the icon turns a quarter, the label lightens.
+   Section files keep only position/layout; :root raises specificity so their old looks cannot win.
+   Add a new CTA to the "all" list (and "add" / "small" / "light" when they apply).
+   ========================================================================== */
+:where(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta) {
+  position: relative;
+}
+
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta) {
+  --btn-h: var(--tap-target);
+  --btn-bg: #2b1e1a;
+  --btn-fg: #fbf7f3;
+  --btn-hover: #4a3530;
+  --btn-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020%2020'%3E%3Cpath%20fill%3D'%23fbf7f3'%20d%3D'M10%201c.7%205.6%203.1%208%208.7%209-5.6.7-8%203.1-9%208.7-.7-5.6-3.1-8-8.7-9C6.6%209%209%206.6%2010%201Z'%2F%3E%3C%2Fsvg%3E");
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: var(--btn-h);
+  margin-left: calc(var(--btn-h) + 0.2rem);
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--btn-bg);
+  box-shadow: none;
+  color: var(--btn-fg);
+  font-family: var(--font-body-family);
+  font-size: var(--text-base, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+/* icon tile */
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.2rem);
+  bottom: 0;
+  width: var(--btn-h);
+  border-radius: 0.75rem;
+  background: var(--btn-icon) center / 42% no-repeat, var(--btn-bg);
+  opacity: 1;
+  transform: none;
+  transition: transform var(--duration-base) var(--ease-emphasis), background-color var(--duration-fast) var(--ease-standard);
+}
+
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta)::after {
+  display: none;
+}
+
+/* old inline icons give way to the tile */
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta) :is(svg, [class*="-icon"], [class*="-dot"]) {
+  display: none;
+}
+
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta):hover {
+  background-color: var(--btn-hover);
+  color: var(--btn-fg);
+}
+
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta):hover::before {
+  transform: rotate(90deg);
+}
+
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* add-to-bag buttons: bag icon; "added" state: check on rose */
+:root:root :is([data-quick-add], .routine__add-all, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta) {
+  --btn-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020%2020'%3E%3Cpath%20fill%3D'none'%20stroke%3D'%23fbf7f3'%20stroke-width%3D'1.5'%20stroke-linejoin%3D'round'%20d%3D'M4.5%207h11l-.9%2010.5H5.4L4.5%207Zm3-.2V5.5a2.5%202.5%200%200%201%205%200v1.3'%2F%3E%3C%2Fsvg%3E");
+}
+
+:root:root :is([data-quick-add], .routine__add-all, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta):hover::before {
+  transform: rotate(-10deg) scale(1.05);
+}
+
+:root:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta):is([data-state="added"], [aria-pressed="true"]) {
+  --btn-bg: #9c4a4f;
+  --btn-hover: #9c4a4f;
+  --btn-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020%2020'%3E%3Cpath%20fill%3D'none'%20stroke%3D'%23fbf7f3'%20stroke-width%3D'1.7'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%20d%3D'm5%2010.5%203.2%203.2L15%206.5'%2F%3E%3C%2Fsvg%3E");
+}
+
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta):is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta):is(:disabled, [aria-disabled="true"]):hover {
+  background-color: var(--btn-bg);
+}
+
+:root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta):is(:disabled, [aria-disabled="true"]):hover::before {
+  transform: none;
+}
+
+/* compact buttons inside cards and rows */
+:root:root :is(.story__cta, .product-card__quick, .promo__pick-add, .ingredients__found-add, .routine__add, .bundle-card__add) {
+  --btn-h: 2.5rem;
+  padding-inline: 0.9rem;
+  font-size: var(--text-sm);
+}
+
+/* blush: on dark backgrounds and for secondary buttons */
+:root:root :is(.ingredients__all, .lip-reveal__button--ghost, .insta-card__cta, .spotlight__cta, .story__cta) {
+  --btn-bg: #f1d9d4;
+  --btn-fg: #2b1e1a;
+  --btn-hover: #ffffff;
+  --btn-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020%2020'%3E%3Cpath%20fill%3D'%232b1e1a'%20d%3D'M10%201c.7%205.6%203.1%208%208.7%209-5.6.7-8%203.1-9%208.7-.7-5.6-3.1-8-8.7-9C6.6%209%209%206.6%2010%201Z'%2F%3E%3C%2Fsvg%3E");
+}
+
+:root .bundle-card__add[aria-pressed="true"] :is(.bundle-card__add-off) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta)::before { transition: none; }
+  :root :is(.button:not(.button--link), .product-card__quick, .featured-collection__all, .promo__pick-add, .ingredients__all, .ingredients__found-add, .lip-reveal__button, .routine__add-all, .routine__add, .results__add, .fproduct__add, .bundle-card__add, .bundle__cta, .stories__pill, .insta__button, .insta-card__cta, .spotlight__cta, .story__cta):hover::before { transform: none; }
+}

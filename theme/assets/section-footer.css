@@ -74,8 +74,7 @@
 }
 
 .site-footer__marquee-star svg,
-.site-footer__pill-icon svg,
-.site-footer__meta-star svg {
+.site-footer__pill-icon svg {
   width: 100%;
   height: auto;
   fill: currentColor;
@@ -201,28 +200,25 @@
 }
 
 /* ---------- Left card: brand + newsletter ---------- */
-.site-footer__mark {
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 0.6rem;
-  background-color: var(--footer-light);
-  color: var(--footer-dark);
+/* Logo: the FAIR wordmark in spaced capitals (same treatment as the header logo), in blush */
+.site-footer__logo {
+  display: inline-block;
+  color: var(--footer-light);
   font-family: var(--font-heading-family);
-  font-size: 2.1rem;
-  font-weight: 600;
+  font-size: clamp(2.5rem, 1.75rem + 1.6vw, 3.5rem);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: 0.26em;
   line-height: 1;
   text-decoration: none;
-  transition: transform var(--duration-base) var(--ease-emphasis);
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-inline-end: -0.26em;
+  transition: color var(--duration-fast) var(--ease-standard), letter-spacing var(--duration-base) var(--ease-emphasis);
 }
 
-.site-footer__mark span {
-  translate: 0 0.08em;
-}
-
-.site-footer__mark:hover {
-  transform: rotate(-6deg) scale(1.05);
+.site-footer__logo:hover {
+  color: #ffffff;
+  letter-spacing: 0.3em;
 }
 
 .site-footer__news-heading {
@@ -502,12 +498,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.site-footer__meta-star {
-  display: inline-grid;
-  width: 0.7rem;
-  color: var(--footer-light);
-}
-
 .site-footer__legal {
   display: flex;
   gap: var(--space-5);
@@ -604,4 +594,8 @@
   .site-footer__powered {
     margin-left: 0;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__logo:hover { letter-spacing: 0.26em; }
 }

@@ -1062,3 +1062,60 @@ details[open] > summary .header__caret {
     background: none;
   }
 }
+
+
+/* ---------- 7 Dec 2026 (by request) ----------
+   Logo: no gold line under it, a little larger. Search: icon only, a round glass button like the account
+   button, at every width (the label stays for screen readers). Our story now sits in the main menu. */
+.header__logo-text {
+  font-size: 2rem;
+}
+
+.header__logo-text::after {
+  display: none;
+}
+
+.header .header__search > summary.header__link {
+  justify-content: center;
+  width: 2.75rem;
+  min-width: 0;
+  height: 2.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--pill-line);
+  border-radius: 50%;
+  background-color: var(--glass);
+}
+
+.header .header__search > summary.header__link > .header__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.header .header__search > summary.header__link > .header__icon {
+  padding: 0;
+  background: none;
+}
+
+.header .header__search > summary.header__link:hover,
+.header .header__search > summary.header__link:focus-visible,
+.header .header__search[open] > summary.header__link {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .header__search > summary.header__link:hover { transform: none; }
+}
+
+
+/* Search field: no focus ring (by request, 7 Dec 2026). The blinking caret and a slightly darker border show focus. */
+.search-panel__input:focus,
+.search-panel__input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--color-foreground) 55%, transparent);
+}
