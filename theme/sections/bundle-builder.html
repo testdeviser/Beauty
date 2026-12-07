@@ -1,0 +1,177 @@
+<link rel="stylesheet" href="../assets/section-bundle-builder.css">
+<script type="module" src="../assets/section-bundle-builder.js"></script>
+
+<!--
+  SECTION: bundle-builder   (sections/bundle-builder.liquid)  "Build your ritual" bundle builder (desktop)
+  Layout: head row (eyebrow, heading, intro | how-it-works steps), then two columns:
+    left  = product grid (3 x 2): tinted tile with routine step tag, note, name, price, "Add to ritual" toggle
+    right = sticky espresso panel "Your ritual": 4 slots, savings meter (2 / 3 / 4 items), totals, "Add ritual to bag"
+  Behaviour: adding flies the product photo into its slot; slots show thumb, name, price and a remove button.
+    The grid locks other "Add" buttons once 4 are picked. Savings tier and totals update live; a polite status line
+    announces changes. "Add ritual to bag" works from 2 items (prototype: bumps the header cart count).
+  Settings:
+    eyebrow, heading (inline_richtext), intro, max_items (range 2 - 6, default 4),
+    tiers: tier_2 / tier_3 / tier_4 (number, % off; 0 hides a tier), button_label.
+  Blocks: product (product picker) + step_label (text, e.g. "Cleanse"). Liquid: data-price = variant price in
+    paise / 100; real add-to-cart posts all variant ids to /cart/add.js with a bundle line-item property, and the
+    discount comes from an automatic discount / Shopify Bundles app (the theme only shows it).
+  PLACEHOLDER OFFER: 5% / 10% / 15% are demo tiers. Set real ones (or hide the meter) before launch.
+  Desktop only for now (by request); below 990px the panel simply stacks under the grid.
+-->
+<bundle-builder class="bundle" id="BundleBuilder" data-max="4" data-tiers="0,0,5,10,15">
+  <div class="bundle__inner page-width">
+    <header class="bundle__head" data-reveal-group>
+      <div>
+        <p class="eyebrow bundle__eyebrow" data-reveal>Build your ritual</p>
+        <h2 class="bundle__heading" data-reveal>Pick your four, <em>save as you go</em></h2>
+        <p class="bundle__intro" data-reveal>Choose any four formulas for your routine. The more you add, the more you save, up to 15% on the set.</p>
+      </div>
+      <ol class="bundle__how" data-reveal>
+        <li><span>01</span>Pick 2 to 4 products</li>
+        <li><span>02</span>Watch your savings grow</li>
+        <li><span>03</span>Add the set to your bag</li>
+      </ol>
+    </header>
+
+    <div class="bundle__layout">
+      <ul class="bundle__grid" role="list" aria-label="Products you can add" data-reveal-group>
+          <li class="bundle-card" data-product="radiant-renewal-serum" data-name="Radiant Renewal Serum" data-price="2450" data-img="../demo/product-serum-fair.png" data-tone="#f7e3d2" data-shift="-17.9%" style="--tone: #f7e3d2;">
+            <div class="bundle-card__media">
+              <span class="bundle-card__step">Treat</span>
+              <img src="../demo/product-serum-fair.png" alt="FAIR Radiant Renewal Serum, a peach dropper bottle with a rose-gold collar" width="571" height="1024" loading="lazy" style="--img-shift: -17.9%;">
+            </div>
+            <div class="bundle-card__info">
+              <p class="bundle-card__note">Vitamin C + hyaluronic acid</p>
+              <h3 class="bundle-card__title"><a href="/products/radiant-renewal-serum">Radiant Renewal Serum</a></h3>
+              <p class="bundle-card__price">₹2,450</p>
+            </div>
+            <button type="button" class="bundle-card__add" data-add aria-pressed="false" aria-label="Add Radiant Renewal Serum to your ritual">
+              <span class="bundle-card__add-off"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Add to ritual</span>
+              <span class="bundle-card__add-on"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</span>
+            </button>
+          </li>
+          <li class="bundle-card" data-product="velvet-body-lotion" data-name="Velvet Body Lotion" data-price="1190" data-img="../demo/product-body-lotion.webp" data-tone="#f5e4dc" data-fit="contain" style="--tone: #f5e4dc;">
+            <div class="bundle-card__media">
+              <span class="bundle-card__step">Body</span>
+              <img src="../demo/product-body-lotion.webp" alt="FAIR Velvet Body Lotion pump bottle beside a bowl of cream and shea nuts" width="708" height="1024" loading="lazy">
+            </div>
+            <div class="bundle-card__info">
+              <p class="bundle-card__note">Shea butter + vitamin E</p>
+              <h3 class="bundle-card__title"><a href="/products/velvet-body-lotion">Velvet Body Lotion</a></h3>
+              <p class="bundle-card__price">₹1,190</p>
+            </div>
+            <button type="button" class="bundle-card__add" data-add aria-pressed="false" aria-label="Add Velvet Body Lotion to your ritual">
+              <span class="bundle-card__add-off"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Add to ritual</span>
+              <span class="bundle-card__add-on"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</span>
+            </button>
+          </li>
+          <li class="bundle-card" data-product="nourishing-shampoo" data-name="Nourishing Shampoo" data-price="990" data-img="../demo/product-shampoo-fair.png" data-tone="#f6e0dc" data-shift="-17.5%" style="--tone: #f6e0dc;">
+            <div class="bundle-card__media">
+              <span class="bundle-card__step">Hair</span>
+              <img src="../demo/product-shampoo-fair.png" alt="FAIR Nourishing Shampoo, a blush pink pump bottle with a rose-gold pump" width="559" height="1024" loading="lazy" style="--img-shift: -17.5%;">
+            </div>
+            <div class="bundle-card__info">
+              <p class="bundle-card__note">Argan oil, sulphate-free</p>
+              <h3 class="bundle-card__title"><a href="/products/nourishing-shampoo">Nourishing Shampoo</a></h3>
+              <p class="bundle-card__price">₹990</p>
+            </div>
+            <button type="button" class="bundle-card__add" data-add aria-pressed="false" aria-label="Add Nourishing Shampoo to your ritual">
+              <span class="bundle-card__add-off"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Add to ritual</span>
+              <span class="bundle-card__add-on"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</span>
+            </button>
+          </li>
+          <li class="bundle-card" data-product="bloom-eau-de-parfum" data-name="Bloom Eau de Parfum" data-price="3450" data-img="../demo/product-perfume-bloom.webp" data-tone="#f7dfd8" data-fit="contain" style="--tone: #f7dfd8;">
+            <div class="bundle-card__media">
+              <span class="bundle-card__step">Scent</span>
+              <img src="../demo/product-perfume-bloom.webp" alt="FAIR Bloom Eau de Parfum, a square pink glass bottle with a satin pink bow" width="760" height="948" loading="lazy">
+            </div>
+            <div class="bundle-card__info">
+              <p class="bundle-card__note">Soft floral, 50 ml</p>
+              <h3 class="bundle-card__title"><a href="/products/bloom-eau-de-parfum">Bloom Eau de Parfum</a></h3>
+              <p class="bundle-card__price">₹3,450</p>
+            </div>
+            <button type="button" class="bundle-card__add" data-add aria-pressed="false" aria-label="Add Bloom Eau de Parfum to your ritual">
+              <span class="bundle-card__add-off"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Add to ritual</span>
+              <span class="bundle-card__add-on"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</span>
+            </button>
+          </li>
+          <li class="bundle-card" data-product="velvet-matte-lipstick" data-name="Velvet Matte Lipstick" data-price="850" data-img="../demo/product-lipstick-fair.webp" data-tone="#f3dcdc" data-shift="-27.1%" style="--tone: #f3dcdc;">
+            <div class="bundle-card__media">
+              <span class="bundle-card__step">Finish</span>
+              <img src="../demo/product-lipstick-fair.webp" alt="FAIR Velvet Matte Lipstick in a rose-gold case" width="614" height="1024" loading="lazy" style="--img-shift: -27.1%;">
+            </div>
+            <div class="bundle-card__info">
+              <p class="bundle-card__note">Shade: Rose</p>
+              <h3 class="bundle-card__title"><a href="/products/velvet-matte-lipstick">Velvet Matte Lipstick</a></h3>
+              <p class="bundle-card__price">₹850</p>
+            </div>
+            <button type="button" class="bundle-card__add" data-add aria-pressed="false" aria-label="Add Velvet Matte Lipstick to your ritual">
+              <span class="bundle-card__add-off"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Add to ritual</span>
+              <span class="bundle-card__add-on"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</span>
+            </button>
+          </li>
+          <li class="bundle-card" data-product="daily-glow-essentials" data-name="Daily Glow Essentials" data-price="6990" data-img="../demo/product-glow-set.webp" data-tone="#f6e1d8" data-fit="contain" style="--tone: #f6e1d8;">
+            <div class="bundle-card__media">
+              <span class="bundle-card__step">Gift set</span>
+              <img src="../demo/product-glow-set.webp" alt="FAIR Daily Glow Essentials gift box with cleanser, serum, moisturiser and SPF, tied with a pink ribbon" width="1254" height="1254" loading="lazy">
+            </div>
+            <div class="bundle-card__info">
+              <p class="bundle-card__note">4-step skincare set</p>
+              <h3 class="bundle-card__title"><a href="/products/daily-glow-essentials">Daily Glow Essentials</a></h3>
+              <p class="bundle-card__price">₹6,990</p>
+            </div>
+            <button type="button" class="bundle-card__add" data-add aria-pressed="false" aria-label="Add Daily Glow Essentials to your ritual">
+              <span class="bundle-card__add-off"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Add to ritual</span>
+              <span class="bundle-card__add-on"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</span>
+            </button>
+          </li>
+      </ul>
+
+      <aside class="bundle__panel" aria-labelledby="BundlePanelTitle">
+        <div class="bundle__panel-head">
+          <h3 class="bundle__panel-title" id="BundlePanelTitle">Your ritual</h3>
+          <p class="bundle__count"><span data-count>0</span> of 4 picked</p>
+        </div>
+
+        <ol class="bundle__slots" role="list" data-slots>
+            <li class="bundle-slot" data-slot>
+              <span class="bundle-slot__empty"><span class="bundle-slot__num">1</span>Pick a product</span>
+            </li>
+            <li class="bundle-slot" data-slot>
+              <span class="bundle-slot__empty"><span class="bundle-slot__num">2</span>Pick a product</span>
+            </li>
+            <li class="bundle-slot" data-slot>
+              <span class="bundle-slot__empty"><span class="bundle-slot__num">3</span>Pick a product</span>
+            </li>
+            <li class="bundle-slot" data-slot>
+              <span class="bundle-slot__empty"><span class="bundle-slot__num">4</span>Pick a product</span>
+            </li>
+        </ol>
+
+        <!-- Savings meter: fills with the number of items; the reached tier lights up -->
+        <div class="bundle__meter">
+          <div class="bundle__meter-track" aria-hidden="true"><span class="bundle__meter-fill" data-meter></span></div>
+          <ol class="bundle__tiers" role="list">
+            <li data-tier="2"><strong>5%</strong> 2 items</li>
+            <li data-tier="3"><strong>10%</strong> 3 items</li>
+            <li data-tier="4"><strong>15%</strong> 4 items</li>
+          </ol>
+          <p class="bundle__hint" data-hint>Add 2 products to start saving.</p>
+        </div>
+
+        <dl class="bundle__totals">
+          <div><dt>Subtotal</dt><dd data-subtotal>₹0</dd></div>
+          <div class="bundle__saving"><dt>Ritual saving</dt><dd data-saving>−₹0</dd></div>
+          <div class="bundle__total"><dt>Total</dt><dd><s data-was hidden></s><span data-total>₹0</span></dd></div>
+        </dl>
+
+        <button type="button" class="bundle__cta" data-cta disabled>
+          <span data-cta-label>Add ritual to bag</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="bundle__fine">Free shipping over ₹2,000 · Easy 30-day returns</p>
+        <p class="visually-hidden" role="status" data-status></p>
+      </aside>
+    </div>
+  </div>
+</bundle-builder>

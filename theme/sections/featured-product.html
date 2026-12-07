@@ -1,0 +1,113 @@
+<link rel="stylesheet" href="../assets/section-featured-product.css">
+<script type="module" src="../assets/section-featured-product.js"></script>
+
+<!--
+  SECTION: featured-product   (sections/featured-product.liquid)  "Featured product" showcase (desktop)
+  Layout: standard section title, then a stage: a large soft circle in the product's tone with the product photo
+    in the middle (gentle float), and round thumbnails of the previous / next product at the sides, joined to the
+    centre by dashed lines. Below, two columns:
+      left  = name, short line, rating, price + compare-at + "Save n%", size pills, stock line
+      right = 2 x 2 benefits panel, quantity stepper and "Add to bag"
+  Behaviour (section-featured-product.js): the side thumbnails (or arrow keys on the stage) switch the product;
+    the photo slides in from that side, the circle changes tone, all details update. Size pills change price and
+    stock (sold-out sizes disable "Add to bag"). Add to bag bumps the header cart by the quantity.
+  Settings: eyebrow, heading (inline_richtext), text.
+  Blocks: product (product picker; up to 8). Liquid: build the JSON below from the blocks' products and variants
+    (price / compare_at_price in rupees, inventory_quantity as stock, the "Size" option as size); the first block
+    renders server-side so the section works without JavaScript. Real add-to-cart posts the variant id and
+    quantity to /cart/add.js.
+  DEMO DATA: sizes, prices, compare-at prices, stock and ratings are placeholders.
+  Desktop only for now (by request); below 990px the parts simply stack.
+-->
+<featured-product class="fproduct color-scheme-1" id="FeaturedProduct">
+  <div class="fproduct__inner page-width">
+    <header class="fproduct__head" data-reveal-group>
+      <p class="eyebrow fproduct__eyebrow" data-reveal>Featured product</p>
+      <h2 class="fproduct__heading" id="FeaturedProductHeading" data-reveal>Meet your new <em>favourite</em></h2>
+      <p class="fproduct__text" data-reveal>Our most-loved formulas, one at a time. Tap the products either side to browse.</p>
+    </header>
+
+    <div class="fproduct__stage" style="--tone: #f7e3d2;" data-reveal tabindex="-1" aria-roledescription="carousel" aria-label="Featured products">
+      <div class="fproduct__circle" aria-hidden="true"></div>
+      
+        <button type="button" class="fproduct__thumb fproduct__thumb--prev" data-prev aria-label="Previous product: Nourishing Shampoo">
+          <span class="fproduct__thumb-media" style="--tone: #f6e0dc;"><img src="../demo/product-shampoo-fair.png" alt="" width="559" height="1024" loading="lazy" style="--img-shift: -17.5%;" data-thumb-img></span>
+          <span class="fproduct__thumb-name" data-thumb-name>Nourishing Shampoo</span>
+          <span class="fproduct__thumb-price" data-thumb-price>₹990</span>
+        </button>
+
+      <a class="fproduct__hero" href="/products/radiant-renewal-serum" data-link>
+        <span class="fproduct__shadow" aria-hidden="true"></span>
+        <img class="fproduct__img" src="../demo/product-serum-fair.png" alt="FAIR Radiant Renewal Serum, a peach dropper bottle with a rose-gold collar" width="571" height="1024" loading="lazy" style="--img-shift: -17.9%;" data-hero-img>
+      </a>
+      
+        <button type="button" class="fproduct__thumb fproduct__thumb--next" data-next aria-label="Next product: Daily Glow Moisturizer">
+          <span class="fproduct__thumb-media" style="--tone: #f5e6da;"><img src="../demo/product-moisturizer-fair.webp" alt="" width="780" height="744" loading="lazy" data-shape="jar" data-thumb-img></span>
+          <span class="fproduct__thumb-name" data-thumb-name>Daily Glow Moisturizer</span>
+          <span class="fproduct__thumb-price" data-thumb-price>₹1,890</span>
+        </button>
+
+      <p class="fproduct__count" aria-hidden="true"><span data-index>01</span> / 05</p>
+    </div>
+
+    <div class="fproduct__details">
+      <div class="fproduct__info" data-reveal>
+        <p class="fproduct__line" data-line>Vitamin C + hyaluronic acid serum</p>
+        <h3 class="fproduct__name"><a href="/products/radiant-renewal-serum" data-link data-name>Radiant Renewal Serum</a></h3>
+        <p class="fproduct__rating"><span class="fproduct__stars" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></span><span data-rating><strong>4.8</strong> (412 reviews)</span></p>
+
+        <p class="fproduct__price">
+          <span class="visually-hidden">Price</span>
+          <span class="fproduct__now" data-price>₹2,450</span>
+          <s class="fproduct__was"><span class="visually-hidden">Regular price</span><span data-compare>₹2,950</span></s>
+          <span class="fproduct__save" data-save>Save 17%</span>
+        </p>
+
+        <fieldset class="fproduct__sizes">
+          <legend class="fproduct__label">Size</legend>
+          <div class="fproduct__size-list" data-sizes>
+              <label class="fproduct__size">
+                <input type="radio" name="FeaturedProductSize" value="0">
+                <span>15 ml</span>
+              </label>
+              <label class="fproduct__size">
+                <input type="radio" name="FeaturedProductSize" value="1" checked>
+                <span>30 ml</span>
+              </label>
+              <label class="fproduct__size">
+                <input type="radio" name="FeaturedProductSize" value="2">
+                <span>50 ml</span>
+              </label>
+          </div>
+        </fieldset>
+
+        <p class="fproduct__stock" data-stock data-state="in"><span class="fproduct__dot" aria-hidden="true"></span><span data-stock-text>In stock, ready to ship</span></p>
+      </div>
+
+      <div class="fproduct__buy" data-reveal>
+        <ul class="fproduct__benefits" role="list">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 25C7 14 13 7 26 6c0 12-6 19-17 19Zm0 0 9-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Clean ingredients</li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 4h8M13.5 4v8.5L7.6 23.4A3 3 0 0 0 10.2 28h11.6a3 3 0 0 0 2.6-4.6L18.5 12.5V4M10 19h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m13 23 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dermatologist tested</li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12.5 14C10 11 9.5 5.5 11.5 4.5s4 4 3.8 8.8M19.5 14c2.5-3 3-8.5 1-9.5s-4 4-3.8 8.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 27c-4.4 0-8-2.9-8-6.5s3.6-7 8-7 8 3.4 8 7-3.6 6.5-8 6.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="20" r="1" fill="currentColor"/><circle cx="19" cy="20" r="1" fill="currentColor"/><path d="M15 23h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Cruelty-free</li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4.5c.8 5.4 2.6 7.2 8 8-5.4.8-7.2 2.6-8 8-.8-5.4-2.6-7.2-8-8 5.4-.8 7.2-2.6 8-8ZM25 21c.4 2.2 1.1 2.9 3.3 3.3-2.2.4-2.9 1.1-3.3 3.3-.4-2.2-1.1-2.9-3.3-3.3 2.2-.4 2.9-1.1 3.3-3.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Visible results</li>
+        </ul>
+
+        <div class="fproduct__actions">
+          <div class="fproduct__qty">
+            <button type="button" data-qty="-1" aria-label="Decrease quantity"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            <input type="number" value="1" min="1" max="10" inputmode="numeric" aria-label="Quantity" data-qty-input>
+            <button type="button" data-qty="1" aria-label="Increase quantity"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          </div>
+          <button type="button" class="fproduct__add" data-add>
+            <span class="fproduct__add-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1 12.5h-11L5.5 8Zm3.5 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <span data-add-label>Add to bag</span>
+          </button>
+        </div>
+        <p class="fproduct__note">Free shipping over ₹2,000 · 30-day returns</p>
+      </div>
+    </div>
+
+    <p class="visually-hidden" role="status" data-status></p>
+  </div>
+  <script type="application/json" data-products>[{"handle":"radiant-renewal-serum","name":"Radiant Renewal Serum","line":"Vitamin C + hyaluronic acid serum","img":"../demo/product-serum-fair.png","w":571,"h":1024,"shift":"-17.9%","shape":"","tone":"#f7e3d2","alt":"FAIR Radiant Renewal Serum, a peach dropper bottle with a rose-gold collar","rating":4.8,"reviews":412,"variants":[{"size":"15 ml","price":1450,"compare":1750,"stock":24},{"size":"30 ml","price":2450,"compare":2950,"stock":38},{"size":"50 ml","price":3650,"compare":4400,"stock":6}],"selected":1},{"handle":"daily-glow-moisturizer","name":"Daily Glow Moisturizer","line":"Ceramide cream for soft, plump skin","img":"../demo/product-moisturizer-fair.webp","w":780,"h":744,"shift":"","shape":"jar","tone":"#f5e6da","alt":"FAIR Daily Glow Moisturizer, a peach jar with a rose-gold lid","rating":4.7,"reviews":286,"variants":[{"size":"30 ml","price":1190,"compare":1450,"stock":30},{"size":"50 ml","price":1890,"compare":2250,"stock":42},{"size":"100 ml","price":3290,"compare":3950,"stock":0}],"selected":1},{"handle":"daily-defence-spf","name":"Daily Defence SPF","line":"SPF 50+ that sits light under make-up","img":"../demo/product-spf-fair.webp","w":532,"h":1234,"shift":"","shape":"","tone":"#f8e6dc","alt":"FAIR Daily Defence SPF 50+, a pink tube with a rose-gold cap","rating":4.9,"reviews":538,"variants":[{"size":"30 ml","price":1150,"compare":1350,"stock":19},{"size":"50 ml","price":1650,"compare":1950,"stock":27}],"selected":1},{"handle":"pure-balance-cleanser","name":"Pure Balance Cleanser","line":"Gentle gel cleanser, no tight feeling","img":"../demo/product-cleanser-fair.webp","w":632,"h":1436,"shift":"","shape":"","tone":"#f3e4dc","alt":"FAIR Pure Balance Cleanser, a blush squeeze tube with a rose-gold cap","rating":4.6,"reviews":197,"variants":[{"size":"100 ml","price":890,"compare":1050,"stock":33},{"size":"150 ml","price":1290,"compare":1550,"stock":21}],"selected":1},{"handle":"nourishing-shampoo","name":"Nourishing Shampoo","line":"Sulphate-free wash for soft, shiny hair","img":"../demo/product-shampoo-fair.png","w":559,"h":1024,"shift":"-17.5%","shape":"","tone":"#f6e0dc","alt":"FAIR Nourishing Shampoo, a blush pink pump bottle with a rose-gold pump","rating":4.7,"reviews":164,"variants":[{"size":"250 ml","price":990,"compare":1190,"stock":40},{"size":"500 ml","price":1690,"compare":1990,"stock":12}],"selected":0}]</script>
+</featured-product>

@@ -170,3 +170,53 @@
 .announcement-bar__button[aria-pressed="true"] .icon-play {
   display: block;
 }
+
+/* ---------- Inline layout (7 Dec 2026): all messages in one row, no arrows ---------- */
+.announcement-bar--inline .announcement-bar__messages {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  overflow: visible;
+}
+
+/* Gold hairlines only at the two ends of the row */
+.announcement-bar--inline .announcement-bar__messages::before,
+.announcement-bar--inline .announcement-bar__messages::after {
+  content: "";
+  flex: 0 0 2.5rem;
+  height: 1px;
+  background-color: var(--color-line-accent);
+}
+
+.announcement-bar--no-lines.announcement-bar--inline .announcement-bar__messages::before,
+.announcement-bar--no-lines.announcement-bar--inline .announcement-bar__messages::after {
+  display: none;
+}
+
+.announcement-bar--inline .announcement-bar__message {
+  gap: var(--space-5);
+  white-space: nowrap;
+}
+
+.announcement-bar--inline .announcement-bar__message::before,
+.announcement-bar--inline .announcement-bar__message::after {
+  display: none;
+}
+
+/* Small gold diamond between messages */
+.announcement-bar--inline .announcement-bar__message + .announcement-bar__message::before {
+  display: block;
+  flex: 0 0 0.3rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  background-color: var(--color-line-accent);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 1279px) {
+  .announcement-bar--inline .announcement-bar__message:nth-child(n + 3) {
+    display: none;
+  }
+}

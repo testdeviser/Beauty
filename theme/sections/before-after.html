@@ -1,0 +1,191 @@
+<link rel="stylesheet" href="../assets/section-before-after.css">
+<script type="module" src="../assets/section-before-after.js"></script>
+
+<!--
+  SECTION: before-after   (sections/before-after.liquid)  "Results you can see" before / after carousel (desktop)
+  Layout: head row (eyebrow + heading left; dots, counter and prev / next right), then one slide at a time:
+    left  = before / after comparison: drag the handle (or click anywhere, or use arrow keys) to move the split
+    right = product card: concern, time used, product photo, rating, name, price, "What changed" list,
+            "Add to bag" + "View product"
+  Behaviour: the split is a native <input type="range"> laid over the photo, so mouse, touch and keyboard all work
+    and screen readers announce "x% before". The first time the section scrolls into view the handle nudges left
+    and right once as a hint (skipped with reduced motion / animations off). Prev / next / dots switch slides;
+    the split resets to 50% on each slide. No autoplay. "Add to bag" bumps the header cart count (prototype).
+  Settings:
+    color_scheme (color_scheme, default scheme-1), eyebrow (text), heading (inline_richtext: <em> = italic accent),
+    before_label (text, default "Before"), after_label (text, default "After"), caption (text, default "Drag to compare · Individual results vary")
+  Blocks: result (max 6)
+    before_image, after_image (image_picker; same size and framing), product (product), concern (text), time_used (text),
+    change_1 / change_2 / change_3 (text), rating, review count: from the product's reviews app metafields.
+  Liquid: image_url width 1400, widths "700, 1000, 1400", sizes="(min-width: 990px) 50vw, 100vw".
+  DEMO CONTENT, replace before launch:
+    - Both photos are the same image (left_banner_new.png, cropped with --zoom / --focal). The "before" look is a CSS
+      filter on .results__img--before. Remove that filter in the Liquid version: real before / after photos must be
+      unretouched, taken in the same light, with the customer's consent (ASCI / FTC rules on before-after claims).
+    - Concerns, times, "What changed" lines, ratings and review counts are placeholders.
+  Desktop only for now (by request); below 990px the card stacks under the photo.
+-->
+<before-after class="results color-scheme-1" id="Results">
+  <div class="results__inner page-width">
+    <header class="results__head" data-reveal-group>
+      <div>
+        <p class="eyebrow results__eyebrow" data-reveal>Real routines, real skin</p>
+        <h2 class="results__heading" data-reveal>Results you can see, <em>confidence you can feel</em></h2>
+      </div>
+      <div class="results__nav" data-reveal>
+        <div class="results__dots">
+          <button type="button" class="results__dot" data-dot="0" aria-controls="ResultsSlide-1" aria-label="Show Radiant Renewal Serum results" aria-current="true"></button>
+          <button type="button" class="results__dot" data-dot="1" aria-controls="ResultsSlide-2" aria-label="Show Cloud Milk Cleanser results"></button>
+          <button type="button" class="results__dot" data-dot="2" aria-controls="ResultsSlide-3" aria-label="Show Ceramide Night Cream results"></button>
+        </div>
+        <p class="results__counter" aria-hidden="true"><span data-current>01</span> / 03</p>
+        <div class="results__arrows">
+          <button type="button" class="results__arrow results__arrow--prev" data-prev aria-label="Previous result"><svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M2 8h23M19 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="results__arrow results__arrow--next" data-next aria-label="Next result"><svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M2 8h23M19 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <ul class="results__slides" role="list" aria-roledescription="carousel" aria-label="Before and after results">
+      <li class="results__slide is-active" data-slide id="ResultsSlide-1" role="group" aria-roledescription="slide" aria-label="1 of 3: Radiant Renewal Serum">
+
+        <figure class="results__compare" data-compare style="--pos: 50%;">
+          <img class="results__img results__img--after" src="../demo/left_banner_new.png" alt="After: Close-up of a woman’s face and cheek, skin looks even and glowing" width="1184" height="1328" loading="lazy" style="--zoom: 1.75; --focal: 44% 32%;">
+          <div class="results__before" aria-hidden="true">
+            <img class="results__img results__img--before" src="../demo/left_banner_new.png" alt="" width="1184" height="1328" loading="lazy" style="--zoom: 1.75; --focal: 44% 32%;">
+          </div>
+          <span class="results__tag results__tag--before" aria-hidden="true">Before</span>
+          <span class="results__tag results__tag--after" aria-hidden="true">After · 8 weeks</span>
+          <span class="results__handle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <label class="visually-hidden" for="ResultsRange-1">Compare before and after for Radiant Renewal Serum: slide to reveal more of the before photo</label>
+          <input class="results__range" type="range" id="ResultsRange-1" min="0" max="100" value="50" step="1" data-range aria-valuetext="50% before, 50% after">
+          <figcaption class="results__caption">Drag to compare · Individual results vary</figcaption>
+        </figure>
+
+        <article class="results__card" style="--tone: #f7e3d2;">
+          <div class="results__card-top">
+            <p class="results__concern">Dullness &amp; uneven tone</p>
+            <p class="results__time">8 weeks · twice daily</p>
+          </div>
+          <a class="results__product" href="/products/radiant-renewal-serum" tabindex="-1" aria-hidden="true">
+            <img src="../demo/product-serum-fair.png" alt="" width="571" height="1024" loading="lazy" style="--img-shift: -17.9%;">
+          </a>
+          <div class="results__info">
+            <p class="results__rating"><span class="results__stars" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg></span><span class="visually-hidden">Rated 4.8 out of 5,</span> 4.8 <span class="results__reviews">(1,240 reviews)</span></p>
+            <h3 class="results__name"><a href="/products/radiant-renewal-serum">Radiant Renewal Serum</a></h3>
+            <p class="results__price">₹2,450</p>
+          </div>
+          <div class="results__changes">
+            <p class="results__changes-title">What changed</p>
+            <ul role="list">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Brighter, more even-looking tone</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Softer, smoother-feeling texture</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A healthy, dewy glow</li>
+            </ul>
+          </div>
+          <div class="results__buy">
+            <button type="button" class="results__add" data-add data-name="Radiant Renewal Serum">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 5.5h9l-.7 8h-7.6zM6 5.5V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span data-add-label>Add to bag · ₹2,450</span>
+            </button>
+            <a class="results__view" href="/products/radiant-renewal-serum">View product</a>
+          </div>
+        </article>
+      </li>
+      <li class="results__slide" data-slide id="ResultsSlide-2" role="group" aria-roledescription="slide" aria-label="2 of 3: Cloud Milk Cleanser" hidden>
+
+        <figure class="results__compare" data-compare style="--pos: 50%;">
+          <img class="results__img results__img--after" src="../demo/left_banner_new.png" alt="After: Close-up of a woman’s cheek and lips, skin looks even and glowing" width="1184" height="1328" loading="lazy" style="--zoom: 2.1; --focal: 46% 44%;">
+          <div class="results__before" aria-hidden="true">
+            <img class="results__img results__img--before" src="../demo/left_banner_new.png" alt="" width="1184" height="1328" loading="lazy" style="--zoom: 2.1; --focal: 46% 44%;">
+          </div>
+          <span class="results__tag results__tag--before" aria-hidden="true">Before</span>
+          <span class="results__tag results__tag--after" aria-hidden="true">After · 4 weeks</span>
+          <span class="results__handle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <label class="visually-hidden" for="ResultsRange-2">Compare before and after for Cloud Milk Cleanser: slide to reveal more of the before photo</label>
+          <input class="results__range" type="range" id="ResultsRange-2" min="0" max="100" value="50" step="1" data-range aria-valuetext="50% before, 50% after">
+          <figcaption class="results__caption">Drag to compare · Individual results vary</figcaption>
+        </figure>
+
+        <article class="results__card" style="--tone: #f5e6e1;">
+          <div class="results__card-top">
+            <p class="results__concern">Congestion &amp; dull texture</p>
+            <p class="results__time">4 weeks · morning &amp; night</p>
+          </div>
+          <a class="results__product" href="/products/cloud-milk-cleanser" tabindex="-1" aria-hidden="true">
+            <img src="../demo/product-cleanser-tube.svg" alt="" width="400" height="800" loading="lazy">
+          </a>
+          <div class="results__info">
+            <p class="results__rating"><span class="results__stars" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg></span><span class="visually-hidden">Rated 4.7 out of 5,</span> 4.7 <span class="results__reviews">(860 reviews)</span></p>
+            <h3 class="results__name"><a href="/products/cloud-milk-cleanser">Cloud Milk Cleanser</a></h3>
+            <p class="results__price">₹1,290</p>
+          </div>
+          <div class="results__changes">
+            <p class="results__changes-title">What changed</p>
+            <ul role="list">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Clearer-looking pores</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Clean skin that never feels tight</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Smoother, fresher texture</li>
+            </ul>
+          </div>
+          <div class="results__buy">
+            <button type="button" class="results__add" data-add data-name="Cloud Milk Cleanser">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 5.5h9l-.7 8h-7.6zM6 5.5V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span data-add-label>Add to bag · ₹1,290</span>
+            </button>
+            <a class="results__view" href="/products/cloud-milk-cleanser">View product</a>
+          </div>
+        </article>
+      </li>
+      <li class="results__slide" data-slide id="ResultsSlide-3" role="group" aria-roledescription="slide" aria-label="3 of 3: Ceramide Night Cream" hidden>
+
+        <figure class="results__compare" data-compare style="--pos: 50%;">
+          <img class="results__img results__img--after" src="../demo/left_banner_new.png" alt="After: Close-up of a woman’s bare shoulder and neck, skin looks even and glowing" width="1184" height="1328" loading="lazy" style="--zoom: 1.7; --focal: 60% 58%;">
+          <div class="results__before" aria-hidden="true">
+            <img class="results__img results__img--before" src="../demo/left_banner_new.png" alt="" width="1184" height="1328" loading="lazy" style="--zoom: 1.7; --focal: 60% 58%;">
+          </div>
+          <span class="results__tag results__tag--before" aria-hidden="true">Before</span>
+          <span class="results__tag results__tag--after" aria-hidden="true">After · 6 weeks</span>
+          <span class="results__handle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <label class="visually-hidden" for="ResultsRange-3">Compare before and after for Ceramide Night Cream: slide to reveal more of the before photo</label>
+          <input class="results__range" type="range" id="ResultsRange-3" min="0" max="100" value="50" step="1" data-range aria-valuetext="50% before, 50% after">
+          <figcaption class="results__caption">Drag to compare · Individual results vary</figcaption>
+        </figure>
+
+        <article class="results__card" style="--tone: #efe4d6;">
+          <div class="results__card-top">
+            <p class="results__concern">Dryness &amp; rough patches</p>
+            <p class="results__time">6 weeks · every night</p>
+          </div>
+          <a class="results__product" href="/products/ceramide-night-cream" tabindex="-1" aria-hidden="true">
+            <img src="../demo/product-cream-jar.svg" alt="" width="400" height="800" loading="lazy">
+          </a>
+          <div class="results__info">
+            <p class="results__rating"><span class="results__stars" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg></span><span class="visually-hidden">Rated 4.9 out of 5,</span> 4.9 <span class="results__reviews">(1,015 reviews)</span></p>
+            <h3 class="results__name"><a href="/products/ceramide-night-cream">Ceramide Night Cream</a></h3>
+            <p class="results__price">₹2,890</p>
+          </div>
+          <div class="results__changes">
+            <p class="results__changes-title">What changed</p>
+            <ul role="list">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Plumper, bouncier-looking skin</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fewer dry, flaky patches</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Comfort that lasts all day</li>
+            </ul>
+          </div>
+          <div class="results__buy">
+            <button type="button" class="results__add" data-add data-name="Ceramide Night Cream">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 5.5h9l-.7 8h-7.6zM6 5.5V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span data-add-label>Add to bag · ₹2,890</span>
+            </button>
+            <a class="results__view" href="/products/ceramide-night-cream">View product</a>
+          </div>
+        </article>
+      </li>
+    </ul>
+    <p class="visually-hidden" role="status" data-status></p>
+  </div>
+</before-after>

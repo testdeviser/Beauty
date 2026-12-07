@@ -3,7 +3,8 @@
   --------------------------------------------------------------------
   DESKTOP ONLY for now. Two layouts (setting layout): full_width (home v2 default: heading row on top,
   edge-to-edge product row) or split (intro column left, carousel right). Native scroll-snap carousel,
-  gold progress line below. Card shape (setting card_shape): rounded (default) or arch.
+  arrows in the heading row (the progress line + counter below were removed on 7 Dec 2026 at the user's request;
+  their CSS / JS stays inert if the markup is absent). Card shape (setting card_shape): rounded (default) or arch.
 
   Product card (snippets/product-card.liquid in the theme; also used on collection and search pages):
     - Arch-top media tile tinted per product (--card-tone; Liquid: a product metafield or the scheme surface).
@@ -62,35 +63,90 @@
   color: var(--color-foreground-muted);
 }
 
+/* "Shop all" pill: underlined label + blush badge; on hover the badge fills espresso and the arrow
+   swings from diagonal (↗) to straight (→) */
 .featured-collection__all {
   display: inline-flex;
   align-items: center;
+  gap: 0.75rem;
   min-height: var(--tap-target);
   margin-top: var(--space-4);
+  color: var(--color-foreground);
   font-size: var(--text-sm);
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  letter-spacing: 0.02em;
+  text-decoration: none;
 }
 
-.featured-collection__all:hover {
-  text-decoration-color: currentColor;
+.featured-collection__all-label {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  padding-bottom: 0.15rem;
+  transition: background-size var(--duration-base) var(--ease-emphasis);
 }
 
+.featured-collection__all:hover .featured-collection__all-label {
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+}
+
+.featured-collection__all-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: #f1d9d4;
+  transition: background-color var(--duration-base) var(--ease-emphasis), color var(--duration-base) var(--ease-emphasis);
+}
+
+.featured-collection__all-icon svg {
+  width: 1rem;
+  height: 1rem;
+  rotate: -45deg;
+  transition: rotate var(--duration-base) var(--ease-emphasis);
+}
+
+.featured-collection__all:hover .featured-collection__all-icon {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.featured-collection__all:hover .featured-collection__all-icon svg {
+  rotate: 0deg;
+}
+
+/* Arrow dock: a single capsule holding both arrows */
 .featured-collection__nav {
-  display: flex;
-  gap: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   margin-top: var(--space-6);
+  padding: 0.3rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-background);
+  box-shadow: 0 0.75rem 1.75rem -1.25rem rgb(43 30 26 / 0.35);
+}
+
+.featured-collection__nav-divider {
+  width: 1px;
+  height: 1.25rem;
+  background-color: var(--color-border);
 }
 
 .featured-collection__arrow {
   display: inline-grid;
   place-items: center;
-  width: var(--tap-target);
+  width: 3.75rem;
   height: var(--tap-target);
   padding: 0;
-  border: var(--border-width) solid var(--color-border);
-  border-radius: 50%;
+  border: 0;
+  border-radius: 999px;
   background: none;
   color: var(--color-foreground);
+  cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard),
@@ -98,18 +154,67 @@
 }
 
 .featured-collection__arrow svg {
-  width: 1rem;
+  width: 1.75rem;
   height: 1rem;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--duration-base) var(--ease-emphasis);
 }
 
-.featured-collection__arrow:hover:not(:disabled) {
+/* The tail shortens at rest and stretches toward the arrow head on hover */
+.featured-collection__arrow-tail {
+  transform-box: fill-box;
+  transform: scaleX(0.55);
+  transition: transform var(--duration-base) var(--ease-emphasis);
+}
+
+.featured-collection__arrow--prev .featured-collection__arrow-tail { transform-origin: left center; }
+.featured-collection__arrow--next .featured-collection__arrow-tail { transform-origin: right center; }
+
+.featured-collection__arrow:hover:not(:disabled) .featured-collection__arrow-tail {
+  transform: scaleX(1);
+}
+
+.featured-collection__arrow--prev:hover:not(:disabled) svg { translate: -0.15rem 0; }
+.featured-collection__arrow--next:hover:not(:disabled) svg { translate: 0.15rem 0; }
+
+/* "Next" is the primary half: filled espresso */
+.featured-collection__arrow--next {
   background-color: var(--color-foreground);
   color: var(--color-background);
 }
 
+.featured-collection__arrow--prev:hover:not(:disabled) {
+  background-color: #f1d9d4;
+}
+
+.featured-collection__arrow--next:hover:not(:disabled) {
+  background-color: #9c4a4f;
+}
+
 .featured-collection__arrow:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: default;
+}
+
+.featured-collection__arrow--next:disabled {
+  background-color: transparent;
+  color: var(--color-foreground);
+}
+
+.featured-collection__arrow:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-collection__all-icon svg,
+  .featured-collection__arrow svg,
+  .featured-collection__arrow-tail { transition: none; }
 }
 
 /* ---------- Carousel ---------- */
@@ -196,6 +301,11 @@
   translate: -50% 0;
   filter: drop-shadow(0 1rem 1rem rgb(43 30 26 / 0.12));
   transition: transform var(--duration-base) var(--ease-emphasis);
+}
+
+/* Squat jars: smaller, so they read at the same scale as tubes and bottles */
+.product-card__media img[data-shape="jar"] {
+  height: 42%;
 }
 
 .product-card:hover .product-card__media img,
@@ -448,7 +558,7 @@
 .featured-collection[data-layout="full"] .featured-collection__track {
   grid-auto-columns: calc((100% - var(--bleed) - var(--gap) * 4) / 4.35);
   padding-inline: var(--bleed);
-  padding-block: var(--space-2) var(--space-7);
+  padding-block: var(--space-4) var(--space-7); /* room for the card lift */
   scroll-padding-inline: var(--bleed);
 }
 
@@ -485,7 +595,7 @@
 }
 
 /* =====================================================================
-   Engagement layer (4 Dec 2026): filter chips, rank numeral, wishlist heart, ratings,
+   Engagement layer (4 Dec 2026): filter chips, wishlist heart, ratings,
    interactive shades, richer hover, slide counter, drag to scroll.
    ===================================================================== */
 
@@ -493,6 +603,7 @@
 .featured-collection__filters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center; /* tabs sit centred above the row */
   gap: var(--space-2);
   margin-bottom: var(--space-5);
 }
@@ -610,25 +721,6 @@
 /* Tile tint follows the picked shade */
 .product-card__media {
   transition-property: transform, box-shadow, background-color;
-}
-
-/* ---------- Rank numeral ---------- */
-.product-card__rank {
-  position: absolute;
-  left: var(--space-4);
-  bottom: var(--space-2);
-  z-index: 0;
-  font-family: var(--font-heading-family);
-  font-size: clamp(3.5rem, 2.5rem + 3vw, 6rem);
-  font-style: italic;
-  line-height: 1;
-  color: rgb(43 30 26 / 0.09);
-  transition: opacity var(--duration-fast) var(--ease-standard);
-}
-
-.product-card:hover .product-card__rank,
-.product-card:focus-within .product-card__rank {
-  opacity: 0;
 }
 
 /* ---------- Wishlist heart ---------- */
@@ -844,4 +936,535 @@ a.product-card__quick:hover svg {
    Liquid: a product metafield (e.g. theme.image_shift) or none for centred cut-outs. */
 .product-card__media img {
   translate: calc(-50% + var(--img-shift, 0%)) 0;
+}
+
+/* =====================================================================
+   Card refresh (7 Dec 2026)
+   Each product sits in a soft white frame: tinted tile on top (with a floor shadow under the product),
+   then note, title, rating, shades, and a buy row pinned to the bottom (price left, action right) so
+   every card in the row lines up. The whole frame lifts on hover; the action is always visible.
+   ===================================================================== */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border: 1px solid rgb(43 30 26 / 0.08);
+  border-radius: 1.6rem;
+  background-color: #ffffff;
+  transition:
+    transform var(--duration-base) var(--ease-emphasis),
+    box-shadow var(--duration-base) var(--ease-emphasis),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-0.35rem);
+  border-color: transparent;
+  box-shadow: 0 1.75rem 3rem -2rem rgb(43 30 26 / 0.45), 0 0 0 1px rgb(43 30 26 / 0.04);
+}
+
+/* The frame lifts now, so the tile stays put inside it */
+.product-card:hover .product-card__media,
+.product-card:focus-within .product-card__media {
+  transform: none;
+  box-shadow: none;
+}
+
+.featured-collection[data-card="rounded"] .product-card__media {
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(ellipse 30% 4.5% at 50% 90.5%, rgb(43 30 26 / 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 62%, rgb(255 255 255 / 0.55), transparent 70%),
+    var(--card-tone, var(--color-surface));
+}
+
+/* Keyboard focus on the title link rings the whole card */
+.product-card:has(.product-card__title a:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.product-card:has(.product-card__title a:focus-visible) .product-card__media {
+  outline: none;
+}
+
+/* ---------- Details ---------- */
+.featured-collection[data-card="rounded"] .product-card__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.1rem 0.75rem 0.6rem;
+}
+
+.product-card__note {
+  color: #9c4a4f;
+  font-size: 0.7rem;
+}
+
+.product-card__title {
+  margin-block: 0.35rem 0.5rem;
+  line-height: 1.15;
+}
+
+.product-card__rating {
+  margin-bottom: 0;
+}
+
+.featured-collection[data-card="rounded"] .product-card__shades {
+  margin-top: 0.6rem;
+  margin-left: -0.2rem;
+}
+
+/* ---------- Buy row: price | action ---------- */
+.product-card__buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(43 30 26 / 0.08);
+}
+
+/* keeps a gap above the row even when the card is the tallest */
+.product-card__info > :nth-last-child(2) {
+  margin-bottom: 1rem;
+}
+
+.featured-collection[data-card="rounded"] .product-card__price {
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.product-card__compare {
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+/* The action: a compact pill, always visible, above the card's stretched link */
+.product-card__quick {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  flex: none;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  background-color: #2b1e1a;
+  color: #fbf7f3;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  cursor: pointer;
+}
+
+.product-card__quick:hover {
+  background-color: #9c4a4f;
+  color: #ffffff;
+}
+
+/* "Choose shade" goes to the product page: outlined, so it reads as secondary to "Add" */
+a.product-card__quick {
+  border: 1px solid rgb(43 30 26 / 0.3);
+  background-color: transparent;
+  color: #2b1e1a;
+}
+
+a.product-card__quick:hover {
+  border-color: #2b1e1a;
+  background-color: #2b1e1a;
+  color: #fbf7f3;
+}
+
+.product-card__quick[data-state="added"] {
+  background-color: #6f8f66;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card:hover,
+  .product-card:focus-within { transform: none; }
+}
+
+:root[data-animations="off"] .product-card:hover,
+:root[data-animations="off"] .product-card:focus-within { transform: none; }
+
+/* Narrow cards (small laptops, phones): price on top, the action fills the width below it */
+.product-card__info {
+  container-type: inline-size;
+}
+
+@container (max-width: 14.5rem) {
+  .product-card__buy {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .product-card__quick {
+    justify-content: center;
+  }
+}
+
+/* Fewer, wider cards on smaller screens (the next card still peeks in) */
+@media (max-width: 1199px) {
+  .featured-collection[data-layout="full"] .featured-collection__track {
+    grid-auto-columns: calc((100% - var(--bleed) - var(--gap) * 3) / 3.3);
+  }
+}
+
+@media (max-width: 989px) {
+  .featured-collection[data-layout="full"] .featured-collection__track {
+    grid-auto-columns: calc((100% - var(--bleed) - var(--gap) * 2) / 2.3);
+  }
+}
+
+@media (max-width: 749px) {
+  .featured-collection[data-layout="full"] .featured-collection__track {
+    grid-auto-columns: calc((100% - var(--bleed) - var(--gap)) / 1.35);
+  }
+}
+
+/* =====================================================================
+   Grid layout (7 Dec 2026, by request): no slider, no arrows.
+   Heading left, category tabs right; a 4-column grid with a tall category
+   "spotlight" tile first and the 6 product cards around it; "Shop all" below.
+   ===================================================================== */
+
+/* ---------- Head row: heading | tabs ---------- */
+.featured-collection[data-layout="full"] .featured-collection__intro {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  margin-bottom: var(--space-6);
+}
+
+.featured-collection[data-layout="full"] .featured-collection__heading {
+  margin-bottom: 0;
+}
+
+.featured-collection[data-layout="full"] .featured-collection__intro > .featured-collection__filters {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+}
+
+/* Tabs: one segmented capsule; a pill slides to the pressed tab */
+.featured-collection__filters {
+  position: relative;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.3rem;
+  border: 1px solid rgb(43 30 26 / 0.1);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background));
+}
+
+.featured-collection__chip {
+  position: relative;
+  z-index: 1;
+  min-height: 2.6rem;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--color-foreground) 72%, transparent);
+  white-space: nowrap;
+}
+
+.featured-collection__chip:hover {
+  color: var(--color-foreground);
+  background-color: color-mix(in srgb, var(--color-foreground) 6%, transparent);
+}
+
+.featured-collection__chip[aria-pressed="true"] {
+  color: var(--color-background);
+  background-color: var(--color-foreground);
+}
+
+/* With JS the sliding pill paints the pressed tab instead */
+.featured-collection__filters.has-indicator .featured-collection__chip[aria-pressed="true"] {
+  background-color: transparent;
+}
+
+.featured-collection__indicator {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0;
+  width: var(--w, 0);
+  border-radius: 999px;
+  background-color: var(--color-foreground);
+  box-shadow: 0 0.5rem 1rem -0.6rem rgb(43 30 26 / 0.6);
+  transform: translateX(var(--x, 0));
+  transition:
+    transform 0.45s var(--ease-emphasis),
+    width 0.45s var(--ease-emphasis);
+  pointer-events: none;
+}
+
+.featured-collection__indicator.is-instant {
+  transition: none;
+}
+
+.featured-collection__filters:not(.has-indicator) .featured-collection__indicator {
+  display: none;
+}
+
+/* ---------- Grid ---------- */
+.featured-collection[data-layout="full"] .featured-collection__rail {
+  margin-inline: 0;
+}
+
+.featured-collection[data-layout="full"] .featured-collection__track {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: auto;
+  gap: var(--space-5);
+  padding: var(--space-3) 0 var(--space-5);
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.featured-collection[data-layout="full"] .product-card {
+  scroll-snap-align: none;
+}
+
+/* Staggered fade when a tab changes (--stagger set by the script) */
+.featured-collection .is-filtering-in {
+  animation: product-card-in 0.5s var(--ease-emphasis) both;
+  animation-delay: calc(var(--stagger, 0) * 55ms);
+}
+
+/* ---------- Category spotlight tile ---------- */
+/* Two columns wide and one card tall (was a tall 1 x 2 tile; too long, changed 7 Dec 2026):
+   row 1 = spotlight + 2 cards, row 2 = 4 cards */
+.featured-collection__spotlight {
+  grid-column: span 2;
+  min-height: 100%;
+}
+
+.featured-collection__spotlight[hidden] {
+  display: none;
+}
+
+.spotlight {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-6);
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background-color: #2b1e1a;
+  color: #fbf7f3;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.spotlight__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+  transition: transform 1.2s var(--ease-emphasis);
+}
+
+.spotlight__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(43 30 26 / 0.88) 0%, rgb(43 30 26 / 0.6) 40%, rgb(43 30 26 / 0) 75%),
+    linear-gradient(180deg, rgb(43 30 26 / 0) 55%, rgb(43 30 26 / 0.35) 100%);
+}
+
+.spotlight__eyebrow {
+  align-self: flex-start;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgb(251 247 243 / 0.4);
+  border-radius: 999px;
+  background-color: rgb(251 247 243 / 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.spotlight__title {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.25rem, 1rem + 2vw, 3.5rem);
+  font-style: italic;
+  line-height: 1;
+}
+
+.spotlight__text {
+  max-width: 18rem;
+  color: rgb(251 247 243 / 0.82);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.spotlight__cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.75rem;
+  margin-top: var(--space-2);
+  padding: 0.35rem 0.35rem 0.35rem 1.15rem;
+  border-radius: 999px;
+  background-color: #fbf7f3;
+  color: #2b1e1a;
+  font-size: var(--text-sm);
+}
+
+.spotlight__cta-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background-color: #2b1e1a;
+  color: #fbf7f3;
+  transition: background-color var(--duration-base) var(--ease-emphasis);
+}
+
+.spotlight__cta-icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  rotate: -45deg;
+  transition: rotate var(--duration-base) var(--ease-emphasis);
+}
+
+.spotlight:hover .spotlight__img,
+.spotlight:focus-visible .spotlight__img {
+  transform: scale(1.06);
+}
+
+.spotlight:hover .spotlight__cta-icon,
+.spotlight:focus-visible .spotlight__cta-icon {
+  background-color: var(--color-accent);
+}
+
+.spotlight:hover .spotlight__cta-icon svg,
+.spotlight:focus-visible .spotlight__cta-icon svg {
+  rotate: 0deg;
+}
+
+.spotlight:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+/* ---------- Bottom: Shop all + hint ---------- */
+.featured-collection__more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.featured-collection__more .featured-collection__all {
+  margin-top: 0;
+  padding: 0.4rem 0.4rem 0.4rem 1.6rem;
+  border-radius: 999px;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  box-shadow: 0 1rem 2rem -1.25rem rgb(43 30 26 / 0.7);
+  transition: transform var(--duration-base) var(--ease-emphasis), box-shadow var(--duration-base) var(--ease-emphasis);
+}
+
+.featured-collection__more .featured-collection__all-label {
+  background-image: none;
+  padding-bottom: 0;
+}
+
+.featured-collection__more .featured-collection__all-icon {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.featured-collection__more .featured-collection__all:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1.25rem 2.25rem -1.25rem rgb(43 30 26 / 0.8);
+}
+
+.featured-collection__more .featured-collection__all:hover .featured-collection__all-icon {
+  background-color: #fbf7f3;
+  color: var(--color-foreground);
+}
+
+.featured-collection__hint {
+  margin: 0;
+  color: var(--color-foreground-muted);
+  font-size: var(--text-sm);
+}
+
+.featured-collection__hint a {
+  color: var(--color-foreground);
+  text-underline-offset: 0.2em;
+}
+
+.featured-collection__hint a:hover {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-collection__indicator,
+  .spotlight__img { transition: none; }
+  .featured-collection .is-filtering-in { animation: none; }
+}
+
+:root[data-animations="off"] .featured-collection__indicator,
+:root[data-animations="off"] .spotlight__img { transition: none; }
+:root[data-animations="off"] .featured-collection .is-filtering-in { animation: none; }
+
+/* Narrower desktops: heading above the tabs; 3 columns */
+@media (max-width: 1199px) {
+  .featured-collection[data-layout="full"] .featured-collection__intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-5);
+  }
+
+  .featured-collection[data-layout="full"] .featured-collection__intro > .featured-collection__filters {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .featured-collection[data-layout="full"] .featured-collection__track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* 3 columns: the spotlight becomes a wide banner above the 6 cards */
+  .featured-collection__spotlight {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .spotlight {
+    min-height: 16rem;
+  }
+
+  /* Text sits on the left of the wide banner, so the shade runs left to right */
+  .spotlight__shade {
+    background: linear-gradient(90deg, rgb(43 30 26 / 0.9) 0%, rgb(43 30 26 / 0.65) 38%, rgb(43 30 26 / 0) 72%);
+  }
 }

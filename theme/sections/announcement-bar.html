@@ -5,36 +5,25 @@
   SECTION: announcement-bar   (sections/announcement-bar.liquid)
   Settings:
     color_scheme   (color_scheme; home v2: scheme-1 White) + optional scheme background_gradient -> --gradient-background
-    show_lines     (checkbox, default true): gold hairlines either side of the message and under the bar
-    autoplay       (checkbox, default true) + autoplay_speed (range 4 - 10 s, default 5)
+    show_lines     (checkbox, default true): gold hairlines either side of the message row and under the bar
+    layout         (select: inline | rotate, default inline)
+                   inline -> (7 Dec 2026, by request: no arrows, no pause button) every message shows at once in one
+                             row, separated by small gold diamonds. Add class "announcement-bar--inline", render no
+                             buttons and no hidden attributes. Desktop: from 1280px all 3 show; below that only the first 2.
+                             Prototype (7 Dec 2026, by request): one message only (shipping); the "New" and
+                             "Cruelty-free" messages were removed.
+                   rotate -> one message at a time with prev / next arrows (+ optional autoplay, which then needs the
+                             pause button: WCAG 2.2.2). Markup for those buttons: see section-announcement-bar.js header.
   Blocks: announcement (max 3)
-    text (inline_richtext)   link (url, optional: the whole message becomes a link with an arrow)
+    text (inline_richtext)   link (url, optional: the whole message becomes a link)
   Rules: no countdowns, stock counters or other fake urgency.
-  Liquid: render the arrows only when there are 2+ blocks; the pause button only when autoplay is on.
-          Every block except the first gets the hidden attribute.
+  DEMO CONTENT: message texts.
 -->
-<announcement-bar class="announcement-bar color-scheme-1" data-autoplay="5">
+<announcement-bar class="announcement-bar announcement-bar--inline color-scheme-1" data-autoplay="0">
   <div class="announcement-bar__inner page-width">
-    <button type="button" class="announcement-bar__button" data-announcement-prev aria-label="Previous announcement">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <div class="announcement-bar__messages" data-announcement-messages aria-live="polite">
+    <div class="announcement-bar__messages" data-announcement-messages>
       <!-- block: announcement -->
       <p class="announcement-bar__message" data-announcement><span><!-- setting: text -->Complimentary shipping on orders over ₹2,000</span></p>
-      <!-- block: announcement (with link) -->
-      <p class="announcement-bar__message" data-announcement hidden>
-        <a href="/products/ceramide-night-cream"><span><!-- setting: text -->New: Ceramide Night Cream</span>
-          <svg class="announcement-bar__arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </p>
-      <!-- block: announcement -->
-      <p class="announcement-bar__message" data-announcement hidden><span><!-- setting: text -->Cruelty-free and dermatologist tested</span></p>
     </div>
-    <button type="button" class="announcement-bar__button" data-announcement-next aria-label="Next announcement">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button type="button" class="announcement-bar__button announcement-bar__button--pause" data-announcement-pause aria-label="Pause announcements" aria-pressed="false" hidden>
-      <svg class="icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <svg class="icon-play" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>
-    </button>
   </div>
 </announcement-bar>

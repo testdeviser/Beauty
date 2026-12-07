@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="../assets/section-lip-reveal.css">
+<script type="module" src="../assets/section-lip-reveal.js"></script>
+
+<!--
+  SECTION: lip-reveal   (sections/lip-reveal.liquid)  scroll-linked product reveal (desktop)
+  Desktop (990px+): three columns on a pinned stage: headline left, product centre, tagline + buttons right.
+  The section is taller than the screen and its stage sticks while you scroll through it.
+    1. The headline lines slide into place from opposite sides (line 1 from the left, line 2 from the right).
+    2. The product rises from below into the centre.
+    3. A round text badge ("Velvet matte · 12 shades · ...") turns in at the product's shoulder.
+    4. The right column (eyebrow, tagline, text, buttons) slides in from the right.
+  Smaller screens, reduced motion or animations off: no pinning; the finished layout shows as a normal section.
+  Settings:
+    heading_line_1 (text), heading_line_2 (inline_richtext: <em> = italic serif), image (image_picker, cut-out PNG/WebP),
+    image_shift (range -50 - 50 %, centres the product when the photo has props beside it), badge_text (text),
+    eyebrow (text), tagline (inline_richtext), text (textarea), button_1_label/link, button_2_label/link, scroll_length (range 150 - 300 vh, default 220)
+  Liquid: image_url width 1200; alt from the image or "{{ heading }}"; loading "lazy".
+-->
+<lip-reveal class="lip-reveal" id="LipReveal" style="--length: 220vh;">
+  <div class="lip-reveal__stage">
+
+    <h2 class="lip-reveal__heading">
+      <span class="lip-reveal__line lip-reveal__line--1">Velvet colour.</span>
+      <span class="lip-reveal__line lip-reveal__line--2"><em>Feather-light.</em></span>
+    </h2>
+
+    <div class="lip-reveal__product">
+      <img src="../demo/product-lipstick-fair.webp" alt="FAIR Velvet Matte Lipstick in a rose-gold case, beside its cap and a swatch of the shade" width="614" height="1024" loading="lazy" style="--img-shift: -27.1%;">
+      <!-- rotating badge: text on a circle around the F monogram -->
+      <div class="lip-reveal__badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120" focusable="false">
+          <defs><path id="LipRevealCircle" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+          <text><textPath href="#LipRevealCircle" textLength="286">VELVET MATTE · 12 SHADES · FRAGRANCE-FREE ·</textPath></text>
+        </svg>
+        <span class="lip-reveal__monogram">F</span>
+      </div>
+    </div>
+
+    <div class="lip-reveal__foot">
+      <p class="lip-reveal__eyebrow">Velvet Matte Lipstick</p>
+      <p class="lip-reveal__tagline">Elevate your everyday with <em>timeless</em> colour.</p>
+      <p class="lip-reveal__text">Twelve shades in one soft-blur finish that stays comfortable from first coffee to last call.</p>
+      <div class="lip-reveal__buttons">
+        <a class="lip-reveal__button lip-reveal__button--solid" href="/collections/lipstick">Shop lipsticks</a>
+        <a class="lip-reveal__button lip-reveal__button--ghost" href="/pages/shade-finder">Find your shade</a>
+      </div>
+    </div>
+  </div>
+</lip-reveal>

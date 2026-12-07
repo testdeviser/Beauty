@@ -401,7 +401,7 @@ details[open] > summary .header__caret {
 
 .menu-panel__inner {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
   gap: var(--space-8);
   padding-block: var(--space-7) var(--space-8);
 }
@@ -429,8 +429,8 @@ details[open] > summary .header__caret {
 
 .menu-panel__columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); /* the 6 shop categories sit in one row on desktop */
+  gap: var(--space-6) var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -457,7 +457,7 @@ details[open] > summary .header__caret {
 /* About 36px tall with no gap: above the 24px target minimum */
 .menu-panel__link {
   display: inline-block;
-  padding-block: var(--space-2);
+  padding-block: var(--space-1);
   font-size: var(--text-sm);
   text-decoration: none;
 }
@@ -713,5 +713,352 @@ details[open] > summary .header__caret {
 .js-motion details[open] > .menu-panel .menu-panel__columns > li:nth-child(2) { --i: 2; }
 .js-motion details[open] > .menu-panel .menu-panel__columns > li:nth-child(3) { --i: 3; }
 .js-motion details[open] > .menu-panel .menu-panel__columns > li:nth-child(4) { --i: 4; }
-.js-motion details[open] > .menu-panel .menu-panel__columns > li:nth-child(n + 5) { --i: 5; }
+.js-motion details[open] > .menu-panel .menu-panel__columns > li:nth-child(5) { --i: 5; }
+.js-motion details[open] > .menu-panel .menu-panel__columns > li:nth-child(n + 6) { --i: 6; }
 .js-motion details[open] > .menu-panel .menu-panel__card { --i: 4; }
+
+/* ==========================================================================
+   Header v3 (7 Dec 2026, by request: "make icons stand out, more engaging"). Desktop.
+   - Menu links sit together as soft pills (no longer spread across the column); hover / open / current
+     page fill the pill, and the Shop caret drops a little on hover.
+   - Search reads as a search field: a frosted pill with the icon first and a hint.
+   - Account is a round outlined button; the cart is a solid espresso button with a rose count badge.
+   - Everything uses currentColor / translucent fills, so it works on the transparent bar over the
+     hero and on the frosted bar once scrolled.
+   ========================================================================== */
+.header {
+  --pill-fill: color-mix(in srgb, currentColor 7%, transparent);
+  --pill-fill-strong: color-mix(in srgb, currentColor 11%, transparent);
+  --pill-line: color-mix(in srgb, currentColor 16%, transparent);
+  --glass: rgb(255 255 255 / 0.55);
+}
+
+.header__menu {
+  justify-content: flex-start;
+  gap: var(--space-1);
+}
+
+.header__secondary {
+  gap: var(--space-1);
+}
+
+.header__end {
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+
+.header__utilities {
+  gap: var(--space-3);
+}
+
+/* Pill links (main + secondary menu, currency, language) */
+.header__menu .header__link,
+.header__secondary .header__link,
+.header .localization summary.header__link {
+  min-height: 2.5rem;
+  padding-inline: 0.95rem;
+  border-radius: 999px;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.header .localization summary.header__link {
+  padding-inline: 0.75rem;
+}
+
+/* The pill replaces the underline here */
+.header__menu .header__link > .header__label,
+.header__secondary .header__link > .header__label,
+.header .localization .header__link > .header__label {
+  padding-bottom: 0;
+  background-size: 0 0 !important;
+}
+
+.header__menu .header__link:hover,
+.header__secondary .header__link:hover,
+.header .localization summary.header__link:hover {
+  background-color: var(--pill-fill);
+}
+
+.header__menu .header__link:focus-visible,
+.header__secondary .header__link:focus-visible {
+  background-color: var(--pill-fill);
+}
+
+.header__menu details[open] > .header__link,
+.header__menu .header__link[aria-current="page"],
+.header__secondary .header__link[aria-current="page"],
+.header .localization details[open] > summary.header__link {
+  background-color: var(--pill-fill-strong);
+}
+
+/* Current page: a small rose dot under the pill */
+.header__menu .header__link[aria-current="page"],
+.header__secondary .header__link[aria-current="page"] {
+  position: relative;
+}
+
+.header__menu .header__link[aria-current="page"]::after,
+.header__secondary .header__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0.2rem;
+  left: 50%;
+  width: 0.25rem;
+  height: 0.25rem;
+  margin-left: -0.125rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.header__menu summary.header__link:hover .header__caret {
+  transform: translateY(2px);
+}
+
+.header__menu details[open] > summary.header__link .header__caret {
+  transform: rotate(180deg);
+}
+
+/* ---------- Search: looks like a field ---------- */
+.header__search > summary.header__link {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  min-width: 11.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem 0 1.05rem;
+  border: 1px solid var(--pill-line);
+  border-radius: 999px;
+  background-color: var(--glass);
+  letter-spacing: 0.1em;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.header__search > summary.header__link > .header__label {
+  flex: 1;
+  padding-bottom: 0;
+  background-size: 0 0 !important;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+  font-size: 0.6875rem;
+}
+
+/* Round icon at the start of the "field" (row-reverse) */
+.header__search > summary.header__link > .header__icon {
+  box-sizing: content-box;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--pill-fill);
+  transition: transform var(--duration-base) var(--ease-emphasis), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.header__search > summary.header__link:hover,
+.header__search > summary.header__link:focus-visible,
+.header__search[open] > summary.header__link {
+  border-color: color-mix(in srgb, currentColor 34%, transparent);
+  background-color: rgb(255 255 255 / 0.85);
+  box-shadow: 0 0.5rem 1.25rem -0.75rem rgb(43 30 26 / 0.35);
+}
+
+.header__search > summary.header__link:hover > .header__icon,
+.header__search[open] > summary.header__link > .header__icon {
+  transform: rotate(-12deg) scale(1.06);
+  background-color: var(--pill-fill-strong);
+}
+
+/* ---------- Account + cart: round icon buttons ---------- */
+[data-shopify-account-placeholder] > .header__link,
+.header__cart {
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 0;
+  border-radius: 50%;
+  transition:
+    transform var(--duration-base) var(--ease-emphasis),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+[data-shopify-account-placeholder] > .header__link {
+  border: 1px solid var(--pill-line);
+  background-color: var(--glass);
+}
+
+[data-shopify-account-placeholder] > .header__link:hover,
+[data-shopify-account-placeholder] > .header__link:focus-visible {
+  border-color: color-mix(in srgb, currentColor 34%, transparent);
+  background-color: rgb(255 255 255 / 0.85);
+  transform: translateY(-2px);
+}
+
+.header__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Cart: the strongest element in the bar */
+.header .header__cart {
+  gap: 0;
+  background-color: #2b1e1a;
+  color: #fbf7f3;
+  box-shadow: 0 0.6rem 1.25rem -0.6rem rgb(43 30 26 / 0.55);
+}
+
+.header .header__cart:hover,
+.header .header__cart:focus-visible {
+  background-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 0.8rem 1.5rem -0.6rem rgb(156 74 79 / 0.6);
+}
+
+.header .header__cart:hover .header__icon {
+  animation: header-bag-wiggle 0.6s var(--ease-emphasis);
+}
+
+@keyframes header-bag-wiggle {
+  30% { transform: rotate(-10deg); }
+  60% { transform: rotate(8deg); }
+}
+
+/* Count badge sits on the top-right edge of the round button */
+.header .header__cart-count {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.3rem;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding-inline: 0.3rem;
+  border: 2px solid #fbf7f3;
+  background-color: var(--color-accent);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: var(--font-body-weight-bold);
+}
+
+.header .header__cart:hover .header__cart-count {
+  background-color: #2b1e1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .header__cart:hover .header__icon { animation: none; }
+  [data-shopify-account-placeholder] > .header__link:hover,
+  .header .header__cart:hover { transform: none; }
+}
+
+:root[data-animations="off"] .header .header__cart:hover .header__icon { animation: none; }
+
+/* Fit: the field-style search needs room. Below 1280px it becomes a round icon button (label kept for
+   screen readers), and the bar's column gap tightens so the right column never runs into the logo. */
+.header__search > summary.header__link {
+  min-width: 10rem;
+}
+
+@media (max-width: 1279px) {
+  .header__inner {
+    column-gap: var(--space-6);
+  }
+
+  .header__search > summary.header__link {
+    justify-content: center;
+    width: 2.75rem;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .header__search > summary.header__link > .header__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .header__search > summary.header__link > .header__icon {
+    padding: 0;
+    background: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .header__menu .header__link,
+  .header__secondary .header__link {
+    padding-inline: 0.7rem;
+  }
+
+  .header .localization summary.header__link {
+    padding-inline: 0.5rem;
+  }
+
+  .header__utilities {
+    gap: var(--space-2);
+  }
+}
+
+/* ---------- Logo on the left (7 Dec 2026, by request) ----------
+   [logo | main menu ............ secondary menu + utilities]. A short gold divider separates the logo
+   from the menu. */
+.header__inner {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--space-6);
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.header__logo-text {
+  font-size: 1.625rem;
+}
+
+.header__logo-text::after {
+  margin-inline: 0;
+}
+
+.header__inner > nav[aria-label="Main"] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.header__inner > nav[aria-label="Main"]::before {
+  content: "";
+  flex: none;
+  width: 1px;
+  height: 1.75rem;
+  background-color: var(--color-line-accent);
+  opacity: 0.7;
+}
+
+@media (max-width: 1439px) {
+  .header__inner {
+    column-gap: var(--space-5);
+  }
+}
+
+/* Search pill spacing (7 Dec 2026): even inner padding, the icon sits inside the field with clear room on
+   its left instead of a filled circle pressed against the edge. */
+@media (min-width: 1280px) {
+  .header__search > summary.header__link {
+    gap: 0.65rem;
+    min-width: 11rem;
+    padding: 0 1.35rem 0 1.1rem;
+  }
+
+  .header__search > summary.header__link > .header__icon {
+    padding: 0;
+    background: none;
+  }
+
+  .header__search > summary.header__link:hover > .header__icon,
+  .header__search[open] > summary.header__link > .header__icon {
+    background: none;
+  }
+}

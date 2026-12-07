@@ -16,16 +16,40 @@
       "type": "featured-collection",
       "settings": {}
     },
+    "promo-countdown": {
+      "type": "promo-countdown",
+      "settings": {}
+    },
     "ingredient-spotlight": {
       "type": "ingredient-spotlight",
+      "settings": {}
+    },
+    "lip-reveal": {
+      "type": "lip-reveal",
       "settings": {}
     },
     "routine-steps": {
       "type": "routine-steps",
       "settings": {}
     },
+    "before-after": {
+      "type": "before-after",
+      "settings": {}
+    },
+    "bundle-builder": {
+      "type": "bundle-builder",
+      "settings": {}
+    },
     "customer-stories": {
       "type": "customer-stories",
+      "settings": {}
+    },
+    "instagram-feed": {
+      "type": "instagram-feed",
+      "settings": {}
+    },
+    "featured-product": {
+      "type": "featured-product",
       "settings": {}
     }
   },
@@ -34,8 +58,14 @@
     "statement",
     "collection-list",
     "featured-collection",
+    "promo-countdown",
     "ingredient-spotlight",
+    "lip-reveal",
     "routine-steps",
-    "customer-stories"
+    "before-after",
+    "featured-product",
+    "bundle-builder",
+    "customer-stories",
+    "instagram-feed"
   ]
 }
