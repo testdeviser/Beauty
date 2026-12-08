@@ -1,0 +1,207 @@
+<link rel="stylesheet" href="../assets/section-faq.css">
+<script type="module" src="../assets/section-faq.js"></script>
+
+<!--
+  SECTION: faq   (sections/faq.liquid)  "Questions, answered" FAQ (desktop), added 8 Dec 2026
+  Layout: two columns.
+    left  (sticky) = standard section title, three promise chips (shipping, returns, cruelty-free) and a
+                     "Still curious?" contact card with a lifestyle photo, a button and a mail link
+    right          = topic filter pills with counts, then the questions as an accordion (one open at a time),
+                     then a link to the full FAQ page
+  Behaviour (section-faq.js): pills filter the list by topic and renumber what is shown; questions open and close
+    with a soft height animation; the open question sits on a white card. Works without JavaScript (plain
+    <details>, all topics shown). Reduced motion / animations off: no height animation.
+  Settings: eyebrow, heading (inline_richtext), text, contact_image, contact_heading, contact_text,
+    contact_button_label + link, contact_email, all_link (url, default /pages/faq), show_promises (checkbox).
+  Blocks: question (question text, answer richtext, topic select: skin | orders | returns; up to 16). Liquid:
+    loop the blocks for the <details>, count blocks per topic for the pills, and output the FAQPage JSON-LD.
+  DEMO DATA: delivery times, COD, the email address and the answers are placeholder copy; confirm before launch.
+  Desktop only for now (by request); below 990px the columns simply stack.
+-->
+<faq-section class="faq color-scheme-1" id="Faq">
+  <div class="faq__inner page-width">
+
+    <aside class="faq__intro">
+      <header class="faq__head" data-reveal-group>
+        <p class="eyebrow faq__eyebrow" data-reveal>Questions, answered</p>
+        <h2 class="faq__heading" id="FaqHeading" data-reveal>Good to <em>know</em></h2>
+        <p class="faq__text" data-reveal>Everything about our formulas, your order and our returns, in plain words. If it is not here, our skin team is one message away.</p>
+      </header>
+
+      <!-- setting: show_promises -->
+      <ul class="faq__promises" role="list" data-reveal-group>
+        <li data-reveal>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 6.5h9v7h-9zM11.5 9h3.2l2.8 2.8v1.7h-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="6" cy="14.5" r="1.5" fill="#fff" stroke="currentColor" stroke-width="1.4"/><circle cx="14.5" cy="14.5" r="1.5" fill="#fff" stroke="currentColor" stroke-width="1.4"/></svg>
+          <span><strong>Free shipping</strong> over ₹2,000</span>
+        </li>
+        <li data-reveal>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 8.5A6 6 0 1 1 4.6 13M4 4.5v4h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>30-day</strong> returns</span>
+        </li>
+        <li data-reveal>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 17s-6-3.6-6-8.3A3.4 3.4 0 0 1 10 6.6a3.4 3.4 0 0 1 6 2.1C16 13.4 10 17 10 17Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span><strong>Cruelty-free</strong> always</span>
+        </li>
+      </ul>
+
+      <div class="faq__contact" data-reveal>
+        <div class="faq__contact-media">
+          <img src="../demo/products/daily-glow-moisturizer-hover.webp" alt="" width="900" height="900" loading="lazy">
+          <span class="faq__contact-badge"><span class="faq__contact-dot" aria-hidden="true"></span>Usually replies in a few hours</span>
+        </div>
+        <div class="faq__contact-body">
+          <h3 class="faq__contact-heading">Still <em>curious?</em></h3>
+          <p class="faq__contact-text">Our skin team reads every message and helps you choose shades, routines and sizes. Mon to Sat, 10am to 7pm IST.</p>
+          <div class="faq__contact-actions">
+            <a class="button" href="/pages/contact">Chat with us</a>
+            <a class="faq__mail" href="mailto:care@fair.example">care@fair.example</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="faq__main">
+      <div class="faq__filters" role="group" aria-label="Filter questions by topic" data-reveal>
+        <button type="button" class="faq__filter" data-topic="all" aria-pressed="true">All <span class="faq__filter-count">9</span></button>
+        <button type="button" class="faq__filter" data-topic="skin" aria-pressed="false">Products &amp; skin <span class="faq__filter-count">4</span></button>
+        <button type="button" class="faq__filter" data-topic="orders" aria-pressed="false">Orders &amp; delivery <span class="faq__filter-count">3</span></button>
+        <button type="button" class="faq__filter" data-topic="returns" aria-pressed="false">Returns <span class="faq__filter-count">2</span></button>
+      </div>
+      <p class="visually-hidden" role="status" data-status></p>
+
+      <div class="faq__list" data-reveal-group>
+        <!-- block: question (topic: skin) -->
+        <details class="faq__item" data-topic="skin" data-reveal open>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>01</span>
+            <span class="faq__q-text">Are FAIR products suitable for sensitive skin?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>Yes. Every formula is fragrance-light, free from drying alcohols and patch-tested on sensitive skin. If you react easily, start with the Pure Balance Cleanser and Daily Glow Moisturizer, and patch-test anything new on your inner arm for 24 hours.</p>
+            <a class="faq__answer-link" href="/collections/skincare">Shop gentle skincare</a>
+          </div>
+        </details>
+
+        <!-- block: question (topic: skin) -->
+        <details class="faq__item" data-topic="skin" data-reveal>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>02</span>
+            <span class="faq__q-text">Are your formulas vegan and cruelty-free?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>We never test on animals, at any stage. Most of our range is vegan too; each product page lists its full ingredients and marks the vegan ones.</p>
+          </div>
+        </details>
+
+        <!-- block: question (topic: skin) -->
+        <details class="faq__item" data-topic="skin" data-reveal>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>03</span>
+            <span class="faq__q-text">How do I build a routine that works for me?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>Keep it to three steps: cleanse, treat, moisturise, with SPF every morning. Our routine guide matches products to your skin type, or build your own ritual and save on the set.</p>
+            <a class="faq__answer-link" href="/pages/routines">See the routines</a>
+          </div>
+        </details>
+
+        <!-- block: question (topic: skin) -->
+        <details class="faq__item" data-topic="skin" data-reveal>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>04</span>
+            <span class="faq__q-text">Can I use vitamin C and niacinamide together?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>Yes, they work well together. Apply the Vitamin C Serum first in the morning, let it settle for a minute, then your moisturiser and Daily Defence SPF.</p>
+          </div>
+        </details>
+
+        <!-- block: question (topic: orders) -->
+        <details class="faq__item" data-topic="orders" data-reveal>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>05</span>
+            <span class="faq__q-text">How much is shipping, and how fast is delivery?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>Shipping is free on orders over ₹2,000. Orders leave our studio within 24 hours and usually arrive in 2 to 4 working days in metro cities, and 4 to 7 elsewhere in India.</p>
+          </div>
+        </details>
+
+        <!-- block: question (topic: orders) -->
+        <details class="faq__item" data-topic="orders" data-reveal>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>06</span>
+            <span class="faq__q-text">Do you offer cash on delivery?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>Yes, cash on delivery is available on most pin codes. You can also pay by UPI, cards, net banking and popular wallets at checkout.</p>
+          </div>
+        </details>
+
+        <!-- block: question (topic: orders) -->
+        <details class="faq__item" data-topic="orders" data-reveal>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>07</span>
+            <span class="faq__q-text">How can I track my order?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>As soon as your parcel ships we send a tracking link by email and SMS. You can also see every order in your account.</p>
+            <a class="faq__answer-link" href="/account">Go to my account</a>
+          </div>
+        </details>
+
+        <!-- block: question (topic: returns) -->
+        <details class="faq__item" data-topic="returns" data-reveal>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>08</span>
+            <span class="faq__q-text">What is your return policy?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>You have 30 days to return unopened products for a full refund. If a product does not agree with your skin, write to us within 30 days, even if it is opened, and we will make it right.</p>
+          </div>
+        </details>
+
+        <!-- block: question (topic: returns) -->
+        <details class="faq__item" data-topic="returns" data-reveal>
+          <summary class="faq__question">
+            <span class="faq__num" data-num>09</span>
+            <span class="faq__q-text">The shade is not right for me. Can I exchange it?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>Of course. Swap any lipstick, blush or foundation shade within 30 days, free of charge. Our skin team can help you find your match first.</p>
+          </div>
+        </details>
+      </div>
+
+      <a class="faq__all" href="/pages/faq" data-reveal>See all questions<span class="faq__all-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </div>
+
+  <!-- Liquid: built from the question blocks (FAQPage structured data) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Are FAIR products suitable for sensitive skin?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every formula is fragrance-light, free from drying alcohols and patch-tested on sensitive skin." } },
+      { "@type": "Question", "name": "Are your formulas vegan and cruelty-free?", "acceptedAnswer": { "@type": "Answer", "text": "We never test on animals, at any stage. Most of our range is vegan too." } },
+      { "@type": "Question", "name": "How do I build a routine that works for me?", "acceptedAnswer": { "@type": "Answer", "text": "Keep it to three steps: cleanse, treat, moisturise, with SPF every morning." } },
+      { "@type": "Question", "name": "Can I use vitamin C and niacinamide together?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, they work well together." } },
+      { "@type": "Question", "name": "How much is shipping, and how fast is delivery?", "acceptedAnswer": { "@type": "Answer", "text": "Shipping is free on orders over ₹2,000. Delivery usually takes 2 to 4 working days in metro cities." } },
+      { "@type": "Question", "name": "Do you offer cash on delivery?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, cash on delivery is available on most pin codes." } },
+      { "@type": "Question", "name": "How can I track my order?", "acceptedAnswer": { "@type": "Answer", "text": "We send a tracking link by email and SMS as soon as your parcel ships." } },
+      { "@type": "Question", "name": "What is your return policy?", "acceptedAnswer": { "@type": "Answer", "text": "You have 30 days to return unopened products for a full refund." } },
+      { "@type": "Question", "name": "The shade is not right for me. Can I exchange it?", "acceptedAnswer": { "@type": "Answer", "text": "Swap any lipstick, blush or foundation shade within 30 days, free of charge." } }
+    ]
+  }
+  </script>
+</faq-section>

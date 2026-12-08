@@ -28,3 +28,6 @@ Before the Theme Store submission, re-check every license and keep this list com
 
 ## Cut-outs from the client's Daily Glow Essentials photo (7 Dec 2026)
 - product-cleanser-fair.webp, product-moisturizer-fair.webp, product-spf-fair.webp: cut out of product-glow-set.webp (supplied by the client) in the browser, 2x upscaled. Note the cleanser tube is labelled "Gentle Cleanser" while the catalogue calls it "Pure Balance Cleanser". Replace with proper studio packshots (2000px+) before launch.
+
+## Client product photos (8 Dec 2026)
+- `products/<handle>.webp` + `products/<handle>-hover.webp` (30 products x 2, 900 x 900): converted from the client's folder `Products images/<Category>/<Name>.png` and `<Name> hover.png` (1254 x 1254 PNG). Main image = transparent cut-out with props, hover = lifestyle photo. Supplied by the client; look AI-generated, licence **to confirm**. Used on Bestsellers (all 30 cards), Results, Bundle builder and the 7th customer story.

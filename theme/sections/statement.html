@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="../assets/section-statement.css">
 <script type="module" src="../assets/section-statement.js"></script>
+<script type="module" src="../assets/section-statement-peek.js"></script>
 
 <!--
   SECTION: statement   (sections/statement.liquid)
@@ -12,6 +13,13 @@
     inline_image  image_picker, decorative (alt=""), shown as a small rounded pill
     inline_icon   select: drop | leaf | sparkle | sun, decorative (aria-hidden)
   Liquid: put data-statement-inline on image and icon blocks so they light up in order.
+  Hover peeks (8 Dec 2026, by request; desktop, section-statement-peek.js): key phrases carry data-peek="key"
+    (Liquid: a "peek" block: phrase, image, kicker, caption; rendered as a span with data-peek + one card).
+    Hovering one (or focusing a link) opens the matching .statement__peek card: it grows out of the word with a
+    clip-path, tilts with the pointer speed and follows the pointer; the photo eases out of a zoom; the caption
+    rises. Phrases get a gold hairline that fills into a blush highlight on hover. The texture pill widens into a
+    photo, the icons bob. Cards are decorative (aria-hidden): the words carry the meaning. Off while the film
+    covers the text. Reduced motion / animations off: cards fade in place, no tilt, zoom or follow.
   Film (optional, home v2):
     video          (video: Shopify-hosted, uploaded in Files; NOT video_url, YouTube/Vimeo cannot do this effect)
                    Liquid: {{ section.settings.video | video_tag: autoplay: false, loop: true, muted: true,
@@ -28,14 +36,47 @@
   <div class="statement__track">
     <div class="statement__stage page-width">
       <p class="statement__text">
-        <!-- block: text -->FAIR makes slow skincare
+        <span class="statement__hint" aria-hidden="true" data-hint="Hover the highlighted words to look closer"><span class="statement__hint-dot"></span></span>
+        <!-- block: text -->FAIR makes slow <span class="statement__hot" data-peek="skincare">skincare</span>
         <!-- block: inline_icon (drop) --><span class="statement__inline statement__icon" data-statement-inline aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3c3.6 4.4 6 7.9 6 11a6 6 0 0 1-12 0c0-3.1 2.4-6.6 6-11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-        <!-- block: text -->for every skin tone, from
-        <!-- block: inline_image --><span class="statement__inline statement__pill" data-statement-inline><img src="../demo/statement-texture.svg" alt="" width="240" height="120" loading="lazy"></span>
-        <!-- block: text -->ceramides and <a href="/pages/ingredients">clinically proven actives</a>
+        <!-- block: text -->for <span class="statement__hot" data-peek="tones">every skin tone</span>, from
+        <!-- block: inline_image --><span class="statement__inline statement__pill" data-statement-inline data-peek="texture"><img src="../demo/banner-cream-swirl.jpg" alt="" width="1600" height="2400" loading="lazy"></span>
+        <!-- block: text --><span class="statement__hot" data-peek="ceramides">ceramides</span> and <a class="statement__hot" href="/pages/ingredients" data-peek="actives">clinically proven actives</a>
         <!-- block: inline_icon (leaf) --><span class="statement__inline statement__icon" data-statement-inline aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <!-- block: text -->to cold-pressed plant oils. Fragrance-free, without compromising on texture or <a href="/pages/routines">ritual</a>.
+        <!-- block: text -->to <span class="statement__hot" data-peek="oils">cold-pressed plant oils</span>. Fragrance-free, without compromising on <span class="statement__hot" data-peek="texture">texture</span> or <a class="statement__hot" href="/pages/routines" data-peek="ritual">ritual</a>.
       </p>
+
+      <!-- Hover peek cards (decorative; one per data-peek key) -->
+      <div class="statement__peeks" aria-hidden="true">
+        <figure class="statement__peek" data-peek-card="skincare">
+          <span class="statement__peek-media"><img src="../demo/category-skincare.jpg" alt="" width="1333" height="2000" loading="lazy" style="--focal: 55% 28%;"></span>
+          <figcaption><span class="statement__peek-kicker">Slow skincare</span><span class="statement__peek-caption">24 gentle formulas</span></figcaption>
+        </figure>
+        <figure class="statement__peek" data-peek-card="tones">
+          <span class="statement__peek-media"><img src="../demo/left_banner_new.png" alt="" width="1184" height="1328" loading="lazy" style="--focal: 46% 40%;"></span>
+          <figcaption><span class="statement__peek-kicker">Every skin tone</span><span class="statement__peek-caption">Shades and formulas for all</span></figcaption>
+        </figure>
+        <figure class="statement__peek" data-peek-card="ceramides">
+          <span class="statement__peek-media"><img src="../demo/products/daily-glow-moisturizer-hover.webp" alt="" width="900" height="900" loading="lazy" style="--focal: 50% 50%;"></span>
+          <figcaption><span class="statement__peek-kicker">Ceramides</span><span class="statement__peek-caption">Daily Glow Moisturizer</span></figcaption>
+        </figure>
+        <figure class="statement__peek" data-peek-card="actives">
+          <span class="statement__peek-media"><img src="../demo/products/vitamin-c-serum-hover.webp" alt="" width="900" height="900" loading="lazy" style="--focal: 50% 50%;"></span>
+          <figcaption><span class="statement__peek-kicker">Clinically proven</span><span class="statement__peek-caption">Vitamin C Serum</span></figcaption>
+        </figure>
+        <figure class="statement__peek" data-peek-card="oils">
+          <span class="statement__peek-media"><img src="../demo/products/nourishing-body-oil-hover.webp" alt="" width="900" height="900" loading="lazy" style="--focal: 50% 50%;"></span>
+          <figcaption><span class="statement__peek-kicker">Cold-pressed oils</span><span class="statement__peek-caption">Nourishing Body Oil</span></figcaption>
+        </figure>
+        <figure class="statement__peek" data-peek-card="texture">
+          <span class="statement__peek-media"><img src="../demo/banner-cream-swirl.jpg" alt="" width="1600" height="2400" loading="lazy" style="--focal: 50% 50%;"></span>
+          <figcaption><span class="statement__peek-kicker">The texture</span><span class="statement__peek-caption">Whipped, never greasy</span></figcaption>
+        </figure>
+        <figure class="statement__peek" data-peek-card="ritual">
+          <span class="statement__peek-media"><img src="../demo/products/radiant-renewal-serum-hover.webp" alt="" width="900" height="900" loading="lazy" style="--focal: 50% 50%;"></span>
+          <figcaption><span class="statement__peek-kicker">Your ritual</span><span class="statement__peek-caption">Build it in three steps</span></figcaption>
+        </figure>
+      </div>
 
       <!-- Optional card (card_image, card_label, card_meta, card_link): left empty on this page, so not rendered -->
 

@@ -1,0 +1,103 @@
+<link rel="stylesheet" href="../assets/section-journal.css">
+
+<!--
+  SECTION: journal   (sections/journal.liquid)  "From the Journal" blog posts (desktop), added 8 Dec 2026
+  Layout: title row (standard section title left, "Read the journal" link right), then two columns:
+    left  = the latest article as a large feature: photo with a topic chip and an issue number, then meta
+            (date, reading time), title, excerpt, author line and a "Read the story" link
+    right = the next three articles as compact rows (square photo, issue number, topic + reading time, title, date),
+            spread to the feature's height, then "Browse by topic" pills (blog tags)
+  Motion (CSS only): photos zoom gently and the title turns rose on hover; the arrow slides in.
+  Settings: eyebrow, heading (inline_richtext), text, blog (blog picker), post_count (3 to 5), show_date,
+    show_reading_time, show_author, link_label (default "Read the journal").
+  Liquid: blog.articles limit: post_count; the first renders as the feature. Topic = first article tag,
+    reading time = article.content | strip_html | split: ' ' | size / 200 (rounded up), image = article.image.
+  DEMO DATA: articles, dates, excerpts and authors are placeholders; photos are the client's product photos.
+  Desktop only for now (by request); below 990px the columns stack.
+-->
+<section class="journal color-scheme-1" id="Journal" aria-labelledby="JournalHeading">
+  <div class="journal__inner page-width">
+    <header class="journal__head" data-reveal-group>
+      <div class="journal__titles">
+        <p class="eyebrow journal__eyebrow" data-reveal>From the Journal</p>
+        <h2 class="journal__heading" id="JournalHeading" data-reveal>Notes on <em>skin, scent</em> &amp; slow rituals</h2>
+      </div>
+      <div class="journal__aside" data-reveal>
+        <p class="journal__text">Ingredient guides, gentle routines and stories from our studio, written by the people who make FAIR.</p>
+        <a class="journal__all" href="/blogs/journal">Read the journal<span class="journal__all-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </header>
+
+    <div class="journal__grid">
+      <!-- article 1: feature -->
+      <article class="journal-feature" data-reveal>
+        <a class="journal-feature__media" href="/blogs/journal/the-gentle-guide-to-vitamin-c" tabindex="-1" aria-hidden="true">
+          <img src="../demo/products/vitamin-c-serum-hover.webp" alt="" width="900" height="900" loading="lazy">
+          <span class="journal__tag">Skin notes</span>
+          <span class="journal-feature__issue">No. 24</span>
+        </a>
+        <div class="journal-feature__body">
+          <p class="journal__meta"><time datetime="2026-12-04">4 Dec 2026</time><span aria-hidden="true">·</span>6 min read</p>
+          <h3 class="journal-feature__title"><a href="/blogs/journal/the-gentle-guide-to-vitamin-c">The gentle guide to vitamin C, for skin that glows without the sting</a></h3>
+          <p class="journal-feature__excerpt">Which strength to start with, why morning is best, and how to pair it with niacinamide and SPF for an even, rested look.</p>
+          <div class="journal-feature__foot">
+            <p class="journal__author"><span class="journal__avatar" aria-hidden="true">F</span><span>By <strong>the FAIR skin team</strong></span></p>
+            <a class="journal__read" href="/blogs/journal/the-gentle-guide-to-vitamin-c">Read the story<span class="visually-hidden">: The gentle guide to vitamin C</span><span class="journal__read-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="journal__side">
+      <!-- articles 2 to 4 -->
+      <ol class="journal__list" role="list" data-reveal-group>
+        <li class="journal-card" data-reveal>
+          <a class="journal-card__media" href="/blogs/journal/your-three-step-evening-ritual" tabindex="-1" aria-hidden="true">
+            <img src="../demo/products/daily-glow-moisturizer-hover.webp" alt="" width="900" height="900" loading="lazy">
+          </a>
+          <div class="journal-card__body">
+            <p class="journal-card__top"><span class="journal-card__issue">No. 23</span><span class="journal-card__topic">Routines</span><span aria-hidden="true">·</span>4 min read</p>
+            <h3 class="journal-card__title"><a href="/blogs/journal/your-three-step-evening-ritual">Your three-step evening ritual, for nights when you are tired</a></h3>
+            <p class="journal-card__date"><time datetime="2026-11-27">27 Nov 2026</time></p>
+          </div>
+          <span class="journal-card__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </li>
+        <li class="journal-card" data-reveal>
+          <a class="journal-card__media" href="/blogs/journal/finding-your-lip-shade" tabindex="-1" aria-hidden="true">
+            <img src="../demo/products/velvet-matte-lipstick-hover.webp" alt="" width="900" height="900" loading="lazy">
+          </a>
+          <div class="journal-card__body">
+            <p class="journal-card__top"><span class="journal-card__issue">No. 22</span><span class="journal-card__topic">Makeup</span><span aria-hidden="true">·</span>5 min read</p>
+            <h3 class="journal-card__title"><a href="/blogs/journal/finding-your-lip-shade">Finding your lip shade, whatever your undertone</a></h3>
+            <p class="journal-card__date"><time datetime="2026-11-19">19 Nov 2026</time></p>
+          </div>
+          <span class="journal-card__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </li>
+        <li class="journal-card" data-reveal>
+          <a class="journal-card__media" href="/blogs/journal/scent-layering-softly" tabindex="-1" aria-hidden="true">
+            <img src="../demo/products/rose-veil-hover.webp" alt="" width="900" height="900" loading="lazy">
+          </a>
+          <div class="journal-card__body">
+            <p class="journal-card__top"><span class="journal-card__issue">No. 21</span><span class="journal-card__topic">Fragrance</span><span aria-hidden="true">·</span>3 min read</p>
+            <h3 class="journal-card__title"><a href="/blogs/journal/scent-layering-softly">Scent layering, softly: body oil, lotion, then a veil of rose</a></h3>
+            <p class="journal-card__date"><time datetime="2026-11-08">8 Nov 2026</time></p>
+          </div>
+          <span class="journal-card__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </li>
+      </ol>
+
+      <!-- setting: show_topics (links to the blog filtered by tag) -->
+      <nav class="journal__topics" aria-label="Browse the journal by topic" data-reveal>
+        <p class="journal__topics-title">Browse by topic</p>
+        <ul role="list">
+          <li><a href="/blogs/journal/tagged/skin-notes">Skin notes</a></li>
+          <li><a href="/blogs/journal/tagged/routines">Routines</a></li>
+          <li><a href="/blogs/journal/tagged/ingredients">Ingredients</a></li>
+          <li><a href="/blogs/journal/tagged/makeup">Makeup</a></li>
+          <li><a href="/blogs/journal/tagged/haircare">Haircare</a></li>
+          <li><a href="/blogs/journal/tagged/fragrance">Fragrance</a></li>
+        </ul>
+      </nav>
+      </div>
+    </div>
+  </div>
+</section>

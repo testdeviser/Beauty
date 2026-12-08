@@ -2,7 +2,7 @@
   Section: lip-reveal
   -------------------
   Scroll-linked product reveal (desktop). Three columns on one stage: headline left, product centre,
-  eyebrow / tagline / text / buttons right. The section is --length tall; its stage sticks for one screen while
+  eyebrow / tagline / text / buttons right. The stage is one screen tall (not pinned) while
   section-lip-reveal.js feeds five progress values (0 to 1):
     --line1, --line2 (headline lines slide in), --rise (product), --badge (badge turns in), --side (right column).
   Every value defaults to 1, so without the script, on smaller screens or with reduced motion the finished
@@ -20,14 +20,11 @@
 
   position: relative;
   display: block;
-  background-color: #f8f4f1;
+  background-color: #ffffff;
   color: var(--ink);
 }
 
-/* Desktop with motion: tall section, pinned stage */
-.lip-reveal.is-animated {
-  height: var(--length, 220vh);
-}
+/* Desktop with motion: the section is one screen tall (8 Dec 2026: no pinning, no extra scroll) */
 
 .lip-reveal__stage {
   position: relative;
@@ -41,8 +38,6 @@
 }
 
 .lip-reveal.is-animated .lip-reveal__stage {
-  position: sticky;
-  top: 0;
   height: 100vh;
   min-height: 38rem;
   padding-block: clamp(4.5rem, 9vh, 6rem) clamp(2rem, 5vh, 3.5rem); /* top clears the sticky header */

@@ -761,3 +761,28 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Client product photos (8 Dec 2026) ----------
+   Square cut-outs from demo/products (the product fills ~85% of the photo height, with clear space under it).
+   "square" = upright bottles / tubes, lowered to sit on the shadow. (The moisturizer jar was removed from this
+   section on 8 Dec by request.) */
+.fproduct__img[data-shape="square"] {
+  height: 100%;
+  bottom: -2rem;
+}
+
+
+.fproduct__thumb-media img[data-shape="square"] {
+  height: 100%;
+  bottom: -5%;
+}
+
+
+/* Less empty space between the intro line and the product (8 Dec 2026, by request): was ~6rem, now ~2rem (stage top padding off, product lifted 3.5rem) */
+.fproduct__stage {
+  padding-top: 0;
+}
+
+.fproduct__hero {
+  margin-top: -3.5rem;
+}

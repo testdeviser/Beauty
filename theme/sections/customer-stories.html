@@ -2,174 +2,211 @@
 <script type="module" src="../assets/section-customer-stories.js"></script>
 
 <!--
-  SECTION: customer-stories   (sections/customer-stories.liquid)  "Customer stories" story strip
-  Layout: centred head (chip, heading, rating line) over a soft dot field, then a strip of square photo tiles.
-  The tile in the centre opens into a wide card: a white quote panel (stars, quote, name, product link) beside a
-  taller photo. Moving to another story slides the strip so the new card sits in the centre.
-  Below: previous, pause / play, "04 / 07" counter, next, and a "Find your routine" pill.
-  White background (scheme 1).
-  Settings:
-    color_scheme (default scheme-1 White), chip_label (text), heading (inline_richtext, h2: <em> = italic serif),
-    rating_value (text, "4.8"), rating_caption (text): from the review app or typed in; hide when empty.
-    Never invent a rating for a live store.
-    autoplay (checkbox, default on), autoplay_seconds (range 4 - 12, default 7), button_label, button_link.
-  Blocks (max 12): story: image (image_picker), label (text, shown on the tile), quote (richtext: <mark> = soft
-    highlight), name (text), detail (text), rating (range 1 - 5, step 0.5), verified (checkbox),
-    product (product) or link (url), cta_label (text).
-    Avatars / faces: use photos the customer sent with permission; never stock faces posing as customers.
-  Liquid: blocks render with {{ block.shopify_attributes }}; images image_url width 900,
-    sizes "(min-width: 750px) 20rem, 82vw". Start on the middle block.
-  Motion: autoplay advances when the progress line in the open card fills; it pauses on hover, on focus inside,
-    when the section is off screen or the tab is hidden, and via the pause button. With reduced motion or
-    animations off it starts paused and moves without sliding.
-  DEMO CONTENT: the reviews, names and ratings below are placeholders for the prototype. Replace them with real
-  customer reviews (with permission) before launch.
+  SECTION: customer-stories   (sections/customer-stories.liquid)  "Customer stories" spotlight (desktop)
+  Redesigned 8 Dec 2026 (by request: more engaging, with motion).
+  Layout:
+    head      = standard section title (left) + rating card (right): big average, stars, review count and a
+                5-to-1 star breakdown whose bars fill when the section scrolls in
+    spotlight = arch-topped customer photo with a floating "Ananya uses" product card (left) and the review (right):
+                stars, large serif quote with a blush highlight, avatar initials + name + verified + skin note,
+                "Shop the ..." button; a big gold quote mark sits behind it; controls (prev, pause, 04 / 07, next)
+    (the customer picker row and the review marquee were removed on 8 Dec by request; background is #fff)
+  Motion (section-customer-stories.js + CSS): on each change the photo wipes up inside the arch, the product card
+    rises, the quote's words fade up one by one, the highlight paints in, the stars pop in turn.
+    Autoplay moves on when the line between the counter numbers fills; it holds on hover, focus inside, off screen or hidden tab, and
+    with the pause button (WCAG 2.2.2). Reduced motion / animations off: starts
+    paused, no word or wipe animation.
+  The "Find your routine" button sits beside the intro line.
+  Settings: color_scheme, chip_label, heading (inline_richtext), rating_value, rating_count, show_breakdown +
+    breakdown values (from the review app; never invent a rating for a live store), autoplay, autoplay_seconds
+    (4 - 12, default 8), button_label + link.
+  Blocks (max 12): story: image, quote (richtext: <mark> = highlight), name, detail, usage (text, "Using it 3
+    weeks"), rating (1 - 5, step 0.5), verified (checkbox), product (product: name, price, featured image), cta_label. Avatars are initials; use customer photos only with permission.
+  Liquid: blocks render with {{ block.shopify_attributes }}; story image_url width 1200; start on the middle story.
+  DEMO CONTENT: reviews, names, ratings, counts and the breakdown are placeholders. Replace with real reviews
+  (with permission) before launch.
 -->
-<customer-stories class="stories color-scheme-1" id="CustomerStories" data-interval="7">
+<customer-stories class="stories color-scheme-1" id="CustomerStories" data-interval="8">
   <!-- half star: left half in the text colour, right half faint (Liquid: give the id a -{{ section.id }} suffix) -->
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute;"><defs><linearGradient id="StoryHalfStar"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="currentColor" stop-opacity="0.22"/></linearGradient></defs></svg>
 
-  <header class="stories__head page-width" data-reveal-group>
-    <p class="eyebrow stories__eyebrow" data-reveal>Customer stories</p>
-    <h2 class="stories__heading" data-reveal>Loved by skin that feels <em>like itself</em></h2>
-    <p class="stories__rating" data-reveal><p class="story__stars" role="img" aria-label="Average rating 4.8 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="url(#StoryHalfStar)"/></svg></p><span><strong>4.8</strong> from 2,400+ verified reviews</span></p>
-  </header>
-
-  <div class="stories__viewport" data-viewport>
-    <ul class="stories__track" role="list" aria-roledescription="carousel" aria-label="Customer stories" data-track style="--index: 3;">
-        <li class="story" id="Story-1" aria-roledescription="slide" aria-label="1 of 7" data-story>
-          <div class="story__panel" inert>
-            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
-            <blockquote class="story__quote"><p>&ldquo;My barrier was a mess after winter. Two weeks in, my skin feels <mark>calm, not tight</mark>, not shiny. Just mine again.&rdquo;</p></blockquote>
-            <footer class="story__by">
-              <p class="story__name">Ananya R. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-              <p class="story__detail">Dry, sensitive skin</p>
-            </footer>
-            <a class="story__cta" href="/products/ceramide-night-cream"><span class="story__cta-label">Shop the night cream</span><span class="story__cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <span class="story__progress" aria-hidden="true" data-progress></span>
+  <div class="stories__inner page-width">
+    <header class="stories__head">
+      <div class="stories__titles" data-reveal-group>
+        <p class="eyebrow stories__eyebrow" data-reveal>Customer stories</p>
+        <h2 class="stories__heading" id="CustomerStoriesHeading" data-reveal>Loved by skin that feels <em>like itself</em></h2>
+        <div class="stories__intro-row" data-reveal>
+          <p class="stories__intro">Real routines from real people, in their own words.</p>
+          <a class="stories__pill" href="/pages/routines">Find your routine</a>
+        </div>
+      </div>
+      <div class="stories__score" data-reveal>
+        <div class="stories__score-main">
+          <p class="stories__score-value">4.8</p>
+          <div>
+            <p class="stories__score-stars" role="img" aria-label="Average rating 4.8 out of 5"><svg class="stories__score-star" viewBox="0 0 20 20" focusable="false" style="--s: 0;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="stories__score-star" viewBox="0 0 20 20" focusable="false" style="--s: 1;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="stories__score-star" viewBox="0 0 20 20" focusable="false" style="--s: 2;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="stories__score-star" viewBox="0 0 20 20" focusable="false" style="--s: 3;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="stories__score-star" viewBox="0 0 20 20" focusable="false" style="--s: 4;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="url(#StoryHalfStar)"/></svg></p>
+            <p class="stories__score-count">from 2,400+ verified reviews</p>
           </div>
+        </div>
+        <ul class="stories__bars" role="list" aria-label="Ratings breakdown">
+          <li style="--p: 86%; --i: 0;"><span>5</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><span class="stories__bar" aria-hidden="true"><span></span></span><span class="stories__bar-value">86%</span></li>
+          <li style="--p: 10%; --i: 1;"><span>4</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><span class="stories__bar" aria-hidden="true"><span></span></span><span class="stories__bar-value">10%</span></li>
+          <li style="--p: 3%; --i: 2;"><span>3</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><span class="stories__bar" aria-hidden="true"><span></span></span><span class="stories__bar-value">3%</span></li>
+          <li style="--p: 1%; --i: 3;"><span>2</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><span class="stories__bar" aria-hidden="true"><span></span></span><span class="stories__bar-value">1%</span></li>
+          <li style="--p: 0%; --i: 4;"><span>1</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><span class="stories__bar" aria-hidden="true"><span></span></span><span class="stories__bar-value">0%</span></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="stories__stage" data-stage aria-roledescription="carousel" aria-label="Customer stories">
+      <span class="stories__mark" aria-hidden="true">“</span>
+      <div class="stories__slides">
+        <!-- block: story -->
+        <article class="story" id="Story-1" role="group" aria-roledescription="slide" aria-label="1 of 7" data-story inert>
           <div class="story__media">
             <img src="../demo/category-skincare.jpg" alt="" width="1333" height="2000" loading="lazy" style="--focal: 55% 28%;">
-            <span class="story__label" aria-hidden="true">Ceramide Night Cream</span>
-            <button class="story__open" type="button" data-go="0" aria-label="Show story 1 of 7: Ananya R. on Ceramide Night Cream"></button>
+            <a class="story__product" href="/products/daily-glow-moisturizer" style="--tone: #f6e1d8;">
+              <span class="story__product-img"><img src="../demo/products/daily-glow-moisturizer.webp" alt="" width="900" height="900" loading="lazy" style="--zoom: 125%; --zoom-x: -9%;"></span>
+              <span class="story__product-text"><span class="story__product-label">Ananya uses</span><span class="story__product-name">Daily Glow Moisturizer</span><span class="story__product-price">₹1,890</span></span>
+            </a>
           </div>
-        </li>
-        <li class="story" id="Story-2" aria-roledescription="slide" aria-label="2 of 7" data-story>
-          <div class="story__panel" inert>
-            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
-            <blockquote class="story__quote"><p>&ldquo;A matte that <mark>doesn’t crack by lunch</mark>. Comfortable from my first coffee to dinner, and the shade actually matches my lips.&rdquo;</p></blockquote>
+          <div class="story__panel">
+            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 0;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 1;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 2;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 3;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 4;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
+            <blockquote class="story__quote"><p data-words>My barrier was a mess after winter. Two weeks in, my skin feels <mark>calm, not tight</mark>, not shiny. Just mine again.</p></blockquote>
             <footer class="story__by">
-              <p class="story__name">Aditi V. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-              <p class="story__detail">Wears shade Mauve</p>
+              <span class="story__avatar" aria-hidden="true">AR</span>
+              <span class="story__who"><span class="story__name">Ananya R. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="story__detail">Dry, sensitive skin · Using it 2 weeks</span></span>
             </footer>
-            <a class="story__cta" href="/products/velvet-matte-lipstick"><span class="story__cta-label">Shop the lipstick</span><span class="story__cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <span class="story__progress" aria-hidden="true" data-progress></span>
+            <a class="story__cta" href="/products/daily-glow-moisturizer">Shop the moisturizer<span class="visually-hidden">: Daily Glow Moisturizer, ₹1,890</span></a>
           </div>
+        </article>
+        <!-- block: story -->
+        <article class="story" id="Story-2" role="group" aria-roledescription="slide" aria-label="2 of 7" data-story inert>
           <div class="story__media">
             <img src="../demo/category-makeup.jpg" alt="" width="1333" height="2000" loading="lazy" style="--focal: 50% 30%;">
-            <span class="story__label" aria-hidden="true">Velvet Matte Lipstick</span>
-            <button class="story__open" type="button" data-go="1" aria-label="Show story 2 of 7: Aditi V. on Velvet Matte Lipstick"></button>
+            <a class="story__product" href="/products/velvet-matte-lipstick" style="--tone: #f3dcdc;">
+              <span class="story__product-img"><img src="../demo/products/velvet-matte-lipstick.webp" alt="" width="900" height="900" loading="lazy"></span>
+              <span class="story__product-text"><span class="story__product-label">Aditi uses</span><span class="story__product-name">Velvet Matte Lipstick</span><span class="story__product-price">₹850</span></span>
+            </a>
           </div>
-        </li>
-        <li class="story" id="Story-3" aria-roledescription="slide" aria-label="3 of 7" data-story>
-          <div class="story__panel" inert>
-            <p class="story__stars" role="img" aria-label="Rated 4.5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="url(#StoryHalfStar)"/></svg></p>
-            <blockquote class="story__quote"><p>&ldquo;I react to almost everything. This one is <mark>gentle enough for every morning</mark> and my face feels clean, never stripped.&rdquo;</p></blockquote>
+          <div class="story__panel">
+            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 0;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 1;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 2;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 3;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 4;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
+            <blockquote class="story__quote"><p data-words>A matte that <mark>doesn’t crack by lunch</mark>. Comfortable from my first coffee to dinner, and the shade actually matches my lips.</p></blockquote>
             <footer class="story__by">
-              <p class="story__name">Meera K. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-              <p class="story__detail">Reactive skin</p>
+              <span class="story__avatar" aria-hidden="true">AV</span>
+              <span class="story__who"><span class="story__name">Aditi V. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="story__detail">Wears shade Mauve · Using it 1 month</span></span>
             </footer>
-            <a class="story__cta" href="/products/cloud-milk-cleanser"><span class="story__cta-label">Shop the cleanser</span><span class="story__cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <span class="story__progress" aria-hidden="true" data-progress></span>
+            <a class="story__cta" href="/products/velvet-matte-lipstick">Shop the lipstick<span class="visually-hidden">: Velvet Matte Lipstick, ₹850</span></a>
           </div>
+        </article>
+        <!-- block: story -->
+        <article class="story" id="Story-3" role="group" aria-roledescription="slide" aria-label="3 of 7" data-story inert>
           <div class="story__media">
             <img src="../demo/banner-cream-swirl.jpg" alt="" width="1600" height="2400" loading="lazy" style="--focal: 50% 50%;">
-            <span class="story__label" aria-hidden="true">Cloud Milk Cleanser</span>
-            <button class="story__open" type="button" data-go="2" aria-label="Show story 3 of 7: Meera K. on Cloud Milk Cleanser"></button>
+            <a class="story__product" href="/products/pure-balance-cleanser" style="--tone: #f5e6e1;">
+              <span class="story__product-img"><img src="../demo/products/pure-balance-cleanser.webp" alt="" width="900" height="900" loading="lazy"></span>
+              <span class="story__product-text"><span class="story__product-label">Meera uses</span><span class="story__product-name">Pure Balance Cleanser</span><span class="story__product-price">₹1,290</span></span>
+            </a>
           </div>
-        </li>
-        <li class="story is-active" id="Story-4" aria-roledescription="slide" aria-label="4 of 7" data-story>
           <div class="story__panel">
-            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
-            <blockquote class="story__quote"><p>&ldquo;The first glow serum that <mark>doesn’t look grey</mark> on my skin. Three drops at night and I wake up looking rested.&rdquo;</p></blockquote>
+            <p class="story__stars" role="img" aria-label="Rated 4.5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 0;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 1;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 2;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 3;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 4;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="url(#StoryHalfStar)"/></svg></p>
+            <blockquote class="story__quote"><p data-words>I react to almost everything. This one is <mark>gentle enough for every morning</mark> and my face feels clean, never stripped.</p></blockquote>
             <footer class="story__by">
-              <p class="story__name">Riya S. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-              <p class="story__detail">Deep skin tone, combination</p>
+              <span class="story__avatar" aria-hidden="true">MK</span>
+              <span class="story__who"><span class="story__name">Meera K. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="story__detail">Reactive skin · Using it 6 weeks</span></span>
             </footer>
-            <a class="story__cta" href="/products/radiant-renewal-serum"><span class="story__cta-label">Shop the serum</span><span class="story__cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <span class="story__progress" aria-hidden="true" data-progress></span>
+            <a class="story__cta" href="/products/pure-balance-cleanser">Shop the cleanser<span class="visually-hidden">: Pure Balance Cleanser, ₹1,290</span></a>
           </div>
+        </article>
+        <!-- block: story -->
+        <article class="story is-active" id="Story-4" role="group" aria-roledescription="slide" aria-label="4 of 7" data-story>
           <div class="story__media">
             <img src="../demo/hero-serums-peach.jpg" alt="" width="3200" height="1829" loading="lazy" style="--focal: 50% 50%;">
-            <span class="story__label" aria-hidden="true">Radiant Renewal Serum</span>
-            <button class="story__open" type="button" data-go="3" aria-label="Show story 4 of 7: Riya S. on Radiant Renewal Serum" tabindex="-1"></button>
+            <a class="story__product" href="/products/radiant-renewal-serum" style="--tone: #f7e3d2;">
+              <span class="story__product-img"><img src="../demo/products/radiant-renewal-serum.webp" alt="" width="900" height="900" loading="lazy"></span>
+              <span class="story__product-text"><span class="story__product-label">Riya uses</span><span class="story__product-name">Radiant Renewal Serum</span><span class="story__product-price">₹2,450</span></span>
+            </a>
           </div>
-        </li>
-        <li class="story" id="Story-5" aria-roledescription="slide" aria-label="5 of 7" data-story>
-          <div class="story__panel" inert>
-            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
-            <blockquote class="story__quote"><p>&ldquo;Soft, shiny and no build-up, even with our hard water. My hair <mark>hasn’t felt this light</mark> in years.&rdquo;</p></blockquote>
+          <div class="story__panel">
+            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 0;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 1;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 2;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 3;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 4;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
+            <blockquote class="story__quote"><p data-words>The first glow serum that <mark>doesn’t look grey</mark> on my skin. Three drops at night and I wake up looking rested.</p></blockquote>
             <footer class="story__by">
-              <p class="story__name">Nisha P. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-              <p class="story__detail">Wavy hair, hard water</p>
+              <span class="story__avatar" aria-hidden="true">RS</span>
+              <span class="story__who"><span class="story__name">Riya S. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="story__detail">Deep skin tone, combination · Using it 3 weeks</span></span>
             </footer>
-            <a class="story__cta" href="/products/nourishing-shampoo"><span class="story__cta-label">Shop the shampoo</span><span class="story__cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <span class="story__progress" aria-hidden="true" data-progress></span>
+            <a class="story__cta" href="/products/radiant-renewal-serum">Shop the serum<span class="visually-hidden">: Radiant Renewal Serum, ₹2,450</span></a>
           </div>
+        </article>
+        <!-- block: story -->
+        <article class="story" id="Story-5" role="group" aria-roledescription="slide" aria-label="5 of 7" data-story inert>
           <div class="story__media">
             <img src="../demo/category-haircare.jpg" alt="" width="1333" height="2000" loading="lazy" style="--focal: 45% 35%;">
-            <span class="story__label" aria-hidden="true">Nourishing Shampoo</span>
-            <button class="story__open" type="button" data-go="4" aria-label="Show story 5 of 7: Nisha P. on Nourishing Shampoo"></button>
+            <a class="story__product" href="/products/nourishing-shampoo" style="--tone: #f6e0dc;">
+              <span class="story__product-img"><img src="../demo/products/nourishing-shampoo.webp" alt="" width="900" height="900" loading="lazy"></span>
+              <span class="story__product-text"><span class="story__product-label">Nisha uses</span><span class="story__product-name">Nourishing Shampoo</span><span class="story__product-price">₹990</span></span>
+            </a>
           </div>
-        </li>
-        <li class="story" id="Story-6" aria-roledescription="slide" aria-label="6 of 7" data-story>
-          <div class="story__panel" inert>
-            <p class="story__stars" role="img" aria-label="Rated 4.5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="url(#StoryHalfStar)"/></svg></p>
-            <blockquote class="story__quote"><p>&ldquo;It sinks in before I’ve buttoned my shirt. <mark>No sticky sleeves</mark>, and my elbows have finally stopped flaking.&rdquo;</p></blockquote>
+          <div class="story__panel">
+            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 0;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 1;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 2;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 3;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 4;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
+            <blockquote class="story__quote"><p data-words>Soft, shiny and no build-up, even with our hard water. My hair <mark>hasn’t felt this light</mark> in years.</p></blockquote>
             <footer class="story__by">
-              <p class="story__name">Kavya M. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-              <p class="story__detail">Very dry skin</p>
+              <span class="story__avatar" aria-hidden="true">NP</span>
+              <span class="story__who"><span class="story__name">Nisha P. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="story__detail">Wavy hair, hard water · Using it 2 months</span></span>
             </footer>
-            <a class="story__cta" href="/collections/body-lotion"><span class="story__cta-label">Shop body care</span><span class="story__cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <span class="story__progress" aria-hidden="true" data-progress></span>
+            <a class="story__cta" href="/products/nourishing-shampoo">Shop the shampoo<span class="visually-hidden">: Nourishing Shampoo, ₹990</span></a>
           </div>
+        </article>
+        <!-- block: story -->
+        <article class="story" id="Story-6" role="group" aria-roledescription="slide" aria-label="6 of 7" data-story inert>
           <div class="story__media">
             <img src="../demo/category-body-care.webp" alt="" width="2000" height="1605" loading="lazy" style="--focal: 58% 50%;">
-            <span class="story__label" aria-hidden="true">Body care</span>
-            <button class="story__open" type="button" data-go="5" aria-label="Show story 6 of 7: Kavya M. on Body care"></button>
+            <a class="story__product" href="/products/velvet-body-lotion" style="--tone: #f5e4dc;">
+              <span class="story__product-img"><img src="../demo/products/velvet-body-lotion.webp" alt="" width="900" height="900" loading="lazy"></span>
+              <span class="story__product-text"><span class="story__product-label">Kavya uses</span><span class="story__product-name">Velvet Body Lotion</span><span class="story__product-price">₹1,190</span></span>
+            </a>
           </div>
-        </li>
-        <li class="story" id="Story-7" aria-roledescription="slide" aria-label="7 of 7" data-story>
-          <div class="story__panel" inert>
-            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
-            <blockquote class="story__quote"><p>&ldquo;I gifted the ritual set to my sister. Now we <mark>both order the refills</mark> and swap notes every Sunday.&rdquo;</p></blockquote>
+          <div class="story__panel">
+            <p class="story__stars" role="img" aria-label="Rated 4.5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 0;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 1;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 2;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 3;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 4;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z" fill="url(#StoryHalfStar)"/></svg></p>
+            <blockquote class="story__quote"><p data-words>It sinks in before I’ve buttoned my shirt. <mark>No sticky sleeves</mark>, and my elbows have finally stopped flaking.</p></blockquote>
             <footer class="story__by">
-              <p class="story__name">Tara D. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-              <p class="story__detail">Gifted, then reordered</p>
+              <span class="story__avatar" aria-hidden="true">KM</span>
+              <span class="story__who"><span class="story__name">Kavya M. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="story__detail">Very dry skin · Using it 1 month</span></span>
             </footer>
-            <a class="story__cta" href="/collections/beauty-sets"><span class="story__cta-label">Shop the sets</span><span class="story__cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <span class="story__progress" aria-hidden="true" data-progress></span>
+            <a class="story__cta" href="/products/velvet-body-lotion">Shop the lotion<span class="visually-hidden">: Velvet Body Lotion, ₹1,190</span></a>
           </div>
+        </article>
+        <!-- block: story -->
+        <article class="story" id="Story-7" role="group" aria-roledescription="slide" aria-label="7 of 7" data-story inert>
           <div class="story__media">
-            <img src="../demo/category-beauty-sets.jpg" alt="" width="2000" height="1333" loading="lazy" style="--focal: 50% 50%;">
-            <span class="story__label" aria-hidden="true">The ritual set</span>
-            <button class="story__open" type="button" data-go="6" aria-label="Show story 7 of 7: Tara D. on The ritual set"></button>
+            <img src="../demo/products/bloom-eau-de-parfum-hover.webp" alt="" width="900" height="900" loading="lazy" style="--focal: 50% 50%;">
+            <a class="story__product" href="/products/bloom-eau-de-parfum" style="--tone: #f7dfd8;">
+              <span class="story__product-img"><img src="../demo/products/bloom-eau-de-parfum.webp" alt="" width="900" height="900" loading="lazy"></span>
+              <span class="story__product-text"><span class="story__product-label">Tara uses</span><span class="story__product-name">Bloom Eau de Parfum</span><span class="story__product-price">₹3,450</span></span>
+            </a>
           </div>
-        </li>
-    </ul>
-  </div>
-
-  <div class="stories__foot page-width">
-    <div class="stories__controls">
-      <button class="stories__btn" type="button" data-prev aria-label="Previous story" aria-controls="CustomerStories"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="stories__btn stories__btn--play" type="button" data-toggle aria-label="Pause stories">
-        <svg class="stories__icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <svg class="stories__icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.6 8 5 3.2Z" fill="currentColor"/></svg>
-      </button>
-      <p class="stories__counter" aria-hidden="true"><span data-current>04</span><span class="stories__counter-sep"> / </span><span>07</span></p>
-      <button class="stories__btn" type="button" data-next aria-label="Next story" aria-controls="CustomerStories"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="story__panel">
+            <p class="story__stars" role="img" aria-label="Rated 5 out of 5"><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 0;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 1;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 2;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 3;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg><svg class="story__star" viewBox="0 0 20 20" focusable="false" style="--s: 4;"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg></p>
+            <blockquote class="story__quote"><p data-words>I gifted Bloom to my sister. Now we <mark>both wear it every day</mark> and swap notes every Sunday.</p></blockquote>
+            <footer class="story__by">
+              <span class="story__avatar" aria-hidden="true">TD</span>
+              <span class="story__who"><span class="story__name">Tara D. <svg class="story__verified" role="img" aria-label="Verified buyer" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.1 1.6 2.6-.2.8 2.5 2.2 1.4-.8 2.5.8 2.5-2.2 1.4-.8 2.5-2.6-.2L10 18.5l-2.1-1.6-2.6.2-.8-2.5-2.2-1.4.8-2.5-.8-2.5 2.2-1.4.8-2.5 2.6.2L10 1.5Z"/><path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="story__detail">Gifted, then reordered · Using it 3 months</span></span>
+            </footer>
+            <a class="story__cta" href="/products/bloom-eau-de-parfum">Shop the parfum<span class="visually-hidden">: Bloom Eau de Parfum, ₹3,450</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="stories__controls">
+        <button class="stories__btn" type="button" data-prev aria-label="Previous story"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="stories__counter" aria-hidden="true"><span data-current>04</span><span class="stories__counter-line"><span class="stories__progress" data-progress></span></span><span>07</span></p>
+        <button class="stories__btn" type="button" data-next aria-label="Next story"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="stories__btn stories__btn--play" type="button" data-toggle aria-label="Pause stories" hidden>
+          <svg class="stories__icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="stories__icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.6 8 5 3.2Z" fill="currentColor"/></svg>
+        </button>
+      </div>
     </div>
-    <a class="stories__pill" href="/pages/routines"><span class="stories__pill-dot" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Find your routine</a>
+
     <p class="visually-hidden" role="status" data-status></p>
   </div>
+
 </customer-stories>
