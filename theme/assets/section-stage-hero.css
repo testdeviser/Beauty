@@ -1224,3 +1224,13 @@
   height: 82%;
   transform-origin: 50% 100%;
 }
+
+/* ---------- Rail ring smoothing (8 Dec 2026, by request) ----------
+   The autoplay ring was masked with hard 1.5px stops, so its edge was aliased (jagged) once the dot scaled up.
+   Soft 0.75px feathers on both edges and on the leading end of the arc give a clean, even line. */
+.stage-hero:not([data-rail=thumbnails]) .stage-hero__swatch::before {
+  background: conic-gradient(var(--color-foreground) var(--ring), transparent calc(var(--ring) + 0.6%));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.25px), #000 calc(100% - 1.5px), #000 calc(100% - 0.75px), transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.25px), #000 calc(100% - 1.5px), #000 calc(100% - 0.75px), transparent 100%);
+  will-change: transform;
+}

@@ -19,14 +19,13 @@
     show_rating        (checkbox, default true): stars + review count from product.metafields.reviews.rating and
                        reviews.rating_count (standard metafields any review app fills; hidden when empty)
     show_filters       (checkbox, default true): one chip per category, with counts. Since 7 Dec 2026 the chips are the
-                       store's 6 main categories (Skincare, Makeup, Haircare, Body Care, Fragrance, Beauty Sets), 6
+                       store's 5 main categories (Skincare, Makeup, Haircare, Body Care, Fragrance; Beauty Sets removed 8 Dec 2026, no photos yet), 6
                        products each, and there is no "All" chip: the first category is pressed on load and the other
                        cards carry `hidden`. Liquid: a `category` block (collection picker + label) per chip, the first
                        block's products rendered visible. Only shown when there are 2+ blocks.
-    DEMO CONTENT: the 36 product names come from the client's list; notes, prices, ratings, review counts and
-                       badges are placeholders. Only 6 cards have real photos (Radiant Renewal Serum, Velvet Matte
-                       Lipstick, Nourishing Shampoo, Velvet Body Lotion, Bloom EDP, Daily Glow Essentials); the other 30
-                       use the theme's SVG placeholder illustrations (alt says "placeholder illustration").
+    DEMO CONTENT: the 30 product names and photos are the client's (8 Dec 2026: demo/products/<handle>.webp cut-out +
+                       <handle>-hover.webp lifestyle photo that fades in on hover, = show_secondary_image); notes, prices,
+                       ratings, review counts and badges are still placeholders.
     show_wishlist      (checkbox, default true): heart toggle. Theme-only: saved in localStorage
                        (key "fair:wishlist"), no account needed. A wishlist app can replace it.
     quick_add          (checkbox, default true)
@@ -63,7 +62,6 @@
         <button type="button" class="featured-collection__chip" data-filter="haircare" aria-pressed="false">Haircare</button>
         <button type="button" class="featured-collection__chip" data-filter="body-care" aria-pressed="false">Body Care</button>
         <button type="button" class="featured-collection__chip" data-filter="fragrance" aria-pressed="false">Fragrance</button>
-        <button type="button" class="featured-collection__chip" data-filter="beauty-sets" aria-pressed="false">Beauty Sets</button>
         <p class="visually-hidden" role="status" data-filter-status></p>
       </div>
     </div>
@@ -83,7 +81,8 @@
       </li>
       <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #f7e3d2;">
         <div class="product-card__media">
-          <img src="../demo/product-serum-fair.png" alt="FAIR Radiant Renewal Serum, a peach frosted glass dropper bottle with a rose-gold collar, beside an orange slice" width="571" height="1024" loading="lazy" style="--img-shift: -17.9%;">
+          <img class="product-card__img" src="../demo/products/radiant-renewal-serum.webp" alt="FAIR Radiant Renewal Serum" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/radiant-renewal-serum-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge">New</span>
           <button type="button" class="product-card__wish" data-wishlist="radiant-renewal-serum" aria-pressed="false" aria-label="Save Radiant Renewal Serum to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -101,7 +100,8 @@
       </li>
       <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #efe4d6;">
         <div class="product-card__media">
-          <img src="../demo/product-moisturizer-fair.webp" alt="FAIR Daily Glow Moisturizer, a pink glass jar with a rose-gold lid" width="780" height="744" data-shape="jar" loading="lazy">
+          <img class="product-card__img" src="../demo/products/daily-glow-moisturizer.webp" alt="FAIR Daily Glow Moisturizer" width="900" height="900" loading="lazy" style="--img-shift: -9%;">
+          <img class="product-card__img-hover" src="../demo/products/daily-glow-moisturizer-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="daily-glow-moisturizer" aria-pressed="false" aria-label="Save Daily Glow Moisturizer to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -118,7 +118,8 @@
       </li>
       <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #f5e6e1;">
         <div class="product-card__media">
-          <img src="../demo/product-cleanser-fair.webp" alt="FAIR Pure Balance Cleanser, a blush pink tube with a rose-gold cap" width="632" height="1436" loading="lazy">
+          <img class="product-card__img" src="../demo/products/pure-balance-cleanser.webp" alt="FAIR Pure Balance Cleanser" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/pure-balance-cleanser-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="pure-balance-cleanser" aria-pressed="false" aria-label="Save Pure Balance Cleanser to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -135,7 +136,8 @@
       </li>
       <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #f8e2cf;">
         <div class="product-card__media">
-          <img src="../demo/product-serum-peach.svg" alt="FAIR Vitamin C Serum (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/vitamin-c-serum.webp" alt="FAIR Vitamin C Serum" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/vitamin-c-serum-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge product-card__badge--sale">Save 12%</span>
           <button type="button" class="product-card__wish" data-wishlist="vitamin-c-serum" aria-pressed="false" aria-label="Save Vitamin C Serum to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -156,7 +158,8 @@
       </li>
       <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #f4dfdc;">
         <div class="product-card__media">
-          <img src="../demo/product-serum-rose.svg" alt="FAIR Hydrating Face Mist (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/hydrating-face-mist.webp" alt="FAIR Hydrating Face Mist" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/hydrating-face-mist-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="hydrating-face-mist" aria-pressed="false" aria-label="Save Hydrating Face Mist to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -173,7 +176,8 @@
       </li>
       <li class="product-card" data-reveal data-category="skincare" style="--card-tone: #f7e5d6;">
         <div class="product-card__media">
-          <img src="../demo/product-spf-fair.webp" alt="FAIR Daily Defence SPF 50+ PA++++, a peach tube with a rose-gold cap" width="532" height="1234" loading="lazy">
+          <img class="product-card__img" src="../demo/products/daily-defence-spf.webp" alt="FAIR Daily Defence SPF" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/daily-defence-spf-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="daily-defence-spf" aria-pressed="false" aria-label="Save Daily Defence SPF to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -201,7 +205,8 @@
       </li>
       <li class="product-card" data-reveal data-category="makeup" style="--card-tone: #f3dcdc;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-lipstick-fair.webp" alt="FAIR Velvet Matte Lipstick in a rose-pink and rose-gold case, with its cap and a swatch of the shade" width="614" height="1024" loading="lazy" style="--img-shift: -27.1%;">
+          <img class="product-card__img" src="../demo/products/velvet-matte-lipstick.webp" alt="FAIR Velvet Matte Lipstick" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/velvet-matte-lipstick-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge product-card__badge--sale">Save 14%</span>
           <button type="button" class="product-card__wish" data-wishlist="velvet-matte-lipstick" aria-pressed="false" aria-label="Save Velvet Matte Lipstick to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -222,7 +227,8 @@
       </li>
       <li class="product-card" data-reveal data-category="makeup" style="--card-tone: #f5dcd9;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-serum-rose.svg" alt="FAIR Velvet Touch Lip Oil (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/velvet-touch-lip-oil.webp" alt="FAIR Velvet Touch Lip Oil" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/velvet-touch-lip-oil-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge">New</span>
           <button type="button" class="product-card__wish" data-wishlist="velvet-touch-lip-oil" aria-pressed="false" aria-label="Save Velvet Touch Lip Oil to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -240,7 +246,8 @@
       </li>
       <li class="product-card" data-reveal data-category="makeup" style="--card-tone: #efe0d2;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-serum-nude.svg" alt="FAIR Skin Glow Foundation (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/skin-glow-foundation.webp" alt="FAIR Skin Glow Foundation" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/skin-glow-foundation-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="skin-glow-foundation" aria-pressed="false" aria-label="Save Skin Glow Foundation to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -257,7 +264,8 @@
       </li>
       <li class="product-card" data-reveal data-category="makeup" style="--card-tone: #f6dcd6;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-cream-jar.svg" alt="FAIR Soft Glow Blush (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/soft-glow-blush.webp" alt="FAIR Soft Glow Blush" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/soft-glow-blush-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="soft-glow-blush" aria-pressed="false" aria-label="Save Soft Glow Blush to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -274,7 +282,8 @@
       </li>
       <li class="product-card" data-reveal data-category="makeup" style="--card-tone: #ece2dc;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-lip-stick.svg" alt="FAIR Volume Lash Mascara (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/volume-lash-mascara.webp" alt="FAIR Volume Lash Mascara" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/volume-lash-mascara-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="volume-lash-mascara" aria-pressed="false" aria-label="Save Volume Lash Mascara to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -291,7 +300,8 @@
       </li>
       <li class="product-card" data-reveal data-category="makeup" style="--card-tone: #f1e1d4;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-cream-jar.svg" alt="FAIR Nude Eyeshadow Palette (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/nude-eyeshadow-palette.webp" alt="FAIR Nude Eyeshadow Palette" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/nude-eyeshadow-palette-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge product-card__badge--sale">Save 15%</span>
           <button type="button" class="product-card__wish" data-wishlist="nude-eyeshadow-palette" aria-pressed="false" aria-label="Save Nude Eyeshadow Palette to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -323,7 +333,8 @@
       </li>
       <li class="product-card" data-reveal data-category="haircare" style="--card-tone: #f6e0dc;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-shampoo-fair.png" alt="FAIR Nourishing Shampoo, a blush pink pump bottle with a rose-gold pump, beside argan nuts" width="559" height="1024" loading="lazy">
+          <img class="product-card__img" src="../demo/products/nourishing-shampoo.webp" alt="FAIR Nourishing Shampoo" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/nourishing-shampoo-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="nourishing-shampoo" aria-pressed="false" aria-label="Save Nourishing Shampoo to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -340,7 +351,8 @@
       </li>
       <li class="product-card" data-reveal data-category="haircare" style="--card-tone: #f3e2da;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-shampoo-pump.svg" alt="FAIR Repair Conditioner (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/repair-conditioner.webp" alt="FAIR Repair Conditioner" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/repair-conditioner-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="repair-conditioner" aria-pressed="false" aria-label="Save Repair Conditioner to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -357,7 +369,8 @@
       </li>
       <li class="product-card" data-reveal data-category="haircare" style="--card-tone: #efe4d6;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-serum-nude.svg" alt="FAIR Botanical Hair Serum (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/botanical-hair-serum.webp" alt="FAIR Botanical Hair Serum" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/botanical-hair-serum-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge">New</span>
           <button type="button" class="product-card__wish" data-wishlist="botanical-hair-serum" aria-pressed="false" aria-label="Save Botanical Hair Serum to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -375,7 +388,8 @@
       </li>
       <li class="product-card" data-reveal data-category="haircare" style="--card-tone: #f5e4d8;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-cream-jar.svg" alt="FAIR Deep Repair Hair Mask (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/deep-repair-hair-mask.webp" alt="FAIR Deep Repair Hair Mask" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/deep-repair-hair-mask-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge product-card__badge--sale">Save 13%</span>
           <button type="button" class="product-card__wish" data-wishlist="deep-repair-hair-mask" aria-pressed="false" aria-label="Save Deep Repair Hair Mask to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -396,7 +410,8 @@
       </li>
       <li class="product-card" data-reveal data-category="haircare" style="--card-tone: #f7e3d2;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-serum-peach.svg" alt="FAIR Hydrating Hair Oil (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/hydrating-hair-oil.webp" alt="FAIR Hydrating Hair Oil" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/hydrating-hair-oil-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="hydrating-hair-oil" aria-pressed="false" aria-label="Save Hydrating Hair Oil to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -413,7 +428,8 @@
       </li>
       <li class="product-card" data-reveal data-category="haircare" style="--card-tone: #f4e4df;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-cleanser-tube.svg" alt="FAIR Leave-In Conditioner (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/leave-in-conditioner.webp" alt="FAIR Leave-In Conditioner" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/leave-in-conditioner-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="leave-in-conditioner" aria-pressed="false" aria-label="Save Leave-In Conditioner to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -441,7 +457,8 @@
       </li>
       <li class="product-card" data-reveal data-category="body-care" style="--card-tone: #f5e4dc;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-body-lotion.webp" alt="FAIR Velvet Body Lotion pump bottle beside a bowl of cream, shea nuts and a vitamin E capsule" width="708" height="1024" loading="lazy">
+          <img class="product-card__img" src="../demo/products/velvet-body-lotion.webp" alt="FAIR Velvet Body Lotion" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/velvet-body-lotion-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="velvet-body-lotion" aria-pressed="false" aria-label="Save Velvet Body Lotion to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -458,7 +475,8 @@
       </li>
       <li class="product-card" data-reveal data-category="body-care" style="--card-tone: #f7e2d0;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-serum-peach.svg" alt="FAIR Nourishing Body Oil (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/nourishing-body-oil.webp" alt="FAIR Nourishing Body Oil" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/nourishing-body-oil-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge">New</span>
           <button type="button" class="product-card__wish" data-wishlist="nourishing-body-oil" aria-pressed="false" aria-label="Save Nourishing Body Oil to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -476,7 +494,8 @@
       </li>
       <li class="product-card" data-reveal data-category="body-care" style="--card-tone: #f3e2da;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-shampoo-pump.svg" alt="FAIR Botanical Body Wash (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/botanical-body-wash.webp" alt="FAIR Botanical Body Wash" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/botanical-body-wash-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="botanical-body-wash" aria-pressed="false" aria-label="Save Botanical Body Wash to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -493,7 +512,8 @@
       </li>
       <li class="product-card" data-reveal data-category="body-care" style="--card-tone: #f2e3d7;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-cream-jar.svg" alt="FAIR Gentle Body Scrub (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/gentle-body-scrub.webp" alt="FAIR Gentle Body Scrub" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/gentle-body-scrub-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge product-card__badge--sale">Save 17%</span>
           <button type="button" class="product-card__wish" data-wishlist="gentle-body-scrub" aria-pressed="false" aria-label="Save Gentle Body Scrub to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -514,7 +534,8 @@
       </li>
       <li class="product-card" data-reveal data-category="body-care" style="--card-tone: #f5e6e1;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-cleanser-tube.svg" alt="FAIR Silk Touch Hand Cream (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/silk-touch-hand-cream.webp" alt="FAIR Silk Touch Hand Cream" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/silk-touch-hand-cream-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="silk-touch-hand-cream" aria-pressed="false" aria-label="Save Silk Touch Hand Cream to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -531,7 +552,8 @@
       </li>
       <li class="product-card" data-reveal data-category="body-care" style="--card-tone: #efe4d6;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-cream-jar.svg" alt="FAIR Hydrating Body Butter (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/hydrating-body-butter.webp" alt="FAIR Hydrating Body Butter" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/hydrating-body-butter-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="hydrating-body-butter" aria-pressed="false" aria-label="Save Hydrating Body Butter to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -559,7 +581,8 @@
       </li>
       <li class="product-card" data-reveal data-category="fragrance" style="--card-tone: #f7dfd8;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-perfume-bloom.webp" alt="FAIR Bloom Eau de Parfum, a square pink glass bottle with a faceted cap and a satin pink bow" width="760" height="948" loading="lazy">
+          <img class="product-card__img" src="../demo/products/bloom-eau-de-parfum.webp" alt="FAIR Bloom Eau de Parfum" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/bloom-eau-de-parfum-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge">New</span>
           <button type="button" class="product-card__wish" data-wishlist="bloom-eau-de-parfum" aria-pressed="false" aria-label="Save Bloom Eau de Parfum to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -577,7 +600,8 @@
       </li>
       <li class="product-card" data-reveal data-category="fragrance" style="--card-tone: #f1e4dc;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-perfume.svg" alt="FAIR Pure Essence (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/pure-essence.webp" alt="FAIR Pure Essence" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/pure-essence-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="pure-essence" aria-pressed="false" aria-label="Save Pure Essence to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -594,7 +618,8 @@
       </li>
       <li class="product-card" data-reveal data-category="fragrance" style="--card-tone: #f5e1cf;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-perfume.svg" alt="FAIR Soft Amber (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/soft-amber.webp" alt="FAIR Soft Amber" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/soft-amber-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="soft-amber" aria-pressed="false" aria-label="Save Soft Amber to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -611,7 +636,8 @@
       </li>
       <li class="product-card" data-reveal data-category="fragrance" style="--card-tone: #f5dad8;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-perfume.svg" alt="FAIR Rose Veil (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/rose-veil.webp" alt="FAIR Rose Veil" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/rose-veil-hover.webp" alt="" width="900" height="900" loading="lazy">
           <span class="product-card__badge product-card__badge--sale">Save 11%</span>
           <button type="button" class="product-card__wish" data-wishlist="rose-veil" aria-pressed="false" aria-label="Save Rose Veil to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
@@ -632,7 +658,8 @@
       </li>
       <li class="product-card" data-reveal data-category="fragrance" style="--card-tone: #f8e4cc;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-perfume.svg" alt="FAIR Golden Hour (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/golden-hour.webp" alt="FAIR Golden Hour" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/golden-hour-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="golden-hour" aria-pressed="false" aria-label="Save Golden Hour to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -649,7 +676,8 @@
       </li>
       <li class="product-card" data-reveal data-category="fragrance" style="--card-tone: #eadcd6;" hidden>
         <div class="product-card__media">
-          <img src="../demo/product-perfume.svg" alt="FAIR Midnight Muse (placeholder illustration)" width="400" height="800" loading="lazy">
+          <img class="product-card__img" src="../demo/products/midnight-muse.webp" alt="FAIR Midnight Muse" width="900" height="900" loading="lazy">
+          <img class="product-card__img-hover" src="../demo/products/midnight-muse-hover.webp" alt="" width="900" height="900" loading="lazy">
           <button type="button" class="product-card__wish" data-wishlist="midnight-muse" aria-pressed="false" aria-label="Save Midnight Muse to your wishlist">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
           </button>
@@ -661,140 +689,6 @@
           <div class="product-card__buy">
             <p class="product-card__price"><span class="visually-hidden">Regular price</span>₹3,650</p>
             <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Midnight Muse"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Add</span></button>
-          </div>
-        </div>
-      </li>
-      <!-- Beauty Sets -->
-      <li class="featured-collection__spotlight" data-category="beauty-sets" hidden>
-        <a class="spotlight" href="/collections/beauty-sets">
-          <img class="spotlight__img" src="../demo/category-beauty-sets.jpg" alt="" width="2000" height="1333" loading="lazy" style="--focal: 45% 55%;">
-          <span class="spotlight__shade" aria-hidden="true"></span>
-          <span class="spotlight__eyebrow">6 bestsellers</span>
-          <span class="spotlight__title">Beauty Sets</span>
-          <span class="spotlight__text">Gift-ready edits, and the easiest way to start.</span>
-          <span class="spotlight__cta">Shop Beauty Sets<span class="spotlight__cta-icon" aria-hidden="true"><svg focusable="false" viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
-      </li>
-      <li class="product-card" data-reveal data-category="beauty-sets" style="--card-tone: #f6e1d8;" hidden>
-        <div class="product-card__media">
-          <img src="../demo/product-glow-set.webp" alt="FAIR Daily Glow Essentials gift box with Gentle Cleanser, Radiant Renewal Serum, Daily Glow Moisturizer and Daily Defence SPF 50+, tied with a pink ribbon" width="1254" height="1254" loading="lazy">
-          <span class="product-card__badge product-card__badge--sale">Save 16%</span>
-          <button type="button" class="product-card__wish" data-wishlist="daily-glow-essentials" aria-pressed="false" aria-label="Save Daily Glow Essentials to your wishlist">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
-          </button>
-        </div>
-        <div class="product-card__info">
-          <p class="product-card__note">4-step gift set</p>
-          <h3 class="product-card__title"><a href="/products/daily-glow-essentials">Daily Glow Essentials</a></h3>
-          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.9;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.9 out of 5 from 412 reviews</span><span aria-hidden="true">4.9 <span class="product-card__reviews">(412)</span></span></p>
-          <div class="product-card__buy">
-            <p class="product-card__price">
-            <span class="visually-hidden">Sale price</span><span class="product-card__sale">₹6,990</span>
-            <span class="visually-hidden">Regular price</span><s class="product-card__compare">₹8,280</s>
-          </p>
-            <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Daily Glow Essentials"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Add</span></button>
-          </div>
-        </div>
-      </li>
-      <li class="product-card" data-reveal data-category="beauty-sets" style="--card-tone: #efe4d6;" hidden>
-        <div class="product-card__media">
-          <img src="../demo/product-serum-nude.svg" alt="FAIR Complete Skincare Ritual (placeholder illustration)" width="400" height="800" loading="lazy">
-          <span class="product-card__badge product-card__badge--sale">Save 17%</span>
-          <button type="button" class="product-card__wish" data-wishlist="complete-skincare-ritual" aria-pressed="false" aria-label="Save Complete Skincare Ritual to your wishlist">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
-          </button>
-        </div>
-        <div class="product-card__info">
-          <p class="product-card__note">6 products, AM + PM</p>
-          <h3 class="product-card__title"><a href="/products/complete-skincare-ritual">Complete Skincare Ritual</a></h3>
-          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.8;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.8 out of 5 from 268 reviews</span><span aria-hidden="true">4.8 <span class="product-card__reviews">(268)</span></span></p>
-          <div class="product-card__buy">
-            <p class="product-card__price">
-            <span class="visually-hidden">Sale price</span><span class="product-card__sale">₹8,990</span>
-            <span class="visually-hidden">Regular price</span><s class="product-card__compare">₹10,870</s>
-          </p>
-            <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Complete Skincare Ritual"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Add</span></button>
-          </div>
-        </div>
-      </li>
-      <li class="product-card" data-reveal data-category="beauty-sets" style="--card-tone: #f3dcdc;" hidden>
-        <div class="product-card__media">
-          <img src="../demo/product-lip-stick.svg" alt="FAIR Everyday Makeup Set (placeholder illustration)" width="400" height="800" loading="lazy">
-          <span class="product-card__badge product-card__badge--sale">Save 15%</span>
-          <button type="button" class="product-card__wish" data-wishlist="everyday-makeup-set" aria-pressed="false" aria-label="Save Everyday Makeup Set to your wishlist">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
-          </button>
-        </div>
-        <div class="product-card__info">
-          <p class="product-card__note">Lips, cheeks and lashes</p>
-          <h3 class="product-card__title"><a href="/products/everyday-makeup-set">Everyday Makeup Set</a></h3>
-          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.7;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.7 out of 5 from 193 reviews</span><span aria-hidden="true">4.7 <span class="product-card__reviews">(193)</span></span></p>
-          <div class="product-card__buy">
-            <p class="product-card__price">
-            <span class="visually-hidden">Sale price</span><span class="product-card__sale">₹2,990</span>
-            <span class="visually-hidden">Regular price</span><s class="product-card__compare">₹3,530</s>
-          </p>
-            <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Everyday Makeup Set"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Add</span></button>
-          </div>
-        </div>
-      </li>
-      <li class="product-card" data-reveal data-category="beauty-sets" style="--card-tone: #f6e0dc;" hidden>
-        <div class="product-card__media">
-          <img src="../demo/product-shampoo-pump.svg" alt="FAIR Hair Repair Collection (placeholder illustration)" width="400" height="800" loading="lazy">
-          <span class="product-card__badge product-card__badge--sale">Save 12%</span>
-          <button type="button" class="product-card__wish" data-wishlist="hair-repair-collection" aria-pressed="false" aria-label="Save Hair Repair Collection to your wishlist">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
-          </button>
-        </div>
-        <div class="product-card__info">
-          <p class="product-card__note">Shampoo, conditioner + mask</p>
-          <h3 class="product-card__title"><a href="/products/hair-repair-collection">Hair Repair Collection</a></h3>
-          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.7;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.7 out of 5 from 156 reviews</span><span aria-hidden="true">4.7 <span class="product-card__reviews">(156)</span></span></p>
-          <div class="product-card__buy">
-            <p class="product-card__price">
-            <span class="visually-hidden">Sale price</span><span class="product-card__sale">₹2,890</span>
-            <span class="visually-hidden">Regular price</span><s class="product-card__compare">₹3,270</s>
-          </p>
-            <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Hair Repair Collection"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Add</span></button>
-          </div>
-        </div>
-      </li>
-      <li class="product-card" data-reveal data-category="beauty-sets" style="--card-tone: #f7dfd8;" hidden>
-        <div class="product-card__media">
-          <img src="../demo/product-perfume.svg" alt="FAIR Fragrance Discovery Set (placeholder illustration)" width="400" height="800" loading="lazy">
-          <span class="product-card__badge">New</span>
-          <button type="button" class="product-card__wish" data-wishlist="fragrance-discovery-set" aria-pressed="false" aria-label="Save Fragrance Discovery Set to your wishlist">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
-          </button>
-        </div>
-        <div class="product-card__info">
-          <p class="product-card__note">6 x 2 ml minis</p>
-          <h3 class="product-card__title"><a href="/products/fragrance-discovery-set">Fragrance Discovery Set</a></h3>
-          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.8;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.8 out of 5 from 341 reviews</span><span aria-hidden="true">4.8 <span class="product-card__reviews">(341)</span></span></p>
-          <div class="product-card__buy">
-            <p class="product-card__price"><span class="visually-hidden">Regular price</span>₹1,490</p>
-            <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Fragrance Discovery Set"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Add</span></button>
-          </div>
-        </div>
-      </li>
-      <li class="product-card" data-reveal data-category="beauty-sets" style="--card-tone: #f5e4dc;" hidden>
-        <div class="product-card__media">
-          <img src="../demo/product-cream-jar.svg" alt="FAIR Ultimate Beauty Gift Box (placeholder illustration)" width="400" height="800" loading="lazy">
-          <span class="product-card__badge product-card__badge--sale">Save 21%</span>
-          <button type="button" class="product-card__wish" data-wishlist="ultimate-beauty-gift-box" aria-pressed="false" aria-label="Save Ultimate Beauty Gift Box to your wishlist">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
-          </button>
-        </div>
-        <div class="product-card__info">
-          <p class="product-card__note">10 full-size favourites</p>
-          <h3 class="product-card__title"><a href="/products/ultimate-beauty-gift-box">Ultimate Beauty Gift Box</a></h3>
-          <p class="product-card__rating"><span class="product-card__stars" style="--rating: 4.9;" aria-hidden="true"></span><span class="visually-hidden">Rated 4.9 out of 5 from 87 reviews</span><span aria-hidden="true">4.9 <span class="product-card__reviews">(87)</span></span></p>
-          <div class="product-card__buy">
-            <p class="product-card__price">
-            <span class="visually-hidden">Sale price</span><span class="product-card__sale">₹14,990</span>
-            <span class="visually-hidden">Regular price</span><s class="product-card__compare">₹18,950</s>
-          </p>
-            <button type="button" class="product-card__quick" data-quick-add aria-label="Add to bag: Ultimate Beauty Gift Box"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.7 8h-7.6l-.7-8Zm2.5 0V4.5a2 2 0 0 1 4 0v1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Add</span></button>
           </div>
         </div>
       </li>

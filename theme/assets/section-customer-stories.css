@@ -1,401 +1,392 @@
 /*
   Section: customer-stories
   -------------------------
-  White band with a soft dot field behind a centred head. Then a strip of square photo tiles: the active one
-  (.is-active) opens into a wide card, a white quote panel beside a taller photo. The track is centred on the
-  active card with pure CSS: left 50%, shifted back by (index x (tile + gap)) + half a card.
-  Below: prev / pause / counter / next, and a "Find your routine" pill.
-  Depends on tokens.css and base.css.
+  "Customer stories" spotlight (desktop, redesigned 8 Dec 2026). Head (standard title from base.css + rating card
+  with a star breakdown), spotlight stage (arch photo with a floating product card | big quote panel), customer
+  and controls whose counter line carries the autoplay progress. White background (picker row and review
+  marquee removed 8 Dec by request).
+  Buttons (.story__cta, .stories__pill) use the shared button system in base.css.
+  Motion: photo wipes up in the arch, product card rises, quote words fade up (--w index from the script), the
+  highlight paints in, stars pop, the gold quote mark swings; bars fill on reveal.
+  Reduced motion / animations off: none of these.
+  Depends on tokens.css, base.css and section-customer-stories.js. Below 990px the parts stack (not designed yet).
 */
 
 .stories {
-  --tile: 12.5rem;
-  --tile-h: 12.5rem;
-  --panel: 21rem;
-  --media: 16rem;
-  --card: calc(var(--panel) + var(--media));
-  --card-h: 21rem;
-  --gap: 1.5rem;
-  --card-space: 1rem;
-  --move: 0.85s;
   --ink: #2b1e1a;
+  --rose: #9c4a4f;
+  --blush: #f1d9d4;
+  --cream: #fbf7f3;
+  --gold: var(--color-line-accent, #b8875a);
+  --interval: 8s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  position: relative;
   display: block;
+  position: relative;
   overflow: hidden;
   padding-block: var(--section-spacing);
-  background-color: #ffffff;
+  background: #fff;
   color: var(--ink);
-  isolation: isolate;
-}
-
-/* Dot field: tiny dots that fade out from behind the heading */
-.stories::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 35%;
-  z-index: -1;
-  background-image: radial-gradient(circle, rgb(156 74 79 / 0.2) 1.1px, transparent 1.6px);
-  background-size: 14px 14px;
-  -webkit-mask-image: radial-gradient(ellipse 55% 70% at 50% 35%, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 75%);
-  mask-image: radial-gradient(ellipse 55% 70% at 50% 35%, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 75%);
-  pointer-events: none;
 }
 
 /* ---------- Head ---------- */
 .stories__head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.stories__titles {
+  display: grid;
+  gap: var(--space-4);
 }
 
 .stories__heading {
-  max-width: 18ch;
-  margin-top: var(--space-4);
-  font-size: var(--heading-2);
-  line-height: 1.05;
-}
-
-.stories__heading em {
-  font-style: italic;
-  color: var(--color-accent);
-}
-
-.stories__rating {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: var(--space-4);
-  color: var(--color-foreground-muted);
-  font-size: var(--text-sm);
-}
-
-.stories__rating strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.stories__rating .story__stars {
-  color: var(--ink);
-}
-
-/* ---------- Strip ---------- */
-.stories__viewport {
-  margin-top: var(--space-7, 3.5rem);
-  padding-block: 1.5rem 2rem; /* room for the card shadow */
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-
-.stories__track {
-  position: relative;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: var(--gap);
-  width: max-content;
-  min-height: var(--card-h);
+  max-width: 34rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  /* index tiles before the card, plus the card's own side margin, plus half the card */
-  translate: calc(-1 * (var(--index, 0) * (var(--tile) + var(--gap)) + var(--card-space) + var(--card) / 2)) 0;
-  transition: translate var(--move) var(--ease-emphasis);
 }
 
-.story {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: stretch;
-  width: var(--tile);
-  height: var(--tile-h);
-  transition:
-    width var(--move) var(--ease-emphasis),
-    height var(--move) var(--ease-emphasis),
-    margin var(--move) var(--ease-emphasis);
+.stories__intro {
+  margin: 0;
+  color: var(--color-foreground-muted);
 }
 
-/* The open card gets extra air on both sides so it stands apart from the tiles */
-.story.is-active {
-  width: var(--card);
-  height: var(--card-h);
-  margin-inline: var(--card-space);
+.stories__score {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 1.25rem 2.5rem -1.75rem rgb(43 30 26 / 0.3);
 }
 
-/* Quote panel: collapsed to nothing on a tile, opens to the left of the photo on the active card */
-.story__panel {
-  position: relative;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  width: 0;
-  overflow: hidden;
-  margin-right: 0;
-  padding: 0;
-  border-radius: 1.25rem 0 0 1.25rem;
-  background-color: #ffffff;
-  box-shadow: 0 1.5rem 3rem -1.5rem rgb(43 30 26 / 0.35), 0 0 0 1px rgb(43 30 26 / 0.06);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    width var(--move) var(--ease-emphasis),
-    opacity 0.35s var(--ease-standard),
-    visibility 0s linear var(--move);
-}
-
-.story.is-active .story__panel {
-  width: var(--panel);
-  margin-right: -1.25rem; /* the photo overlaps the panel's edge a little (only when open) */
-  padding: 1.75rem calc(1.75rem + 1.25rem) 1.5rem 1.75rem;
-  opacity: 1;
-  visibility: visible;
-  transition:
-    width var(--move) var(--ease-emphasis),
-    margin var(--move) var(--ease-emphasis),
-    padding var(--move) var(--ease-emphasis),
-    opacity 0.5s var(--ease-standard) 0.3s,
-    visibility 0s;
-}
-
-/* Panel content keeps its final width so text never reflows while the panel opens */
-.story__panel > * {
-  width: calc(var(--panel) - 4.75rem);
-}
-
-.story__quote {
-  margin: var(--space-4) 0 0;
-  font-size: var(--text-lg);
-  line-height: 1.45;
-}
-
-.story__quote mark {
-  padding-inline: 0.05em;
-  background-color: transparent;
-  background-image: linear-gradient(transparent 58%, rgb(156 74 79 / 0.24) 58%, rgb(156 74 79 / 0.24) 92%, transparent 92%);
-  background-repeat: no-repeat;
-  background-size: 0% 100%;
-  color: inherit;
-  transition: background-size 0.9s var(--ease-emphasis);
-}
-
-.story.is-active .story__quote mark {
-  background-size: 100% 100%;
-  transition-delay: 0.75s;
-}
-
-.story__by {
-  margin-top: var(--space-4);
-}
-
-.story__name {
+.stories__score-main {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-weight: 600;
-  line-height: 1.2;
+  gap: var(--space-4);
+  padding-right: var(--space-6);
+  border-right: 1px solid rgb(43 30 26 / 0.1);
 }
 
-.story__detail {
-  margin-top: 0.2rem;
-  color: var(--color-foreground-muted);
-  font-size: var(--text-sm);
+.stories__score-value {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: 3.5rem;
+  line-height: 1;
 }
 
-.story__verified {
-  width: 1rem;
-  height: 1rem;
-  fill: #6f8f66;
-}
-
-.story__stars {
+.stories__score-stars {
   display: flex;
   gap: 0.15rem;
+  margin: 0 0 var(--space-2);
+  color: var(--gold);
 }
 
-.story__star {
-  width: 0.95rem;
-  height: 0.95rem;
+.stories__score-star {
+  width: 1rem;
+  height: 1rem;
   fill: currentColor;
 }
 
-.story__star.is-empty {
-  fill: color-mix(in srgb, currentColor 22%, transparent);
+.stories__score-count {
+  margin: 0;
+  color: var(--color-foreground-muted);
+  font-size: var(--text-xs);
 }
 
-/* "Shop the serum" pill + round arrow, like a two-part button */
-.story__cta {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-end;
+.stories__bars {
+  display: grid;
   gap: 0.3rem;
-  width: auto !important;
-  margin-top: auto;
-  min-height: var(--tap-target);
-  color: var(--ink);
-  font-size: var(--text-sm);
-  text-decoration: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  color: var(--color-foreground-muted);
 }
 
-.story__cta-label,
-.story__cta-icon {
-  display: inline-grid;
-  place-items: center;
-  height: 2.25rem;
-  border-radius: 999px;
-  background-color: #f1d9d4;
-  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+.stories__bars li {
+  display: grid;
+  grid-template-columns: 0.6rem 0.7rem 8rem 2rem;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-.story__cta-label {
-  padding-inline: 1rem;
+.stories__bars svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: var(--gold);
 }
 
-.story__cta-icon {
-  width: 2.25rem;
-}
-
-.story__cta-icon svg {
-  width: 0.9rem;
-  height: 0.9rem;
-  transition: translate var(--duration-fast) var(--ease-standard);
-}
-
-.story__cta:hover .story__cta-label,
-.story__cta:hover .story__cta-icon {
-  background-color: var(--ink);
-  color: #ffffff;
-}
-
-.story__cta:hover .story__cta-icon svg {
-  translate: 0.15rem 0;
-}
-
-/* Autoplay progress: a hairline along the bottom of the open panel */
-.story__progress {
-  position: absolute;
-  left: 1.75rem;
-  bottom: 0.75rem;
-  width: calc(var(--panel) - 4.75rem);
-  height: 2px;
-  border-radius: 2px;
-  background-color: rgb(43 30 26 / 0.08);
+.stories__bar {
+  height: 0.3rem;
   overflow: hidden;
-  opacity: 0;
+  border-radius: 1rem;
+  background: rgb(43 30 26 / 0.08);
 }
 
-.story__progress::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-accent);
+.stories__bar > span {
+  display: block;
+  width: var(--p);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
   transform-origin: left;
+}
+
+.js-motion .stories__score:not(.is-revealed) .stories__bar > span {
   transform: scaleX(0);
 }
 
-.stories.is-autoplay .story.is-active .story__progress {
-  opacity: 1;
+.js-motion .stories__score .stories__bar > span {
+  transition: transform 1.1s var(--ease-out) calc(0.3s + var(--i) * 0.08s);
 }
 
-.stories.is-autoplay .story.is-active .story__progress::after {
-  animation: story-progress var(--interval, 7s) linear forwards;
-  animation-play-state: paused;
+.stories__bar-value {
+  text-align: end;
 }
 
-.stories.is-playing .story.is-active .story__progress::after {
-  animation-play-state: running;
+/* ---------- Stage ---------- */
+.stories__stage {
+  position: relative;
+  display: grid;
 }
 
-@keyframes story-progress {
-  to { transform: scaleX(1); }
+.stories__mark {
+  position: absolute;
+  top: -2.5rem;
+  left: 44%;
+  z-index: 0;
+  color: var(--gold);
+  font-family: var(--font-heading-family);
+  font-size: 18rem;
+  line-height: 1;
+  opacity: 0.16;
+  pointer-events: none;
+  transform-origin: 50% 60%;
 }
 
-/* Photo */
+.stories__mark.is-swinging {
+  animation: stories-swing 0.9s var(--ease-out);
+}
+
+@keyframes stories-swing {
+  from { transform: rotate(-12deg) translateY(1rem); opacity: 0; }
+}
+
+.stories__slides {
+  position: relative;
+  z-index: 1;
+  display: grid;
+}
+
+.story {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(3rem, 6vw, 6.5rem);
+  visibility: hidden;
+}
+
+.story.is-active {
+  visibility: visible;
+}
+
+.story.is-leaving {
+  visibility: visible;
+  z-index: -1;
+}
+
+/* Photo in an arch */
 .story__media {
   position: relative;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background-color: #f1e7df;
-  box-shadow: 0 1rem 2rem -1.5rem rgb(43 30 26 / 0.45);
+  aspect-ratio: 4 / 4.6;
 }
 
-.story__media img {
+.story__media > img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--focal, 50% 50%);
-  transition: transform 1.2s var(--ease-emphasis), filter var(--move) var(--ease-standard);
+  border-radius: 50% 50% 1.75rem 1.75rem / 38% 38% 1.75rem 1.75rem;
+  box-shadow: 0 2rem 3.5rem -2rem rgb(43 30 26 / 0.45);
 }
 
-.story:not(.is-active) .story__media img {
-  filter: saturate(0.85);
-}
-
-.story:not(.is-active):hover .story__media img {
-  transform: scale(1.06);
-  filter: none;
-}
-
-.story__media::after {
+.story__media::before {
+  /* thin gold arch outline, offset behind the photo */
   content: "";
   position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(180deg, rgb(43 30 26 / 0), rgb(43 30 26 / 0.6));
-  pointer-events: none;
+  inset: -0.9rem 0.9rem 0.9rem -0.9rem;
+  border: 1px solid rgb(184 135 90 / 0.45);
+  border-radius: 50% 50% 1.75rem 1.75rem / 38% 38% 1.75rem 1.75rem;
 }
 
-/* Product name on the tile, where the reference has a logo */
-.story__label {
+/* Floating product card */
+.story__product {
   position: absolute;
-  left: 0.9rem;
-  right: 0.9rem;
-  bottom: 0.8rem;
-  z-index: 1;
-  color: #ffffff;
-  font-family: var(--font-heading-family);
-  font-size: 1rem;
-  line-height: 1.15;
-}
-
-.story__open {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: inherit;
-  background: none;
-  cursor: pointer;
-}
-
-.story__open:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: -5px;
-}
-
-.story.is-active .story__open {
-  display: none;
-}
-
-/* ---------- Controls ---------- */
-.stories__foot {
+  right: -2.25rem;
+  bottom: 2.5rem;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-5);
-  margin-top: var(--space-4);
+  gap: var(--space-3);
+  padding: 0.6rem 1.4rem 0.6rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1.25rem 2.25rem -1.25rem rgb(43 30 26 / 0.45);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
+.story__product:hover {
+  transform: translateY(-0.25rem);
+}
+
+.story__product-img {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.story__product-img img {
+  width: 118%;
+  max-width: none;
+  height: auto;
+}
+
+.story__product-text {
+  display: grid;
+  line-height: 1.25;
+}
+
+.story__product-label {
+  color: var(--color-foreground-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.story__product-name {
+  font-family: var(--font-heading-family);
+  font-size: 1.1rem;
+}
+
+.story__product-price {
+  color: var(--rose);
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-bold);
+}
+
+/* Review panel */
+.story__panel {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+  padding-block: var(--space-6) 5.5rem;
+}
+
+.story__stars {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  color: var(--gold);
+}
+
+.story__star {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+
+.story__quote {
+  margin: 0;
+}
+
+.story__quote p {
+  max-width: 34rem;
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: clamp(1.75rem, 2.5vw, 2.6rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.story__quote mark {
+  padding: 0 0.1em;
+  background: linear-gradient(transparent 58%, var(--blush) 58%, var(--blush) 92%, transparent 92%) no-repeat 0 0 / 100% 100%;
+  color: inherit;
+  font-style: italic;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.story__word {
+  display: inline-block;
+}
+
+.story__by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.story__avatar {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--rose);
+  font-family: var(--font-heading-family);
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
+.story__who {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.story__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-body-weight-bold);
+}
+
+.story__verified {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: #5f8f6b;
+}
+
+.story__detail {
+  color: var(--color-foreground-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Controls (bottom of the panel column) ---------- */
 .stories__controls {
+  position: absolute;
+  right: 0;
+  bottom: var(--space-6);
+  left: calc(45% + 3rem);
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -404,15 +395,15 @@
 .stories__btn {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
-  border: 1px solid rgb(43 30 26 / 0.25);
+  border: 1px solid rgb(43 30 26 / 0.18);
   border-radius: 50%;
-  background-color: #ffffff;
+  background: rgb(255 255 255 / 0.7);
   color: var(--ink);
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 
 .stories__btn svg {
@@ -421,177 +412,162 @@
 }
 
 .stories__btn:hover {
-  background-color: var(--ink);
-  color: #ffffff;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.stories__btn--play {
+  margin-left: auto;
 }
 
 .stories__icon-play,
-.stories.is-paused-by-user .stories__icon-pause {
+.stories[data-paused] .stories__icon-pause {
   display: none;
 }
 
-.stories.is-paused-by-user .stories__icon-play {
+.stories[data-paused] .stories__icon-play {
   display: block;
 }
 
-.stories:not(.is-autoplay) .stories__btn--play {
-  display: none;
-}
-
 .stories__counter {
-  min-width: 4.5rem;
-  text-align: center;
-  font-size: var(--text-lg);
-  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 var(--space-2);
+  font-family: var(--font-heading-family);
+  font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
 
-.stories__counter-sep,
-.stories__counter span:last-child {
-  color: var(--color-foreground-muted);
+.stories__counter [data-current] {
+  color: var(--rose);
 }
 
-/* "Find your routine" pill, after the reference's small dark pill */
-.stories__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: var(--tap-target);
-  padding: 0.3rem 1.25rem 0.3rem 0.35rem;
-  border-radius: 999px;
-  background-color: var(--ink);
-  color: #ffffff;
-  font-size: var(--text-sm);
-  text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-standard);
+.stories__counter-line {
+  position: relative;
+  width: 4rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(184 135 90 / 0.3);
 }
 
-.stories__pill-dot {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 50%;
-  background-color: #f1d9d4;
-  color: var(--ink);
+/* Autoplay progress: fills the counter line, then the next story comes in */
+.stories__progress {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
-.stories__pill-dot svg {
-  width: 0.85rem;
-  height: 0.85rem;
-  transition: translate var(--duration-fast) var(--ease-standard);
+.stories[data-playing] .stories__progress {
+  animation: stories-progress var(--interval) linear both;
 }
 
-.stories__pill:hover {
-  background-color: #9c4a4f;
+.stories[data-playing]:is([data-held], [data-paused]) .stories__progress {
+  animation-play-state: paused;
 }
 
-.stories__pill:hover .stories__pill-dot svg {
-  translate: 0.15rem 0;
+@keyframes stories-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-/* ---------- Without JavaScript: every card open, the strip scrolls ---------- */
-:root:not(.js) .stories__viewport {
-  overflow-x: auto;
-  -webkit-mask-image: none;
-  mask-image: none;
+/* ---------- Change animation (the script adds .is-entering to the new story) ---------- */
+.story.is-entering .story__media > img {
+  animation: stories-wipe 1s var(--ease-out) both;
 }
 
-:root:not(.js) .stories__track {
-  left: 0;
-  translate: none;
-  padding-inline: var(--page-gutter);
+.story.is-entering .story__media::before {
+  animation: stories-fade 1.2s var(--ease-out) 0.2s both;
 }
 
-:root:not(.js) .story {
-  width: var(--card);
-  height: var(--card-h);
+.story.is-entering .story__product {
+  animation: stories-rise 0.8s var(--ease-out) 0.45s both;
 }
 
-:root:not(.js) .story__panel {
-  width: var(--panel);
-  padding: 1.75rem 3rem 1.5rem 1.75rem;
-  opacity: 1;
-  visibility: visible;
+.story.is-entering .story__star {
+  animation: stories-pop 0.5s var(--ease-out) calc(0.15s + var(--s) * 0.07s) both;
 }
 
-:root:not(.js) .story__open { display: none; }
+.story.is-entering .story__word {
+  animation: stories-word 0.6s var(--ease-out) calc(0.2s + var(--w) * 0.035s) both;
+}
 
-/* ---------- Reduced motion / animations off: jump, don't slide ---------- */
+.story.is-entering .story__quote mark {
+  animation: stories-paint 0.8s var(--ease-out) calc(0.45s + var(--mark-delay, 0.4s)) both;
+}
+
+.story.is-entering :is(.story__by, .story__cta) {
+  animation: stories-rise 0.7s var(--ease-out) 0.7s both;
+}
+
+.story.is-leaving {
+  animation: stories-leave 0.45s var(--ease-standard) both;
+}
+
+@keyframes stories-wipe {
+  from { clip-path: inset(100% 0 0 0); transform: scale(1.08); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
+
+@keyframes stories-fade {
+  from { opacity: 0; transform: translate(0.75rem, -0.75rem); }
+}
+
+@keyframes stories-rise {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
+@keyframes stories-pop {
+  from { opacity: 0; transform: scale(0.4) rotate(-30deg); }
+}
+
+@keyframes stories-word {
+  from { opacity: 0; transform: translateY(0.6em); filter: blur(4px); }
+}
+
+@keyframes stories-paint {
+  from { background-size: 0% 100%; }
+}
+
+@keyframes stories-leave {
+  to { opacity: 0; }
+}
+
+/* ---------- Calm motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .stories { --move: 0.01s; }
-  .story__quote mark,
-  .story__media img { transition: none; }
+  .stories *,
+  .stories *::before { animation: none !important; }
 }
 
-:root[data-animations="off"] .stories { --move: 0.01s; }
-:root[data-animations="off"] .story__quote mark { transition: none; }
+:root[data-animations="off"] .stories *,
+:root[data-animations="off"] .stories *::before { animation: none !important; }
 
-/* ---------- Smaller screens ---------- */
+/* ---------- Below 990px: stack (not designed yet) ---------- */
 @media (max-width: 989px) {
-  .stories {
-    --tile: 9rem;
-    --gap: 1.25rem;
-    --card-space: 0.75rem;
-    --tile-h: 11rem;
-    --panel: 19rem;
-    --media: 13rem;
-    --card-h: 21rem;
-  }
+  .stories__head,
+  .story { grid-template-columns: 1fr; }
+  .stories__controls { position: static; margin-top: var(--space-4); }
 }
 
-/* Phones: the card stands upright, photo on top and quote below */
-@media (max-width: 749px) {
-  .stories {
-    --tile: 4.5rem;
-    --tile-h: 7rem;
-    --card: min(20rem, calc(100vw - 2 * var(--page-gutter) - 3rem));
-    --gap: 0.75rem;
-    --card-space: 0rem;
-    --card-h: auto;
-  }
+/* ---------- Tweaks after review ---------- */
+.story__product-img img {
+  width: 200%;
+  transform: translateY(4%);
+}
 
-  .stories__track {
-    min-height: 0;
-  }
+.stories__intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
 
-  .story.is-active {
-    flex-direction: column-reverse;
-    height: auto;
-  }
-
-  .story.is-active .story__media {
-    flex: none;
-    height: 13rem;
-  }
-
-  .story:not(.is-active) .story__panel {
-    display: none;
-  }
-
-  .story.is-active .story__panel {
-    width: 100%;
-    margin: -1.25rem 0 0;
-    padding: 2.5rem 1.25rem 1.75rem;
-    border-radius: 0 0 1.25rem 1.25rem;
-  }
-
-  .story__panel > *,
-  .story__progress {
-    width: auto;
-  }
-
-  .story__progress {
-    right: 1.25rem;
-    left: 1.25rem;
-  }
-
-  .story__cta {
-    align-self: flex-start;
-    margin-top: var(--space-4);
-  }
-
-  .story:not(.is-active) .story__label {
-    display: none;
-  }
+/* Per-photo zoom (--zoom, --zoom-x) for wide or off-centre cut-outs, e.g. the moisturizer jar */
+.story__product-img img {
+  width: var(--zoom, 205%);
+  transform: translate(var(--zoom-x, 0%), 4%);
 }

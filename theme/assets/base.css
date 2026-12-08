@@ -419,7 +419,7 @@ a {
 :root :is(
   .collection-list__heading, .featured-collection__heading, .promo__heading, .ingredients__heading,
   .lip-reveal__heading, .routine__heading, .results__heading, .bundle__heading, .stories__heading,
-  .insta__heading, .fproduct__heading
+  .insta__heading, .fproduct__heading, .faq__heading, .journal__heading
 ) {
   font-family: var(--font-heading-family);
   font-size: var(--heading-2);
@@ -431,7 +431,7 @@ a {
 :root :is(
   .collection-list__heading, .featured-collection__heading, .promo__heading, .ingredients__heading,
   .lip-reveal__heading, .routine__heading, .results__heading, .bundle__heading, .stories__heading,
-  .insta__heading, .fproduct__heading
+  .insta__heading, .fproduct__heading, .faq__heading, .journal__heading
 ) em {
   font-style: italic;
   color: inherit;
@@ -440,7 +440,7 @@ a {
 :root :is(
   .collection-list__eyebrow, .featured-collection__eyebrow, .promo__eyebrow, .ingredients__eyebrow,
   .routine__eyebrow, .results__eyebrow, .bundle__eyebrow, .stories__eyebrow, .insta__eyebrow,
-  .lip-reveal__eyebrow, .fproduct__eyebrow
+  .lip-reveal__eyebrow, .fproduct__eyebrow, .faq__eyebrow, .journal__eyebrow
 ) {
   display: flex;
   align-items: center;
@@ -461,7 +461,7 @@ a {
 :root :is(
   .collection-list__eyebrow, .featured-collection__eyebrow, .promo__eyebrow, .ingredients__eyebrow,
   .routine__eyebrow, .results__eyebrow, .bundle__eyebrow, .stories__eyebrow, .insta__eyebrow,
-  .lip-reveal__eyebrow, .fproduct__eyebrow
+  .lip-reveal__eyebrow, .fproduct__eyebrow, .faq__eyebrow, .journal__eyebrow
 )::before {
   content: "";
   flex: none;

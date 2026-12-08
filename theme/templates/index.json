@@ -51,6 +51,14 @@
     "featured-product": {
       "type": "featured-product",
       "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {}
+    },
+    "journal": {
+      "type": "journal",
+      "settings": {}
     }
   },
   "order": [
@@ -66,6 +74,8 @@
     "featured-product",
     "bundle-builder",
     "customer-stories",
+    "faq",
+    "journal",
     "instagram-feed"
   ]
 }

@@ -305,3 +305,297 @@
   clip-path: none;
   transform: none;
 }
+
+/* =====================================================================
+   Hover peeks (desktop, 8 Dec 2026, by request)
+   Key phrases ([data-peek]) open a photo card that grows out of the word (section-statement-peek.js positions
+   it with --peek-x / --peek-y and tilts it with --peek-tilt). Gold hairline under each phrase fills into a
+   blush highlight on hover. The texture pill widens into a photo; the icons bob.
+   ===================================================================== */
+.statement {
+  --peek-blush: #f1d9d4;
+  --peek-gold: var(--color-line-accent, #b8875a);
+  --peek-rose: #9c4a4f;
+  --peek-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hint above the statement */
+/* Lives inside the statement <p> so it drifts with the text; its label is CSS content (no text node, so the
+   scroll word-reveal does not pick it up) and the span is aria-hidden */
+.statement__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: fit-content;
+  margin: 0 auto 1.5rem;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight);
+  line-height: 1;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgb(184 135 90 / 0.3);
+  border-radius: 999px;
+  color: var(--color-foreground-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.statement__hint::after {
+  content: attr(data-hint);
+}
+
+.statement__hint-dot {
+  position: relative;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--peek-rose);
+}
+
+.statement__hint-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--peek-rose);
+  animation: statement-ping 2s var(--peek-ease) infinite;
+}
+
+@keyframes statement-ping {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Highlighted phrases */
+.statement__text { position: relative; z-index: 1; }
+
+.statement__hot {
+  position: relative;
+  cursor: zoom-in;
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--peek-blush), var(--peek-blush)),
+    linear-gradient(var(--peek-gold), var(--peek-gold));
+  background-repeat: no-repeat;
+  background-position: 0 92%, 0 92%;
+  background-size: 100% 0, 100% 1.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.5s var(--peek-ease), color 0.3s var(--ease-standard);
+}
+
+a.statement__hot {
+  text-decoration: none;
+}
+
+.statement__hot:is(:hover, :focus-visible, .is-peeking) {
+  background-size: 100% 0.55em, 100% 1.5px;
+}
+
+.statement__hot:is(:hover, .is-peeking) .statement__word,
+.statement__hot:is(:hover, .is-peeking) {
+  color: var(--color-foreground) !important;
+}
+
+a.statement__hot:is(:hover, .is-peeking) {
+  color: var(--peek-rose);
+}
+
+a.statement__hot:is(:hover, .is-peeking) .statement__word {
+  color: var(--peek-rose) !important;
+}
+
+/* Texture pill: a real photo that grows in place on hover (scale, not width, so the lines never re-wrap) */
+.statement__pill {
+  width: 2.1em;
+  height: 1em;
+  cursor: zoom-in;
+  box-shadow: inset 0 0 0 1px rgb(43 30 26 / 0.08), 0 0.35rem 0.8rem -0.4rem rgb(43 30 26 / 0.35);
+  position: relative;
+  transition: scale 0.6s var(--peek-ease), box-shadow 0.6s var(--peek-ease);
+}
+
+.statement__pill img {
+  object-position: 50% 40%;
+  transition: transform 0.9s var(--peek-ease), object-position 0.9s var(--peek-ease);
+}
+
+.statement__pill:is(:hover, .is-peeking) {
+  z-index: 2;
+  scale: 1.2;
+  box-shadow: inset 0 0 0 1px rgb(43 30 26 / 0.08), 0 0.6rem 1.4rem -0.5rem rgb(43 30 26 / 0.45);
+}
+
+.statement__pill:is(:hover, .is-peeking) img {
+  transform: scale(1.15);
+  object-position: 50% 60%;
+}
+
+/* Icons: a gentle bob once lit; a little turn on hover */
+.statement__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 0.95em;
+  height: 0.95em;
+  padding: 0.15em;
+  border-radius: 50%;
+  background: rgb(241 217 212 / 0.6);
+  transition: transform 0.5s var(--peek-ease), background-color 0.3s var(--ease-standard);
+}
+
+.statement__icon.is-lit,
+:root:not(.js-motion) .statement__icon,
+.statement:not([data-ready]) .statement__icon {
+  animation: statement-bob 3.6s ease-in-out infinite;
+}
+
+.statement__icon:nth-of-type(2n) {
+  animation-delay: -1.8s;
+}
+
+.statement__icon:hover {
+  background: var(--peek-blush);
+  transform: rotate(-14deg) scale(1.15);
+}
+
+@keyframes statement-bob {
+  0%, 100% { translate: 0 -0.08em; }
+  50% { translate: 0 -0.2em; }
+}
+
+/* Peek cards */
+.statement__peeks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.statement__peek {
+  --peek-x: 50%;
+  --peek-y: 50%;
+  --peek-tilt: 0deg;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15rem;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.85rem;
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 0 1.75rem 3rem -1.25rem rgb(43 30 26 / 0.45);
+  opacity: 0;
+  transform: translate(calc(var(--peek-x) - 50%), calc(var(--peek-y) - 100%)) rotate(var(--peek-tilt)) scale(0.6);
+  transform-origin: 50% 100%;
+  clip-path: inset(40% 35% 0 35% round 1.4rem);
+  transition:
+    opacity 0.3s var(--ease-standard),
+    clip-path 0.55s var(--peek-ease),
+    transform 0.55s var(--peek-ease);
+  will-change: transform, clip-path;
+}
+
+.statement__peek.is-below {
+  transform: translate(calc(var(--peek-x) - 50%), var(--peek-y)) rotate(var(--peek-tilt)) scale(0.6);
+  transform-origin: 50% 0;
+  clip-path: inset(0 35% 40% 35% round 1.4rem);
+}
+
+.statement__peek.is-open {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round 1.4rem);
+  transform: translate(calc(var(--peek-x) - 50%), calc(var(--peek-y) - 100%)) rotate(var(--peek-tilt)) scale(1);
+}
+
+.statement__peek.is-below.is-open {
+  transform: translate(calc(var(--peek-x) - 50%), var(--peek-y)) rotate(var(--peek-tilt)) scale(1);
+}
+
+/* while following the pointer, only the tilt and position glide */
+.statement__peek.is-open.is-following {
+  transition:
+    opacity 0.3s var(--ease-standard),
+    clip-path 0.55s var(--peek-ease),
+    transform 0.25s var(--peek-ease);
+}
+
+.statement__peek-media {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--peek-blush);
+}
+
+.statement__peek-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+  transform: scale(1.3);
+  transition: transform 0.9s var(--peek-ease);
+}
+
+.statement__peek.is-open .statement__peek-media img {
+  transform: scale(1);
+}
+
+.statement__peek figcaption {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.75rem 0.5rem 0;
+  text-align: start;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 0.4s var(--ease-standard) 0.15s, transform 0.5s var(--peek-ease) 0.15s;
+}
+
+.statement__peek.is-open figcaption {
+  opacity: 1;
+  transform: none;
+}
+
+.statement__peek-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--peek-rose);
+  font-family: var(--font-body-family);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.statement__peek-kicker::before {
+  content: "";
+  width: 1rem;
+  height: 1px;
+  background: var(--peek-gold);
+}
+
+.statement__peek-caption {
+  font-family: var(--font-heading-family);
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+/* Calm motion: cards fade in place, nothing bobs, pings, tilts or zooms */
+@media (prefers-reduced-motion: reduce) {
+  .statement__peek,
+  .statement__peek.is-open,
+  .statement__peek.is-below,
+  .statement__peek.is-below.is-open { clip-path: none; transition: opacity 0.2s linear; }
+  .statement__peek:not(.is-below) { transform: translate(calc(var(--peek-x) - 50%), calc(var(--peek-y) - 100%)); }
+  .statement__peek.is-below { transform: translate(calc(var(--peek-x) - 50%), var(--peek-y)); }
+  .statement__peek-media img,
+  .statement__peek figcaption { transform: none; transition: none; }
+  .statement__icon,
+  .statement__hint-dot::after { animation: none !important; }
+  .statement__pill { transition: none; }
+}
+
+:root[data-animations="off"] .statement__peek { clip-path: none !important; transition: opacity 0.2s linear !important; }
+:root[data-animations="off"] :is(.statement__icon, .statement__hint-dot::after) { animation: none !important; }
+:root[data-animations="off"] .statement__peek-media img { transform: none !important; }

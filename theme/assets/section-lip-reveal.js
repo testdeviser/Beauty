@@ -46,13 +46,14 @@ class LipReveal extends HTMLElement {
     // progress starts while the section scrolls in (top at 75% of the screen), not once it is pinned,
     // so the product has nearly risen by the time the stage fills the screen (no empty stage)
     const start = innerHeight * 0.75;
-    const travel = rect.height - innerHeight;
-    const p = travel > 0 ? Math.min(1, Math.max(0, (start - rect.top) / (start + travel))) : 1;
-    this.style.setProperty('--line1', range(p, 0, 0.3).toFixed(4));
-    this.style.setProperty('--line2', range(p, 0.05, 0.38).toFixed(4));
-    this.style.setProperty('--rise', range(p, 0, 0.42).toFixed(4));
-    this.style.setProperty('--badge', range(p, 0.45, 0.75).toFixed(4));
-    this.style.setProperty('--side', range(p, 0.55, 0.85).toFixed(4));
+    // 8 Dec 2026 (by request): the section is no longer pinned, so there is no extra scroll. Progress runs while
+    // the section scrolls in (top from 75% of the screen to the top); everything has arrived just before the top
+    const p = Math.min(1, Math.max(0, (start - rect.top) / start));
+    this.style.setProperty('--line1', range(p, 0, 0.43).toFixed(4));
+    this.style.setProperty('--line2', range(p, 0.06, 0.52).toFixed(4));
+    this.style.setProperty('--rise', range(p, 0, 0.62).toFixed(4));
+    this.style.setProperty('--badge', range(p, 0.39, 0.78).toFixed(4));
+    this.style.setProperty('--side', range(p, 0.47, 0.9).toFixed(4));
   }
 }
 

@@ -3,8 +3,8 @@
 
 <!--
   SECTION: lip-reveal   (sections/lip-reveal.liquid)  scroll-linked product reveal (desktop)
-  Desktop (990px+): three columns on a pinned stage: headline left, product centre, tagline + buttons right.
-  The section is taller than the screen and its stage sticks while you scroll through it.
+  Desktop (990px+): three columns on one screen-tall stage: headline left, product centre, tagline + buttons right.
+  The section is one screen tall (not pinned); the reveal plays while it scrolls into view.
     1. The headline lines slide into place from opposite sides (line 1 from the left, line 2 from the right).
     2. The product rises from below into the centre.
     3. A round text badge ("Velvet matte · 12 shades · ...") turns in at the product's shoulder.
@@ -13,10 +13,10 @@
   Settings:
     heading_line_1 (text), heading_line_2 (inline_richtext: <em> = italic serif), image (image_picker, cut-out PNG/WebP),
     image_shift (range -50 - 50 %, centres the product when the photo has props beside it), badge_text (text),
-    eyebrow (text), tagline (inline_richtext), text (textarea), button_1_label/link, button_2_label/link, scroll_length (range 150 - 300 vh, default 220)
+    eyebrow (text), tagline (inline_richtext), text (textarea), button_1_label/link, button_2_label/link, scroll_length (range 150 - 300 vh, default 150; 8 Dec: shortened so the text is in after one scroll)
   Liquid: image_url width 1200; alt from the image or "{{ heading }}"; loading "lazy".
 -->
-<lip-reveal class="lip-reveal" id="LipReveal" style="--length: 220vh;">
+<lip-reveal class="lip-reveal" id="LipReveal">
   <div class="lip-reveal__stage">
 
     <h2 class="lip-reveal__heading">
